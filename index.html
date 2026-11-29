@@ -231,7 +231,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .exitrow::before,.exitrow::after{content:"";position:absolute;top:0;bottom:0;width:4px;border-radius:3px;background:#30d158}
 .exitrow::before{left:calc(var(--pad)*-1 + 3px)}.exitrow::after{right:calc(var(--pad)*-1 + 3px)}
 .exitgap{display:flex;justify-content:space-between;align-items:center;height:30px;margin:2px calc(var(--pad)*-1 + 9px) 4px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#30d158;position:relative;z-index:1}
-.exitgap span::before{content:"◀ "}.exitgap span:last-child::before{content:""}.exitgap span:last-child::after{content:" ▶"}
+.exitgap span::before{content:"◀ "}.exitgap .in{color:#f5f5f7}.exitgap span:last-child::before{content:""}.exitgap span:last-child::after{content:" ▶"}
 .door{display:flex;align-items:center;height:28px;margin:-6px calc(var(--pad)*-1 + 3px) 6px;position:relative;z-index:1}
 .door::before{content:"";width:4px;height:28px;border-radius:3px;background:#f5f5f7}
 .door span{margin-left:7px;font-size:10px;font-weight:600;color:#d8d8de}
@@ -243,6 +243,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .service{display:flex;justify-content:space-between;gap:6px;margin:12px 0 14px}
 .service span{flex:1;display:grid;place-items:center;height:34px;border-radius:8px;background:rgba(255,255,255,.045);color:#85858c}
 .service svg{width:17px;height:17px}
+.fcMiles{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 2px}.fcMiles:empty{display:none}
+.fcMiles span{padding:6px 11px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.07)}
+.fcMiles .fee{color:#ff9f8a}.fcMiles .bonus{color:var(--yellow);background:rgba(255,214,10,.12)}.fcMiles .net{color:#c9c9cf;font-weight:600}
 .focuscard{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translateX(-50%);width:min(380px,92vw);box-sizing:border-box;z-index:9;background:rgba(40,40,44,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font-size:14px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
@@ -527,6 +530,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 <div class="col l" id="seatBackCol" hidden><button class="rbtn" id="seatBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
 <div class="focuscard" id="focusCard" hidden>
   <span class="lbl mono" id="fcSeat">좌석: 01C</span>
+  <div class="fcMiles" id="fcMiles"></div>
   <b style="font-size:16px">무엇에 집중할까요?</b>
   <div class="chips" id="chips"></div>
 </div>
@@ -1092,6 +1096,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.7.9','2026.11.29','실제 비행기처럼 출입구 표시(대형기는 1등석 앞과 비즈니스 앞), 좌석 카드는 짧게, 좌석 값과 보너스는 크게'],
   ['2.7.8','2026.11.29','엄격 모드는 만드는 중으로 (화면을 잠가도 딴짓으로 쳐서). 앱스토어 앱으로 만들 때 다시 열어요'],
   ['2.7.7','2026.11.29','좌석 화면은 출입구와 가장 좋은 좌석부터, 비상구 줄은 다리 공간을 넓게, 출입구와 비상구 표시'],
   ['2.7.6','2026.11.29','이륙과 착륙 때 창문 덮개가 열리는 창문 화면, 화면을 가리던 방송 글자 없애고 소리 방송으로'],
@@ -1468,9 +1473,9 @@ $('toSeat').onclick=()=>{
 /* seats */
 /* fictional aircraft by flight length; letters follow the usual airline convention */
 const PLANES={
-  S:{n:'소형기',w:'268px',cabins:[{k:'biz',n:'비즈니스',a:1,b:3,c:'AC DF'},{k:'eco',n:'일반석',a:10,b:27,c:'ABC DEF',exits:[10,18,19],wing:[15,21]}]},
-  M:{n:'중형기',w:'322px',cabins:[{k:'biz',n:'비즈니스',a:1,b:5,c:'A DG K'},{k:'eco',n:'일반석',a:10,b:33,c:'AC DEFG HK',exits:[10,24],wing:[17,24],mid:24}]},
-  L:{n:'대형기',w:'354px',cabins:[{k:'first',n:'1등석',a:1,b:2,c:'A DG K'},{k:'biz',n:'비즈니스',a:7,b:11,c:'A DG K'},{k:'eco',n:'일반석',a:20,b:43,c:'ABC DEFG HJK',exits:[20,32],wing:[26,33],mid:32}]}
+  S:{n:'소형기',w:'268px',cabins:[{k:'biz',n:'비즈니스',a:1,b:3,c:'AC DF',door:1},{k:'eco',n:'일반석',a:10,b:27,c:'ABC DEF',exits:[10,18,19],wing:[15,21]}]},
+  M:{n:'중형기',w:'322px',cabins:[{k:'biz',n:'비즈니스',a:1,b:5,c:'A DG K',door:1},{k:'eco',n:'일반석',a:10,b:33,c:'AC DEFG HK',door:1,exits:[10,24],wing:[17,24],mid:24}]},
+  L:{n:'대형기',w:'354px',cabins:[{k:'first',n:'1등석',a:1,b:2,c:'A DG K',door:1},{k:'biz',n:'비즈니스',a:7,b:11,c:'A DG K',door:1},{k:'eco',n:'일반석',a:20,b:43,c:'ABC DEFG HJK',exits:[20,32],wing:[26,33],mid:32}]}
 };
 const planeFor=m=>PLANES[m<150?'S':m<420?'M':'L'];
 const svgIcon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
@@ -1492,13 +1497,14 @@ function buildSeats(){
   P.cabins.forEach((cab,ci)=>{
     const groups=cab.c.split(' '),lux=cab.k!=='eco',sw=lux?'minmax(0,40px)':'minmax(0,34px)',aisle=lux?'34px':'20px';
     const cols=groups.map(g=>`repeat(${g.length},${sw})`).join(' '+aisle+' ');
-    h+=(ci?service:'<div class="door" aria-hidden="true"><span>출입구</span></div>')+`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · 1분에 ${CLASS[cab.k].fee}마일 · 보너스 ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`;
+    const doorAtExit=cab.door&&cab.exits&&cab.exits.includes(cab.a);
+    h+=(ci?service:'')+(cab.door&&!doorAtExit?'<div class="door" aria-hidden="true"><span>출입구</span></div>':'')+`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · 1분에 ${CLASS[cab.k].fee}마일 · 보너스 ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`;
     h+='<div class="srow" aria-hidden="true">'+groups.map(g=>[...g].map(l=>`<span class="ch">${l}</span>`).join('')).join('<span></span>')+'</div>';
     for(let r=cab.a;r<=cab.b;r++){
       if(cab.mid===r)h+=service;
       const ex=cab.exits&&cab.exits.includes(r),rn=String(r).padStart(2,'0');
       if(cab.wing&&r===cab.wing[0])h+='<div class="wing">';
-      if(ex)h+='<div class="exitgap" aria-hidden="true"><span>비상구</span><span>비상구</span></div>';
+      if(ex)h+=`<div class="exitgap" aria-hidden="true"><span${cab.door&&r===cab.a?' class="in">출입구':'>비상구'}</span><span>비상구</span></div>`;
       h+=`<div class="srow${ex?' exitrow':''}">`+groups.map(g=>[...g].map(l=>{
         const id=rn+l,taken=rnd()<(lux?.4:.32),lock=lux&&!taken&&!!seatBlock(plan.min,cab.k);
         return `<button class="seat${lock?' lock':''}" data-seat="${id}" data-cab="${cab.k}" ${taken?'disabled':''} ${lock?'aria-disabled="true"':''} aria-pressed="false" aria-label="${id} ${cab.n} ${seatInfo(cab,r,l).join(' ')}${taken?' 찬 자리':''}"></button>`}).join('')).join(`<span class="rn">${r}</span>`)+'</div>';
@@ -1528,7 +1534,10 @@ function renderSeats(){
   const b=plan.seat&&$('fuse').querySelector(`[data-seat="${plan.seat}"]`);
   if(b){b.classList.add('sel');b.setAttribute('aria-pressed','true');b.style.setProperty('--sc',sc?sc.c:'#fff');b.innerHTML=sc?icon(sc,'#000'):''}
   const pc=clsOf(plan.cls);
-  $('fcSeat').textContent='좌석 '+[plan.seat||'',...(plan.seat&&pc.fee?[pc.n]:[]),...planSeatInfo()].join(' · ')+(plan.seat&&pc.fee?` · 좌석 값 ${feeFor(plan.min,plan.cls)}마일, 도착 보너스 +${fmtMi(bonusFor(plan.min,plan.cls))}`:'');
+  const tags=planSeatInfo(),short=[tags[0],...tags.filter(t=>t==='비상구 옆 넓은 자리').map(()=>'넓은 자리')];
+  $('fcSeat').textContent=plan.seat?[plan.seat+' '+pc.n,...short].join(' · '):'';
+  const fee=feeFor(plan.min,plan.cls),bonus=bonusFor(plan.min,plan.cls);
+  $('fcMiles').innerHTML=plan.seat?(fee?`<span class="fee">좌석 값 -${fmtMi(fee)}마일</span>`:'')+`<span class="bonus">도착하면 +${fmtMi(bonus)}마일</span>`+(fee?`<span class="net">남는 마일 +${fmtMi(bonus-fee)}</span>`:''):'';
   $('chips').innerHTML=SCEN.map(s=>`<button class="chip" data-scen="${s.id}" style="--c:${s.c}" aria-pressed="${plan.scen===s.id}">${icon(s)}${s.n}</button>`).join('');
   $('chips').querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{plan.scen=b.dataset.scen;renderSeats();setTimeout(()=>$('focusCard').hidden=true,350)});
   $('toPass').disabled=!(plan.seat&&plan.scen);
