@@ -230,7 +230,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .cabin.first .seat::before,.cabin.biz .seat::before{content:"";position:absolute;left:14%;right:14%;top:10%;height:22%;border-radius:4px;background:rgba(0,0,0,.18)}
 .exitrow::before,.exitrow::after{content:"";position:absolute;top:0;bottom:0;width:4px;border-radius:3px;background:#30d158}
 .exitrow::before{left:calc(var(--pad)*-1 + 3px)}.exitrow::after{right:calc(var(--pad)*-1 + 3px)}
-.exitrow{margin-top:16px}
+.exitgap{display:flex;justify-content:space-between;align-items:center;height:30px;margin:2px calc(var(--pad)*-1 + 9px) 4px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#30d158;position:relative;z-index:1}
+.exitgap span::before{content:"◀ "}.exitgap span:last-child::before{content:""}.exitgap span:last-child::after{content:" ▶"}
+.door{display:flex;align-items:center;height:28px;margin:-6px calc(var(--pad)*-1 + 3px) 6px;position:relative;z-index:1}
+.door::before{content:"";width:4px;height:28px;border-radius:3px;background:#f5f5f7}
+.door span{margin-left:7px;font-size:10px;font-weight:600;color:#d8d8de}
+.door span::before{content:"◀ "}
 .wing{position:relative}
 .wing::before,.wing::after{content:"";position:absolute;top:0;bottom:-70px;width:220px;background:linear-gradient(90deg,#1b1b1e,#2a2a2e)}
 .wing::before{right:calc(100% + var(--pad));clip-path:polygon(100% 0,100% 72%,0 100%,0 86%)}
@@ -515,7 +520,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 
 <!-- SEAT -->
 <div class="full" id="seatView" hidden>
-  <div class="seatkey"><span><i></i>고를 수 있음</span><span><i style="background:radial-gradient(circle at 50% 40%,#4a4a50 0 26%,#1b1b1e 28%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></i>찬 자리</span><span><i style="background:#30d158;width:5px"></i>비상구</span></div>
+  <div class="seatkey"><span><i></i>고를 수 있음</span><span><i style="background:radial-gradient(circle at 50% 40%,#4a4a50 0 26%,#1b1b1e 28%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></i>찬 자리</span><span><i style="background:#30d158;width:5px"></i>비상구</span><span><i style="background:#f5f5f7;width:5px"></i>출입구</span></div>
   <div class="hull"><div class="fuse" id="fuse"></div></div>
 </div>
 <div class="seattop" id="seatTop" hidden><h2 id="seatPlane"></h2><div class="seatjump" id="seatJump"></div></div>
@@ -551,7 +556,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
       <label class="opt" id="optMealRow"><input type="checkbox" id="optMeal" checked><span><b>기내식과 음료 쉬는 시간</b><small id="optMealInfo"></small></span></label>
       <div class="restRow" id="restRow" role="group" aria-label="쉬는 시간 비율"></div>
       <label class="opt" id="optScRow"><input type="checkbox" id="optSc"><span><b>단축어로 방해 금지 + 알람</b><small>출발하면 아이폰 단축어 '몰입 비행'을 실행해요. 방해 금지를 도착 시간까지 켜고, 착륙 10분 전에 시계 타이머가 울려요. 잠금 화면에서도 울려요. <a href="#" id="scHow" style="color:#1a5fd0;font-weight:600;text-decoration:underline">단축어 만드는 법</a></small></span></label>
-      <div class="opt" id="dndNote"><span><b>방해 금지는 직접 켜 주세요</b><small>웹앱은 방해 금지를 대신 켤 수 없어요. 빠른 설정에서 방해 금지를 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
+      <div class="opt" id="dndNote"><span><b>방해 금지는 직접 켜 주세요</b><small>웹앱은 방해 금지를 대신 켤 수 없어요. 아이폰에서는 단축어로 출발할 때 저절로 켜져요. 빠른 설정에서 방해 금지를 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
     </div>
     <p id="readyMiles" style="margin:0;font-size:14px;line-height:1.5;color:#333;text-align:center"></p>
     <button class="pill" id="go">출발</button>
@@ -1087,6 +1092,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.7.7','2026.11.29','좌석 화면은 출입구와 가장 좋은 좌석부터, 비상구 줄은 다리 공간을 넓게, 출입구와 비상구 표시'],
   ['2.7.6','2026.11.29','이륙과 착륙 때 창문 덮개가 열리는 창문 화면, 화면을 가리던 방송 글자 없애고 소리 방송으로'],
   ['2.7.5','2026.11.26','1등석·비즈니스를 항공사처럼: 보너스 1등석 40%·비즈니스 27%, 좌석 값은 비행 시간에 비례해서 어떤 길이로 타도 손해 없이'],
   ['2.7.4','2026.11.26','출시 전 점검: 업데이트 기록 보기, 깨진 기록은 바로 전 기록으로 되찾기, 앱을 닫는 순간에도 비행 저장, 마일이 모자라면 일반석으로, 작은 버튼 키우기, 지도 출처 글자 흔들림 없애기, 가만히 둔 홈 화면은 쉬기'],
@@ -1485,12 +1491,13 @@ function buildSeats(){
   P.cabins.forEach((cab,ci)=>{
     const groups=cab.c.split(' '),lux=cab.k!=='eco',sw=lux?'minmax(0,40px)':'minmax(0,34px)',aisle=lux?'34px':'20px';
     const cols=groups.map(g=>`repeat(${g.length},${sw})`).join(' '+aisle+' ');
-    h+=(ci?service:'')+`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · 1분에 ${CLASS[cab.k].fee}마일 · 보너스 ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`;
+    h+=(ci?service:'<div class="door" aria-hidden="true"><span>출입구</span></div>')+`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · 1분에 ${CLASS[cab.k].fee}마일 · 보너스 ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`;
     h+='<div class="srow" aria-hidden="true">'+groups.map(g=>[...g].map(l=>`<span class="ch">${l}</span>`).join('')).join('<span></span>')+'</div>';
     for(let r=cab.a;r<=cab.b;r++){
       if(cab.mid===r)h+=service;
       const ex=cab.exits&&cab.exits.includes(r),rn=String(r).padStart(2,'0');
       if(cab.wing&&r===cab.wing[0])h+='<div class="wing">';
+      if(ex)h+='<div class="exitgap" aria-hidden="true"><span>비상구</span><span>비상구</span></div>';
       h+=`<div class="srow${ex?' exitrow':''}">`+groups.map(g=>[...g].map(l=>{
         const id=rn+l,taken=rnd()<(lux?.4:.32),lock=lux&&!taken&&!!seatBlock(plan.min,cab.k);
         return `<button class="seat${lock?' lock':''}" data-seat="${id}" data-cab="${cab.k}" ${taken?'disabled':''} ${lock?'aria-disabled="true"':''} aria-pressed="false" aria-label="${id} ${cab.n} ${seatInfo(cab,r,l).join(' ')}${taken?' 찬 자리':''}"></button>`}).join('')).join(`<span class="rn">${r}</span>`)+'</div>';
@@ -1504,10 +1511,10 @@ function buildSeats(){
   $('seatJump').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{$('focusCard').hidden=true;scrollSeats(fu.querySelector(`[data-cabin="${b.dataset.jump}"]`),150,'smooth')});
 }
 function scrollSeats(el,off,behavior){const v=$('seatView');v.scrollTo({top:v.scrollTop+el.getBoundingClientRect().top-off,behavior:behavior||'auto'})}
-/* open at the chosen seat, or at the first seats that can be chosen */
+/* open at the chosen seat, or at the front door with the best cabin */
 function aimSeats(){
   const sel=plan.seat&&$('fuse').querySelector(`[data-seat="${plan.seat}"]`);
-  if(sel)scrollSeats(sel,innerHeight*.36);else{const e=$('fuse').querySelector('[data-cabin="eco"]');if(e)scrollSeats(e,190)}
+  if(sel)scrollSeats(sel,innerHeight*.36);else{const e=$('fuse').querySelector('.door')||$('fuse').querySelector('.cabin');if(e)scrollSeats(e,170)}
 }
 function planSeatInfo(){
   if(!plan.seat)return [];const row=parseInt(plan.seat,10),l=plan.seat.slice(-1),cab=planeFor(plan.min).cabins.find(c=>row>=c.a&&row<=c.b);
