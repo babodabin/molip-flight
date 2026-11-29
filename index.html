@@ -476,77 +476,77 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 <body>
 <div id="space"></div>
 <div id="map"></div>
-<div id="loading">지도를 불러오는 중…</div>
+<div id="loading" data-en="Loading the map…">지도를 불러오는 중…</div>
 
 <!-- map controls (all screens) -->
 <div class="col r" id="mapCtl">
-  <button class="rbtn" id="btnLayers" aria-label="지도 스타일"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg></button>
+  <button class="rbtn" id="btnLayers" aria-label="지도 스타일" data-en-aria-label="Map style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg></button>
 </div>
 <div class="pop" id="layerPop" hidden>
-  <button data-style="light">지도</button>
-  <button data-style="dark">테라</button>
-  <button data-style="std">표준</button>
-  <button data-style="sat">위성 사진</button>
+  <button data-style="light" data-en="Map">지도</button>
+  <button data-style="dark" data-en="Terrain">테라</button>
+  <button data-style="std" data-en="Standard">표준</button>
+  <button data-style="sat" data-en="Satellite">위성 사진</button>
   <hr>
-  <button id="tLabels" aria-pressed="true">라벨</button>
-  <button id="tTraffic" aria-pressed="true">다른 비행기</button>
-  <button id="tWeather" aria-pressed="false">날씨</button>
+  <button id="tLabels" aria-pressed="true" data-en="Labels">라벨</button>
+  <button id="tTraffic" aria-pressed="true" data-en="Other planes">다른 비행기</button>
+  <button id="tWeather" aria-pressed="false" data-en="Weather">날씨</button>
 </div>
 
 <!-- HOME -->
-<div class="greet" id="greet"><h1 id="hello">좋은 오후예요</h1><p>지금 <b id="here">서울/인천</b>에 있어요</p></div>
+<div class="greet" id="greet"><h1 id="hello" data-en="Good afternoon">좋은 오후예요</h1><p data-en="You are in <b id=&quot;here&quot;>Seoul/Incheon</b>">지금 <b id="here">서울/인천</b>에 있어요</p></div>
 <div class="sheet" id="home"><div class="in">
   <div class="stats" style="grid-template-columns:repeat(2,1fr)">
-    <div><span class="lbl">방문 공항</span><b id="kVisited">1</b></div>
-    <div><span class="lbl">비행</span><b id="kFlights">0</b></div>
-    <div><span class="lbl">집중 시간</span><b id="kMinutes">0m</b></div>
-    <div><span class="lbl">비행 거리</span><b id="kKm">0 km</b></div>
+    <div data-en="<span class=&quot;lbl&quot;>Airports</span><b id=&quot;kVisited&quot;>1</b>"><span class="lbl">방문 공항</span><b id="kVisited">1</b></div>
+    <div data-en="<span class=&quot;lbl&quot;>Flights</span><b id=&quot;kFlights&quot;>0</b>"><span class="lbl">비행</span><b id="kFlights">0</b></div>
+    <div data-en="<span class=&quot;lbl&quot;>Focus time</span><b id=&quot;kMinutes&quot;>0m</b>"><span class="lbl">집중 시간</span><b id="kMinutes">0m</b></div>
+    <div data-en="<span class=&quot;lbl&quot;>Distance</span><b id=&quot;kKm&quot;>0 km</b>"><span class="lbl">비행 거리</span><b id="kKm">0 km</b></div>
   </div>
-  <div class="grid2"><button class="mrow two" id="goMiles"><span class="lbl">마일 · <span id="kReach"></span></span><b id="kMiles"></b></button><button class="mrow two gold" id="goShop"><span class="lbl">골드 · 기내 면세점</span><b><i class="coin"></i><span id="kGold"></span></b></button></div>
-  <div class="legend"><span><i style="background:var(--visited)"></i>가 본 공항</span><span><i style="background:var(--yellow)"></i>안 가 본 공항</span><span><i style="background:#fff"></i>지금 위치</span></div>
-  <button class="pill" id="goSelect">여정 시작하기</button>
-  <div class="grid2"><button class="pill dark sm" id="goRandom">랜덤 비행</button><button class="pill dark sm" id="goTickets">티켓 모음 <span id="tcount" class="mono" style="color:var(--yellow)"></span></button></div>
-  <div class="grid2"><button class="pill dark sm" id="goWall" style="opacity:.45">배경화면 (만드는 중)</button><button class="pill dark sm" id="goSettings">설정</button></div>
+  <div class="grid2"><button class="mrow two" id="goMiles" data-en="<span class=&quot;lbl&quot;>Miles · <span id=&quot;kReach&quot;></span></span><b id=&quot;kMiles&quot;></b>"><span class="lbl">마일 · <span id="kReach"></span></span><b id="kMiles"></b></button><button class="mrow two gold" id="goShop" data-en="<span class=&quot;lbl&quot;>Gold · duty-free</span><b><i class=&quot;coin&quot;></i><span id=&quot;kGold&quot;></span></b>"><span class="lbl">골드 · 기내 면세점</span><b><i class="coin"></i><span id="kGold"></span></b></button></div>
+  <div class="legend" data-en="<span><i style=&quot;background:var(--visited)&quot;></i>Visited</span><span><i style=&quot;background:var(--yellow)&quot;></i>Not yet</span><span><i style=&quot;background:#fff&quot;></i>You are here</span>"><span><i style="background:var(--visited)"></i>가 본 공항</span><span><i style="background:var(--yellow)"></i>안 가 본 공항</span><span><i style="background:#fff"></i>지금 위치</span></div>
+  <button class="pill" id="goSelect" data-en="Start a journey">여정 시작하기</button>
+  <div class="grid2"><button class="pill dark sm" id="goRandom" data-en="Random flight">랜덤 비행</button><button class="pill dark sm" id="goTickets" data-en="Tickets <span id=&quot;tcount&quot; class=&quot;mono&quot; style=&quot;color:var(--yellow)&quot;></span>">티켓 모음 <span id="tcount" class="mono" style="color:var(--yellow)"></span></button></div>
+  <div class="grid2"><button class="pill dark sm" id="goWall" style="opacity:.45" data-en="Wallpaper (coming soon)">배경화면 (만드는 중)</button><button class="pill dark sm" id="goSettings" data-en="Settings">설정</button></div>
 </div></div>
 
 <!-- SELECT -->
 <div class="sheet" id="select" hidden><div class="in">
-  <div class="row sp"><h2 id="selTitle">얼마나 집중할까요?</h2><button class="ghost" id="selBack">닫기</button></div>
+  <div class="row sp"><h2 id="selTitle" data-en="How long will you focus?">얼마나 집중할까요?</h2><button class="ghost" id="selBack" data-en="Close">닫기</button></div>
   <div class="row sp" style="align-items:flex-end"><span class="tbig" id="tval">2h 00m</span><span class="lbl" id="selFrom"></span></div>
   <div class="mcost" id="selCost"></div>
-  <div><input type="range" id="tslider" min="0" max="1000" step="1" value="200" aria-label="집중 시간"><div class="ticks" id="ticks"></div></div>
+  <div><input type="range" id="tslider" min="0" max="1000" step="1" value="200" aria-label="집중 시간" data-en-aria-label="Focus time"><div class="ticks" id="ticks"></div></div>
   <div id="destPart" style="display:grid;gap:8px">
-    <input class="search" id="search" type="search" placeholder="공항 코드나 도시로 검색" autocomplete="off">
+    <input class="search" id="search" type="search" placeholder="공항 코드나 도시로 검색" autocomplete="off" data-en-placeholder="Search airport code or city">
     <div class="alist" id="alist"></div>
   </div>
-  <button class="pill" id="toSeat" disabled>좌석 고르기</button>
+  <button class="pill" id="toSeat" disabled data-en="Choose a seat">좌석 고르기</button>
 </div></div>
 
 <!-- SEAT -->
 <div class="full" id="seatView" hidden>
-  <div class="seatkey"><span><i></i>고를 수 있음</span><span><i style="background:radial-gradient(circle at 50% 40%,#4a4a50 0 26%,#1b1b1e 28%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></i>찬 자리</span><span><i style="background:#30d158;width:5px"></i>비상구</span><span><i style="background:#f5f5f7;width:5px"></i>출입구</span></div>
+  <div class="seatkey" data-en="<span><i></i>Available</span><span><i style=&quot;background:radial-gradient(circle at 50% 40%,#4a4a50 0 26%,#1b1b1e 28%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)&quot;></i>Taken</span><span><i style=&quot;background:#30d158;width:5px&quot;></i>Exit</span><span><i style=&quot;background:#f5f5f7;width:5px&quot;></i>Door</span>"><span><i></i>고를 수 있음</span><span><i style="background:radial-gradient(circle at 50% 40%,#4a4a50 0 26%,#1b1b1e 28%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></i>찬 자리</span><span><i style="background:#30d158;width:5px"></i>비상구</span><span><i style="background:#f5f5f7;width:5px"></i>출입구</span></div>
   <div class="hull"><div class="fuse" id="fuse"></div></div>
 </div>
 <div class="seattop" id="seatTop" hidden><h2 id="seatPlane"></h2><div class="seatjump" id="seatJump"></div></div>
-<div class="col l" id="seatBackCol" hidden><button class="rbtn" id="seatBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+<div class="col l" id="seatBackCol" hidden><button class="rbtn" id="seatBack" aria-label="뒤로" data-en-aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
 <div class="focuscard" id="focusCard" hidden>
-  <span class="lbl mono" id="fcSeat">좌석: 01C</span>
+  <span class="lbl mono" id="fcSeat" data-en="Seat: 01C">좌석: 01C</span>
   <div class="fcMiles" id="fcMiles"></div>
-  <div class="carry" aria-disabled="true"><b>무엇을 들고 갈까요? <small>(만드는 중)</small></b><span>카톡·게임은 두고, 비행하는 동안 쓸 앱만 골라 들고 타는 기능이에요. 앱스토어 앱으로 만들 때 열려요.</span></div>
+  <div class="carry" aria-disabled="true" data-en="<b>What will you take on board? <small>(coming soon)</small></b><span>Leave chat and games behind and bring only the apps you need for the flight. Opens in the App Store app.</span>"><b>무엇을 들고 갈까요? <small>(만드는 중)</small></b><span>카톡·게임은 두고, 비행하는 동안 쓸 앱만 골라 들고 타는 기능이에요. 앱스토어 앱으로 만들 때 열려요.</span></div>
   <div class="chips" id="chips" hidden></div>
 </div>
-<div class="bottombar" id="seatBar" hidden><button class="pill" id="toPass" disabled>탑승권 받기</button></div>
+<div class="bottombar" id="seatBar" hidden><button class="pill" id="toPass" disabled data-en="Get boarding pass">탑승권 받기</button></div>
 
 <!-- TICKET -->
 <div class="full" id="ticketView" hidden>
-  <div class="col l"><button class="rbtn" id="passBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+  <div class="col l"><button class="rbtn" id="passBack" aria-label="뒤로" data-en-aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
   <div class="ticketWrap">
     <div class="ticket" id="ticket">
       <div class="tmain"><canvas id="passArt" role="img"></canvas></div>
-      <div class="tstub" id="stub" role="button" tabindex="0" aria-label="탑승권 찢기"><canvas id="stubArt"></canvas></div>
+      <div class="tstub" id="stub" role="button" tabindex="0" aria-label="탑승권 찢기" data-en-aria-label="Tear the boarding pass"><canvas id="stubArt"></canvas></div>
     </div>
     <div class="tstubhint"><canvas id="hintArt" aria-hidden="true"></canvas></div>
-    <button class="pill" id="checkIn" aria-label="탑승 수속" style="width:min(380px,100%);box-sizing:border-box"><canvas id="checkArt"></canvas></button>
+    <button class="pill" id="checkIn" aria-label="탑승 수속" style="width:min(380px,100%);box-sizing:border-box" data-en-aria-label="Check in"><canvas id="checkArt"></canvas></button>
   </div>
 </div>
 
@@ -554,91 +554,91 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 <div class="full" id="readyView" hidden>
   <div class="rv">
     <svg viewBox="0 0 24 24" fill="#111"><path d="M2.5 19h19v2h-19zM22.07 9.64c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.42 5.31-1.43 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg>
-    <h1>객실 문이 닫혔습니다.<br>이륙 준비 완료.</h1>
+    <h1 data-en="Cabin doors are closed.<br>Ready for takeoff.">객실 문이 닫혔습니다.<br>이륙 준비 완료.</h1>
     <div class="prep">
-      <label class="opt" style="opacity:.45"><input type="checkbox" id="optStrict" disabled><span><b>엄격 모드 (만드는 중)</b><small>지금은 화면을 잠그는 것도 딴짓으로 쳐서 쉬어요. 앱스토어 앱으로 만들 때 다른 앱만 막는 방식으로 열려요.</small></span></label>
-      <label class="opt"><input type="checkbox" id="optWarn" checked><span><b>착륙 10분 전 알림</b><small>안내 방송과 진동으로 알려 드려요.</small></span></label>
-      <label class="opt" id="optMealRow"><input type="checkbox" id="optMeal" checked><span><b>기내식과 음료 쉬는 시간</b><small id="optMealInfo"></small></span></label>
-      <div class="restRow" id="restRow" role="group" aria-label="쉬는 시간 비율"></div>
-      <label class="opt" id="optScRow"><input type="checkbox" id="optSc"><span><b>단축어로 방해 금지 + 알람</b><small>출발하면 아이폰 단축어 '몰입 비행'을 실행해요. 방해 금지를 도착 시간까지 켜고, 착륙 10분 전에 시계 타이머가 울려요. 잠금 화면에서도 울려요. <a href="#" id="scHow" style="color:#1a5fd0;font-weight:600;text-decoration:underline">단축어 만드는 법</a></small></span></label>
-      <div class="opt" id="dndNote"><span><b>방해 금지는 직접 켜 주세요</b><small>웹앱은 방해 금지를 대신 켤 수 없어요. 아이폰에서는 단축어로 출발할 때 저절로 켜져요. 빠른 설정에서 방해 금지를 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
+      <label class="opt" style="opacity:.45"><input type="checkbox" id="optStrict" disabled><span data-en="<b>Strict mode (coming soon)</b><small>Right now even locking the screen counts as slacking, so it is paused. It returns in the App Store app, blocking only other apps.</small>"><b>엄격 모드 (만드는 중)</b><small>지금은 화면을 잠그는 것도 딴짓으로 쳐서 쉬어요. 앱스토어 앱으로 만들 때 다른 앱만 막는 방식으로 열려요.</small></span></label>
+      <label class="opt"><input type="checkbox" id="optWarn" checked><span data-en="<b>10-minute landing alert</b><small>An announcement and a vibration let you know.</small>"><b>착륙 10분 전 알림</b><small>안내 방송과 진동으로 알려 드려요.</small></span></label>
+      <label class="opt" id="optMealRow"><input type="checkbox" id="optMeal" checked><span data-en="<b>Meal and drink breaks</b><small id=&quot;optMealInfo&quot;></small>"><b>기내식과 음료 쉬는 시간</b><small id="optMealInfo"></small></span></label>
+      <div class="restRow" id="restRow" role="group" aria-label="쉬는 시간 비율" data-en-aria-label="Break length"></div>
+      <label class="opt" id="optScRow"><input type="checkbox" id="optSc"><span data-en="<b>Do Not Disturb + alarm via Shortcuts</b><small>On departure the app runs the iPhone shortcut 'Molip Flight'. It turns on Do Not Disturb until arrival and sets a Clock timer for 10 minutes before landing, which rings even on the lock screen. <a href=&quot;#&quot; id=&quot;scHow&quot; style=&quot;color:#1a5fd0;font-weight:600;text-decoration:underline&quot;>How to make the shortcut</a></small>"><b>단축어로 방해 금지 + 알람</b><small>출발하면 아이폰 단축어 '몰입 비행'을 실행해요. 방해 금지를 도착 시간까지 켜고, 착륙 10분 전에 시계 타이머가 울려요. 잠금 화면에서도 울려요. <a href="#" id="scHow" style="color:#1a5fd0;font-weight:600;text-decoration:underline">단축어 만드는 법</a></small></span></label>
+      <div class="opt" id="dndNote" data-en="<span><b>Turn on Do Not Disturb yourself</b><small>A web app can't turn on Do Not Disturb for you. On iPhone a shortcut can turn it on when you depart. Use Control Center to turn it on. Airplane mode may hide the map.</small></span>"><span><b>방해 금지는 직접 켜 주세요</b><small>웹앱은 방해 금지를 대신 켤 수 없어요. 아이폰에서는 단축어로 출발할 때 저절로 켜져요. 빠른 설정에서 방해 금지를 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
     </div>
     <p id="readyMiles" style="margin:0;font-size:14px;line-height:1.5;color:#333;text-align:center"></p>
-    <button class="pill" id="go">출발</button>
+    <button class="pill" id="go" data-en="Depart">출발</button>
   </div>
 </div>
 
 <!-- FLIGHT HUD -->
 <div id="hud" hidden>
   <div class="col l">
-    <button class="rbtn" id="btnPause" aria-label="일시정지"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-    <button class="rbtn" id="btnSound" aria-label="소리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></button>
-    <button class="rbtn" id="btnCabin" aria-label="기내 활동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2"/></svg></button>
+    <button class="rbtn" id="btnPause" aria-label="일시정지" data-en-aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <button class="rbtn" id="btnSound" aria-label="소리" data-en-aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></button>
+    <button class="rbtn" id="btnCabin" aria-label="기내 활동" data-en-aria-label="Cabin breaks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2"/></svg></button>
   </div>
   <div class="col r" style="top:calc(68px + var(--st))">
-    <button class="rbtn" id="btnView" aria-label="시점 바꾸기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
-    <button class="rbtn" id="btnNorth" aria-label="북쪽 고정"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 6.5 20 12 16.5 17.5 20Z"/></svg></button>
-    <button class="rbtn" id="btn3D" aria-label="3D로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></button>
-    <button class="rbtn" id="btnWindow" aria-label="창문 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M8.5 9h7" /></svg></button>
+    <button class="rbtn" id="btnView" aria-label="시점 바꾸기" data-en-aria-label="Change view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
+    <button class="rbtn" id="btnNorth" aria-label="북쪽 고정" data-en-aria-label="North up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 6.5 20 12 16.5 17.5 20Z"/></svg></button>
+    <button class="rbtn" id="btn3D" aria-label="3D로 보기" data-en-aria-label="View in 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></button>
+    <button class="rbtn" id="btnWindow" aria-label="창문 보기" data-en-aria-label="Window view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M8.5 9h7" /></svg></button>
   </div>
-  <div class="hudmid" id="hudmid" role="button" tabindex="0" aria-label="내 비행 정보"><span id="hFrom">ICN</span><span class="bar"><i id="hBar"></i></span><span id="hTo">NRT</span><em id="hPhase">순항</em></div>
-  <div class="excuse" id="offer" hidden><span id="offText"></span><button id="offYes">받기</button><button class="no" id="offNo">괜찮아요</button></div>
-  <div class="excuse" id="excuse" hidden><span id="exText">화장실 · 4:59</span><button id="exEnd">돌아왔어요</button></div>
-  <div id="testBar" hidden><span>테스트</span><button data-tsp="1">×1</button><button data-tsp="60">×60</button><button data-tsp="400">×400</button><button id="tMeal">기내식</button><button id="tSnack">간식</button><button id="tLand">착륙</button></div>
-  <div class="strictTag" id="strictTag" hidden>엄격 모드</div>
-  <div class="hudb"><button id="hudTime" aria-label="시간 바꿔 보기"><small id="hTimeL">남은 시간</small><b id="hTime">30<u>min</u></b></button><button class="r" id="hudDist" aria-label="거리 바꿔 보기"><small id="hDistL">남은 거리</small><b id="hDist">190<u>km</u></b></button></div>
+  <div class="hudmid" id="hudmid" role="button" tabindex="0" aria-label="내 비행 정보" data-en-aria-label="My flight info" data-en="<span id=&quot;hFrom&quot;>ICN</span><span class=&quot;bar&quot;><i id=&quot;hBar&quot;></i></span><span id=&quot;hTo&quot;>NRT</span><em id=&quot;hPhase&quot;>Cruise</em>"><span id="hFrom">ICN</span><span class="bar"><i id="hBar"></i></span><span id="hTo">NRT</span><em id="hPhase">순항</em></div>
+  <div class="excuse" id="offer" hidden><span id="offText"></span><button id="offYes" data-en="Take it">받기</button><button class="no" id="offNo" data-en="No thanks">괜찮아요</button></div>
+  <div class="excuse" id="excuse" hidden><span id="exText" data-en="Restroom · 4:59">화장실 · 4:59</span><button id="exEnd" data-en="I'm back">돌아왔어요</button></div>
+  <div id="testBar" hidden><span data-en="Test">테스트</span><button data-tsp="1">×1</button><button data-tsp="60">×60</button><button data-tsp="400">×400</button><button id="tMeal" data-en="Meal">기내식</button><button id="tSnack" data-en="Snack">간식</button><button id="tLand" data-en="Land">착륙</button></div>
+  <div class="strictTag" id="strictTag" hidden data-en="Strict mode">엄격 모드</div>
+  <div class="hudb"><button id="hudTime" aria-label="시간 바꿔 보기" data-en-aria-label="Switch time display" data-en="<small id=&quot;hTimeL&quot;>Time left</small><b id=&quot;hTime&quot;>30<u>min</u></b>"><small id="hTimeL">남은 시간</small><b id="hTime">30<u>min</u></b></button><button class="r" id="hudDist" aria-label="거리 바꿔 보기" data-en-aria-label="Switch distance display" data-en="<small id=&quot;hDistL&quot;>Distance left</small><b id=&quot;hDist&quot;>190<u>km</u></b>"><small id="hDistL">남은 거리</small><b id="hDist">190<u>km</u></b></button></div>
 </div>
 <div class="pop left" id="soundPop" hidden>
-  <button data-snd="off" aria-pressed="true">소리 끔</button>
-  <button data-snd="engine">엔진</button>
-  <button data-snd="rain">빗소리</button>
-  <button data-snd="waves">파도</button>
+  <button data-snd="off" aria-pressed="true" data-en="Sound off">소리 끔</button>
+  <button data-snd="engine" data-en="Engine">엔진</button>
+  <button data-snd="rain" data-en="Rain">빗소리</button>
+  <button data-snd="waves" data-en="Waves">파도</button>
 </div>
 <div class="sheet" id="cabinSheet" hidden style="z-index:12"><div class="in">
-  <div class="row sp"><h2>기내 활동</h2><span class="row"><button class="ghost" id="foodOpen">음식 도감</button><button class="ghost" id="cabinClose">닫기</button></span></div>
-  <span class="lbl">정해진 시간 동안은 앱을 나가도 자리 비움으로 치지 않아요. 비행은 계속돼요.</span>
+  <div class="row sp"><h2 data-en="Cabin breaks">기내 활동</h2><span class="row"><button class="ghost" id="foodOpen" data-en="Food collection">음식 도감</button><button class="ghost" id="cabinClose" data-en="Close">닫기</button></span></div>
+  <span class="lbl" data-en="For the set time you can leave the app without it counting as away. The flight keeps going.">정해진 시간 동안은 앱을 나가도 자리 비움으로 치지 않아요. 비행은 계속돼요.</span>
   <div class="cabinGrid" id="cabinGrid"></div>
 </div></div>
 <div class="sheet" id="pauseSheet" hidden style="z-index:12"><div class="in">
-  <h2>잠시 멈췄어요</h2>
+  <h2 data-en="Paused">잠시 멈췄어요</h2>
   <span class="lbl" id="pauseInfo"></span>
-  <button class="pill" id="resume">비행 계속하기</button>
-  <button class="pill dark" id="divert" style="color:var(--red)">회항하기</button>
+  <button class="pill" id="resume" data-en="Continue flight">비행 계속하기</button>
+  <button class="pill dark" id="divert" style="color:var(--red)" data-en="Divert">회항하기</button>
 </div></div>
 
 <div class="sheet" id="menuSheet" hidden style="z-index:12"><div class="in" style="max-height:78vh">
-  <div class="row sp"><h2 id="menuTitle">기내식</h2><button class="ghost" id="menuClose">닫기</button></div>
+  <div class="row sp"><h2 id="menuTitle" data-en="In-flight meal">기내식</h2><button class="ghost" id="menuClose" data-en="Close">닫기</button></div>
   <span class="lbl" id="menuInfo"></span>
-  <div class="mrule">식사</div>
+  <div class="mrule" data-en="Meal">식사</div>
   <div id="menuMain" style="display:grid;gap:2px"></div>
-  <div class="mrule">음료</div>
+  <div class="mrule" data-en="Drink">음료</div>
   <div class="drinks" id="menuDrink"></div>
-  <button class="pill" id="menuGo" disabled>받기</button>
+  <button class="pill" id="menuGo" disabled data-en="Take it">받기</button>
 </div></div>
 <div class="sheet" id="foodSheet" hidden style="z-index:14"><div class="in" style="max-height:78vh">
-  <div class="row sp"><h2>음식 도감 <span id="foodCount" class="mono" style="font-size:14px;color:var(--yellow)"></span></h2><button class="ghost" id="foodClose">닫기</button></div>
-  <span class="lbl">떠나는 곳과 도착하는 곳에 따라 메뉴가 달라요.</span>
+  <div class="row sp"><h2 data-en="Food collection <span id=&quot;foodCount&quot; class=&quot;mono&quot; style=&quot;font-size:14px;color:var(--yellow)&quot;></span>">음식 도감 <span id="foodCount" class="mono" style="font-size:14px;color:var(--yellow)"></span></h2><button class="ghost" id="foodClose" data-en="Close">닫기</button></div>
+  <span class="lbl" data-en="The menu changes with where you leave from and where you land.">떠나는 곳과 도착하는 곳에 따라 메뉴가 달라요.</span>
   <div class="fgrid" id="foodGrid"></div>
 </div></div>
 <div class="full" id="mealView" hidden>
-  <div class="seatback"><div class="ife"><div class="top"><span id="mealTitle">쉬는 시간</span><span id="mealRoute"></span></div><div class="tm" id="mealTime">15:00</div><div class="bar"><i id="mealBar"></i></div><div class="hint" id="mealHint" role="status"></div></div></div>
+  <div class="seatback"><div class="ife"><div class="top" data-en="<span id=&quot;mealTitle&quot;>Break</span><span id=&quot;mealRoute&quot;></span>"><span id="mealTitle">쉬는 시간</span><span id="mealRoute"></span></div><div class="tm" id="mealTime">15:00</div><div class="bar"><i id="mealBar"></i></div><div class="hint" id="mealHint" role="status"></div></div></div>
   <div class="ttable"><div class="mealtray" id="tray"></div></div>
-  <button class="pill" id="mealEnd" style="width:min(376px,100%);box-sizing:border-box">자리로 돌아가기</button>
-  <button class="ghost" id="mealHide">창밖 보면서 쉬기</button>
+  <button class="pill" id="mealEnd" style="width:min(376px,100%);box-sizing:border-box" data-en="Back to my seat">자리로 돌아가기</button>
+  <button class="ghost" id="mealHide" data-en="Rest by the window">창밖 보면서 쉬기</button>
 </div>
 
 <div class="sheet" id="reasonSheet" hidden style="z-index:13"><div class="in" style="max-height:72vh">
-  <div class="row sp"><h2 id="reasonTitle">왜 멈추나요?</h2><button class="ghost" id="reasonBack">뒤로</button></div>
+  <div class="row sp"><h2 id="reasonTitle" data-en="Why stop?">왜 멈추나요?</h2><button class="ghost" id="reasonBack" data-en="Back">뒤로</button></div>
   <span class="lbl" id="reasonInfo"></span>
   <div class="cabinGrid" id="reasonGrid"></div>
-  <button class="pill dark" id="reasonGo" style="color:var(--red)" disabled>회항하기</button>
+  <button class="pill dark" id="reasonGo" style="color:var(--red)" disabled data-en="Divert">회항하기</button>
 </div></div>
 
 <!-- WINDOW -->
 <div class="full" id="winView" hidden>
   <div class="bezel side l" aria-hidden="true"><div class="frame"><div class="glass"></div></div></div>
   <div class="bezel side r" aria-hidden="true"><div class="frame"><div class="glass"></div></div></div>
-  <div class="bezel main"><div class="frame"><div class="glass" id="glass"><canvas id="sky" role="img" aria-label="비행기 창밖 풍경"></canvas>
+  <div class="bezel main"><div class="frame"><div class="glass" id="glass"><canvas id="sky" role="img" aria-label="비행기 창밖 풍경" data-en-aria-label="View out of the plane window"></canvas>
     <svg id="wing" viewBox="0 0 180 139" preserveAspectRatio="none" aria-hidden="true"><defs>
       <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f979f"/><stop offset=".35" stop-color="#dfe3e7"/><stop offset=".7" stop-color="#bcc3ca"/><stop offset="1" stop-color="#8a929a"/></linearGradient>
       <radialGradient id="ws"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -657,176 +657,177 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
   <div class="wininfo" id="winInfo"></div>
 </div>
 
-<div class="full" id="dimView" hidden role="button" tabindex="0" aria-label="화면 켜기"><div class="d" id="dimBox"><span id="dimRoute"></span><b id="dimTime"></b><u><i id="dimBar"></i></u><small>누르면 다시 밝아져요</small></div></div>
+<div class="full" id="dimView" hidden role="button" tabindex="0" aria-label="화면 켜기" data-en-aria-label="Wake the screen"><div class="d" id="dimBox" data-en="<span id=&quot;dimRoute&quot;></span><b id=&quot;dimTime&quot;></b><u><i id=&quot;dimBar&quot;></i></u><small>Tap to brighten</small>"><span id="dimRoute"></span><b id="dimTime"></b><u><i id="dimBar"></i></u><small>누르면 다시 밝아져요</small></div></div>
 
 <!-- 3D -->
-<div class="full" id="view3" hidden><canvas id="sky3" role="img" aria-label="비행기 바깥 풍경"></canvas><canvas id="mesh3" aria-hidden="true"></canvas><canvas id="cock" aria-hidden="true"></canvas></div>
-<div id="v3Bar" hidden><button data-v3="out">옆모습</button><button data-v3="cock">조종석</button><button data-v3="">닫기</button></div>
+<div class="full" id="view3" hidden><canvas id="sky3" role="img" aria-label="비행기 바깥 풍경" data-en-aria-label="View outside the plane"></canvas><canvas id="mesh3" aria-hidden="true"></canvas><canvas id="cock" aria-hidden="true"></canvas></div>
+<div id="v3Bar" hidden><button data-v3="out" data-en="Side view">옆모습</button><button data-v3="cock" data-en="Cockpit">조종석</button><button data-v3="" data-en="Close">닫기</button></div>
 
-<div class="caption" id="caption" hidden><small>기내 방송</small><span id="capText"></span></div>
+<div class="caption" id="caption" hidden data-en="<small>Announcement</small><span id=&quot;capText&quot;></span>"><small>기내 방송</small><span id="capText"></span></div>
 
 <!-- DONE -->
 <div class="full" id="doneView" hidden>
   <div class="donecard">
-    <span class="lbl" id="doneSub">도착</span>
+    <span class="lbl" id="doneSub" data-en="Arrived">도착</span>
     <h2 id="doneTitle"></h2>
     <div class="big" id="doneTime"></div>
     <span class="lbl" id="doneNote"></span>
     <span id="doneMiles" style="font-size:15px;color:var(--yellow);text-align:center;line-height:1.45"></span>
     <span id="doneGold" style="font-size:14px;color:#ffdf8f" hidden></span>
-    <span class="badge" id="doneBadge" hidden>새로운 공항!</span>
-    <button class="pill" id="layover" style="width:100%;margin-top:8px">5분 환승 휴식</button>
-    <button class="pill dark" id="toHome" style="width:100%">홈으로</button>
+    <span class="badge" id="doneBadge" hidden data-en="New airport!">새로운 공항!</span>
+    <button class="pill" id="layover" style="width:100%;margin-top:8px" data-en="5-minute layover">5분 환승 휴식</button>
+    <button class="pill dark" id="toHome" style="width:100%" data-en="Home">홈으로</button>
   </div>
 </div>
 
 <!-- RADAR -->
 <div id="infoCard" hidden></div>
 <div class="sheet" id="apSheet" hidden style="z-index:13"><div class="in" style="max-height:74vh">
-  <div class="row sp"><h2 id="apName"></h2><button class="ghost" id="apClose">닫기</button></div>
+  <div class="row sp"><h2 id="apName"></h2><button class="ghost" id="apClose" data-en="Close">닫기</button></div>
   <span class="lbl" id="apInfo"></span>
   <div class="board" id="apDep"></div><div class="board" id="apArr"></div>
   <button class="pill" id="apFly"></button>
 </div></div>
 <div class="full" id="logView" hidden><div class="logIn">
-  <div class="shopTop" style="background:linear-gradient(#050506 80%,transparent)"><h2>내 비행 기록</h2><button class="ghost" id="logClose">닫기</button></div>
+  <div class="shopTop" style="background:linear-gradient(#050506 80%,transparent)"><h2 data-en="My flight log">내 비행 기록</h2><button class="ghost" id="logClose" data-en="Close">닫기</button></div>
   <div id="logBody" style="display:grid;gap:22px"></div>
 </div></div>
 
 <!-- SHOP -->
 <div class="full" id="shopView" hidden><div class="shopIn">
-  <div class="shopTop"><h2>기내 면세점</h2><span class="row"><b><i class="coin"></i><span id="shopGold"></span></b><button class="ghost" id="shopClose">닫기</button></span></div>
-  <span class="lbl">도착하면 12분에 1골드, 처음 가는 공항이면 5골드를 더 받아요. 골드는 잃지 않아요. 진짜 돈이 아니고, 마일을 사거나 비행을 빨리 끝낼 수는 없어요.</span>
+  <div class="shopTop"><h2 data-en="Duty-free shop">기내 면세점</h2><span class="row"><b><i class="coin"></i><span id="shopGold"></span></b><button class="ghost" id="shopClose" data-en="Close">닫기</button></span></div>
+  <span class="lbl" data-en="Earn 1 gold per 12 minutes on arrival, plus 5 for a new airport. Gold is never lost. It isn't real money, and it can't buy miles or end a flight early.">도착하면 12분에 1골드, 처음 가는 공항이면 5골드를 더 받아요. 골드는 잃지 않아요. 진짜 돈이 아니고, 마일을 사거나 비행을 빨리 끝낼 수는 없어요.</span>
   <div id="shopList" style="display:grid;gap:12px"></div>
 </div></div>
 <div class="sheet" id="buySheet" hidden style="z-index:18"><div class="in">
-  <div class="row sp"><h2 id="buyTitle"></h2><button class="ghost" id="buyClose">닫기</button></div>
+  <div class="row sp"><h2 id="buyTitle"></h2><button class="ghost" id="buyClose" data-en="Close">닫기</button></div>
   <span class="lbl" id="buyInfo"></span>
   <button class="pill" id="buyGo"></button>
 </div></div>
 <div id="replayBar" hidden><div class="in">
-  <div class="row sp"><b id="rpTitle" style="font-size:15px"></b><button class="ghost" id="rpClose">닫기</button></div>
-  <input type="range" id="rpSeek" min="0" max="1000" value="0" aria-label="비행 시점">
-  <div class="spds"><button class="spd" id="rpPlay" aria-label="재생"></button><button class="spd" data-spd="1">실시간</button><button class="spd" data-spd="40">×40</button><button class="spd" data-spd="400">×400</button></div>
+  <div class="row sp"><b id="rpTitle" style="font-size:15px"></b><button class="ghost" id="rpClose" data-en="Close">닫기</button></div>
+  <input type="range" id="rpSeek" min="0" max="1000" value="0" aria-label="비행 시점" data-en-aria-label="Flight position">
+  <div class="spds"><button class="spd" id="rpPlay" aria-label="재생" data-en-aria-label="Play"></button><button class="spd" data-spd="1" data-en="Real time">실시간</button><button class="spd" data-spd="40">×40</button><button class="spd" data-spd="400">×400</button></div>
 </div></div>
 
 <!-- PRIVACY -->
 <div class="sheet" id="privSheet" hidden style="z-index:17"><div class="in" style="max-height:78vh">
-  <div class="row sp"><h2>개인정보 안내</h2><button class="ghost" id="privClose">닫기</button></div>
+  <div class="row sp"><h2 data-en="Privacy">개인정보 안내</h2><button class="ghost" id="privClose" data-en="Close">닫기</button></div>
   <div style="display:grid;gap:12px;font-size:14px;line-height:1.6;color:#d8d8de">
-    <p style="margin:0"><b style="color:#fff">기록은 이 기기에만 있어요.</b><br>티켓, 마일, 골드, 설정은 휴대폰 브라우저 안에 저장돼요. 저희 서버로 보내지 않고, 서버도 없어요. 앱을 지우거나 사이트 데이터를 지우면 함께 사라져요.</p>
-    <p style="margin:0"><b style="color:#fff">회원가입, 위치, 광고, 방문 분석이 없어요.</b><br>이름, 이메일, 위치, 연락처, 사진을 묻거나 모으지 않아요. 지도 위의 내 위치는 게임 속 위치예요.</p>
-    <p style="margin:0"><b style="color:#fff">지도와 글꼴을 불러올 때</b><br>GitHub Pages, OpenFreeMap, Esri, unpkg, jsDelivr, Google Fonts에 접속해요. 이때 인터넷 주소(IP) 같은 접속 정보가 그 회사들에 전달될 수 있고, 각 회사의 방침을 따라요.</p>
-    <p style="margin:0"><b style="color:#fff">알림과 단축어</b><br>알림은 허락했을 때만, 이 기기 안에서 보내요. 아이폰 단축어를 켜면 비행 시간(분) 숫자 하나만 단축어 앱에 넘겨요.</p>
-    <p style="margin:0"><b style="color:#fff">배경화면 만들기와 공유</b><br>이미지는 기기 안에서 만들고, 직접 공유할 때만 밖으로 나가요.</p>
-    <p style="margin:0"><b style="color:#fff">기록 옮기기</b><br>기록 파일은 직접 저장을 누를 때만 기기 안에서 만들고, 고른 곳에만 저장돼요.</p>
-    <span class="lbl">2026년 11월 25일부터 · 비행, 날씨, 전광판은 게임 속 정보예요.</span>
+    <p style="margin:0" data-en="<b style=&quot;color:#fff&quot;>Your records stay on this device.</b><br>Tickets, miles, gold and settings are stored in your phone's browser. Nothing is sent to us, and there is no server. Deleting the app or the site data removes them."><b style="color:#fff">기록은 이 기기에만 있어요.</b><br>티켓, 마일, 골드, 설정은 휴대폰 브라우저 안에 저장돼요. 저희 서버로 보내지 않고, 서버도 없어요. 앱을 지우거나 사이트 데이터를 지우면 함께 사라져요.</p>
+    <p style="margin:0" data-en="<b style=&quot;color:#fff&quot;>No sign-up, location, ads or analytics.</b><br>We never ask for or collect your name, email, location, contacts or photos. Your position on the map is your in-game position."><b style="color:#fff">회원가입, 위치, 광고, 방문 분석이 없어요.</b><br>이름, 이메일, 위치, 연락처, 사진을 묻거나 모으지 않아요. 지도 위의 내 위치는 게임 속 위치예요.</p>
+    <p style="margin:0" data-en="<b style=&quot;color:#fff&quot;>When loading maps and fonts</b><br>The app connects to GitHub Pages, OpenFreeMap, Esri, unpkg, jsDelivr and Google Fonts. Connection details such as your IP address may reach those companies under their own policies."><b style="color:#fff">지도와 글꼴을 불러올 때</b><br>GitHub Pages, OpenFreeMap, Esri, unpkg, jsDelivr, Google Fonts에 접속해요. 이때 인터넷 주소(IP) 같은 접속 정보가 그 회사들에 전달될 수 있고, 각 회사의 방침을 따라요.</p>
+    <p style="margin:0" data-en="<b style=&quot;color:#fff&quot;>Notifications and Shortcuts</b><br>Notifications are sent on this device only, and only if you allow them. With the iPhone shortcut on, only the flight length in minutes is passed to the Shortcuts app."><b style="color:#fff">알림과 단축어</b><br>알림은 허락했을 때만, 이 기기 안에서 보내요. 아이폰 단축어를 켜면 비행 시간(분) 숫자 하나만 단축어 앱에 넘겨요.</p>
+    <p style="margin:0" data-en="<b style=&quot;color:#fff&quot;>Making and sharing wallpapers</b><br>Images are made on the device and leave it only when you share them."><b style="color:#fff">배경화면 만들기와 공유</b><br>이미지는 기기 안에서 만들고, 직접 공유할 때만 밖으로 나가요.</p>
+    <p style="margin:0" data-en="<b style=&quot;color:#fff&quot;>Moving your records</b><br>A record file is made on the device only when you tap Save, and is saved only where you choose."><b style="color:#fff">기록 옮기기</b><br>기록 파일은 직접 저장을 누를 때만 기기 안에서 만들고, 고른 곳에만 저장돼요.</p>
+    <span class="lbl" data-en="Since November 25, 2026 · Flights, weather and boards are in-game information.">2026년 11월 25일부터 · 비행, 날씨, 전광판은 게임 속 정보예요.</span>
   </div>
 </div></div>
 
 <!-- MILES -->
 <div class="sheet" id="milesSheet" hidden style="z-index:16"><div class="in">
-  <div class="row sp"><h2>마일</h2><button class="ghost" id="milesClose">닫기</button></div>
-  <span class="lbl">비행할 때 1분에 10마일을 보증금으로 걸어요. 마일이 많을수록 멀리 갈 수 있어요. 진짜 돈이 아니에요.</span>
+  <div class="row sp"><h2 data-en="Miles">마일</h2><button class="ghost" id="milesClose" data-en="Close">닫기</button></div>
+  <span class="lbl" data-en="Each flight puts down 10 miles per minute as a deposit. More miles take you farther. They aren't real money.">비행할 때 1분에 10마일을 보증금으로 걸어요. 마일이 많을수록 멀리 갈 수 있어요. 진짜 돈이 아니에요.</span>
   <div class="mrules">
-    <div><span>도착</span><span>보증금 전부 + 20%</span></div>
-    <div><span>회항</span><span>보증금 절반을 잃음</span></div>
-    <div><span>비즈니스 · 좌석 값 1분에 0.5</span><span>도착하면 +27%</span></div>
-    <div><span>1등석 · 좌석 값 1분에 1.5</span><span>도착하면 +40%</span></div>
-    <div><span>출발 1분 안에 취소</span><span>전부 돌려받음</span></div>
-    <div><span>마일이 부족할 때</span><span>1시간까지 무료</span></div>
-    <div><span>앱이 꺼졌을 때</span><span>다시 열면 이어서 비행</span></div>
+    <div data-en="<span>Arrive</span><span>Full deposit + 20%</span>"><span>도착</span><span>보증금 전부 + 20%</span></div>
+    <div data-en="<span>Divert</span><span>Lose half the deposit</span>"><span>회항</span><span>보증금 절반을 잃음</span></div>
+    <div data-en="<span>Business · seat fee 0.5 per min</span><span>+27% on arrival</span>"><span>비즈니스 · 좌석 값 1분에 0.5</span><span>도착하면 +27%</span></div>
+    <div data-en="<span>First · seat fee 1.5 per min</span><span>+40% on arrival</span>"><span>1등석 · 좌석 값 1분에 1.5</span><span>도착하면 +40%</span></div>
+    <div data-en="<span>Cancel within 1 min</span><span>Full refund</span>"><span>출발 1분 안에 취소</span><span>전부 돌려받음</span></div>
+    <div data-en="<span>Short on miles</span><span>Free up to 1 hour</span>"><span>마일이 부족할 때</span><span>1시간까지 무료</span></div>
+    <div data-en="<span>If the app closes</span><span>Reopen to keep flying</span>"><span>앱이 꺼졌을 때</span><span>다시 열면 이어서 비행</span></div>
   </div>
-  <span class="lbl">1시간 안에 갈 공항이 없는 곳에서는 가장 가까운 공항까지 무료예요. 좌석 값은 도착해도 돌려받지 않지만, 항공사처럼 좋은 좌석일수록 보너스가 커서 어떤 길이로 타도 조금 더 남아요. 무료 비행은 일반석만 탈 수 있어요.</span>
+  <span class="lbl" data-en="Where no airport is within 1 hour, the nearest one is free. Seat fees aren't refunded on arrival, but like airlines, better seats earn bigger bonuses, so you always gain a little more at any length. Free flights are economy only.">1시간 안에 갈 공항이 없는 곳에서는 가장 가까운 공항까지 무료예요. 좌석 값은 도착해도 돌려받지 않지만, 항공사처럼 좋은 좌석일수록 보너스가 커서 어떤 길이로 타도 조금 더 남아요. 무료 비행은 일반석만 탈 수 있어요.</span>
 </div></div>
 
 <!-- INSTALL GUIDE -->
 <div class="sheet" id="settingsSheet" hidden style="z-index:16"><div class="in">
-  <div class="row sp"><h2>설정</h2><button class="ghost" id="settingsClose">닫기</button></div>
+  <div class="row sp"><h2 data-en="Settings">설정</h2><button class="ghost" id="settingsClose" data-en="Close">닫기</button></div>
   <button class="pill dark sm" id="testToggle"></button>
   <span class="lbl" id="testInfo"></span>
   <button class="pill dark sm" id="dimToggle"></button>
   <div class="grid2"><button class="pill dark sm" id="paToggle"></button><button class="pill dark sm" id="winToggle"></button></div>
-  <button class="pill dark sm" id="logOpen">내 비행 기록과 비행기 도감</button>
-  <button class="pill dark sm" id="foodOpen2">음식 도감</button>
-  <button class="pill dark sm" id="privOpen">개인정보 안내</button>
-  <button class="pill dark sm" id="bakOpen">기록 옮기기</button>
-  <button class="pill dark sm" id="gapOpen">화면 아래가 비어 보일 때</button>
-  <button class="pill dark sm" id="goInstall" style="color:var(--yellow)">앱으로 설치</button>
-  <button class="pill dark sm" id="logNews">업데이트 기록</button>
+  <button class="pill dark sm" id="logOpen" data-en="My flight log and plane collection">내 비행 기록과 비행기 도감</button>
+  <button class="pill dark sm" id="foodOpen2" data-en="Food collection">음식 도감</button>
+  <button class="pill dark sm" id="privOpen" data-en="Privacy">개인정보 안내</button>
+  <button class="pill dark sm" id="bakOpen" data-en="Move my records">기록 옮기기</button>
+  <button class="pill dark sm" id="gapOpen" data-en="Empty space at the bottom?">화면 아래가 비어 보일 때</button>
+  <button class="pill dark sm" id="goInstall" style="color:var(--yellow)" data-en="Install as app">앱으로 설치</button>
+  <button class="pill dark sm" id="langToggle"></button>
+  <button class="pill dark sm" id="logNews" data-en="Update log">업데이트 기록</button>
   <div class="mono" id="verLine" style="text-align:center;font-size:11px;color:#8a8a91;margin-top:2px"></div>
 </div></div>
 
 <div class="sheet" id="newsSheet" hidden style="z-index:18"><div class="in" style="max-height:78vh">
-  <div class="row sp"><h2>업데이트 기록</h2><button class="ghost" id="newsClose">닫기</button></div>
+  <div class="row sp"><h2 data-en="Update log">업데이트 기록</h2><button class="ghost" id="newsClose" data-en="Close">닫기</button></div>
   <div id="newsList" style="display:grid;gap:10px;font-size:14px;line-height:1.5;color:#d8d8de"></div>
 </div></div>
 
 <div class="sheet" id="bakSheet" hidden style="z-index:18"><div class="in" style="max-height:78vh">
-  <div class="row sp"><h2>기록 옮기기</h2><button class="ghost" id="bakClose">닫기</button></div>
-  <span class="lbl">아이콘을 지우면 기록도 같이 지워져요. 먼저 파일로 저장해 두면 다시 추가한 뒤에 그대로 불러올 수 있어요.</span>
-  <button class="pill dark sm" id="bakSave">기록 파일로 저장</button>
-  <button class="pill dark sm" id="bakLoad">저장한 기록 불러오기</button>
+  <div class="row sp"><h2 data-en="Move my records">기록 옮기기</h2><button class="ghost" id="bakClose" data-en="Close">닫기</button></div>
+  <span class="lbl" data-en="Deleting the icon deletes your records too. Save them to a file first, and you can load them after adding the icon again.">아이콘을 지우면 기록도 같이 지워져요. 먼저 파일로 저장해 두면 다시 추가한 뒤에 그대로 불러올 수 있어요.</span>
+  <button class="pill dark sm" id="bakSave" data-en="Save records to a file">기록 파일로 저장</button>
+  <button class="pill dark sm" id="bakLoad" data-en="Load saved records">저장한 기록 불러오기</button>
   <input type="file" id="bakFile" accept=".txt,.json,text/plain,application/json" hidden>
   <span class="lbl" id="bakInfo" role="status"></span>
 </div></div>
 
 <div class="sheet" id="gapSheet" hidden style="z-index:17"><div class="in" style="max-height:78vh">
-  <div class="row sp"><h2>화면 아래가 비어 보일 때</h2><button class="ghost" id="gapClose">닫기</button></div>
+  <div class="row sp"><h2 data-en="Empty space at the bottom?">화면 아래가 비어 보일 때</h2><button class="ghost" id="gapClose" data-en="Close">닫기</button></div>
   <span class="lbl" id="gapWhy"></span>
-  <button class="pill dark sm" id="gapFix">화면 다시 맞추기</button>
+  <button class="pill dark sm" id="gapFix" data-en="Refit the screen">화면 다시 맞추기</button>
   <div class="steps">
-    <div><b>기록 옮기기</b>에서 기록을 파일로 저장해요. 아이콘을 지우면 기록도 지워져서 꼭 먼저 해야 해요.</div>
-    <div>홈 화면에서 몰입 비행 아이콘을 길게 눌러 지워요.</div>
-    <div>Safari에서 앱 주소를 열고 공유에서 <b>홈 화면에 추가</b>를 눌러요.</div>
-    <div>새 아이콘으로 열고 <b>저장한 기록 불러오기</b>를 눌러요.</div>
+    <div data-en="In <b>Move my records</b>, save your records to a file. Deleting the icon deletes your records, so do this first."><b>기록 옮기기</b>에서 기록을 파일로 저장해요. 아이콘을 지우면 기록도 지워져서 꼭 먼저 해야 해요.</div>
+    <div data-en="On the home screen, press and hold the Molip Flight icon and delete it.">홈 화면에서 몰입 비행 아이콘을 길게 눌러 지워요.</div>
+    <div data-en="Open the app address in Safari and tap <b>Add to Home Screen</b> in the Share menu.">Safari에서 앱 주소를 열고 공유에서 <b>홈 화면에 추가</b>를 눌러요.</div>
+    <div data-en="Open the new icon and tap <b>Load saved records</b>.">새 아이콘으로 열고 <b>저장한 기록 불러오기</b>를 눌러요.</div>
   </div>
-  <button class="pill dark sm" id="gapBak">기록 옮기기</button>
+  <button class="pill dark sm" id="gapBak" data-en="Move my records">기록 옮기기</button>
   <div class="mono" id="gapNums" style="font-size:11px;line-height:1.7;color:#8a8a91;white-space:pre-line"></div>
 </div></div>
 
 <div class="sheet" id="installSheet" hidden style="z-index:17"><div class="in">
-  <div class="row sp"><h2>휴대폰에 앱으로 설치</h2><button class="ghost" id="installClose">닫기</button></div>
+  <div class="row sp"><h2 data-en="Install on your phone">휴대폰에 앱으로 설치</h2><button class="ghost" id="installClose" data-en="Close">닫기</button></div>
   <div class="steps" id="installSteps"></div>
-  <span class="lbl">설치하면 홈 화면 아이콘으로 바로 열리고, 주소창 없이 전체 화면으로 실행돼요.</span>
+  <span class="lbl" data-en="Once installed it opens from the home screen icon, full screen without the address bar.">설치하면 홈 화면 아이콘으로 바로 열리고, 주소창 없이 전체 화면으로 실행돼요.</span>
 </div></div>
 
 <div class="sheet" id="scSheet" hidden style="z-index:17"><div class="in" style="max-height:80vh;overflow:auto">
-  <div class="row sp"><h2>단축어 '몰입 비행' 만들기</h2><button class="ghost" id="scClose">닫기</button></div>
+  <div class="row sp"><h2 data-en="Make the 'Molip Flight' shortcut">단축어 '몰입 비행' 만들기</h2><button class="ghost" id="scClose" data-en="Close">닫기</button></div>
   <div class="steps">
-    <div><b>단축어</b> 앱에서 오른쪽 위 <b>+</b>를 누르고, 이름을 <b>몰입 비행</b>으로 정해요. 띄어쓰기까지 똑같이 써 주세요.</div>
-    <div><b>계산</b> 동작을 추가해서 <b>단축어 입력 − 10</b>으로 만들어요.</div>
-    <div><b>타이머 시작</b> 동작을 추가하고 시간을 <b>계산 결과</b> <b>분</b>으로 해요. 착륙 10분 전에 울리는 알람이에요.</div>
-    <div><b>날짜 조절</b> 동작을 추가해서 <b>현재 날짜</b>에 <b>단축어 입력</b> <b>분</b>을 더해요.</div>
-    <div><b>집중 모드 설정</b> 동작을 추가하고 <b>방해 금지 켜기</b>, 끄는 때는 <b>시간 → 조절된 날짜</b>로 해요. 도착하면 저절로 꺼져요.</div>
-    <div>앱에서 <b>단축어로 방해 금지 + 알람</b>을 켜고 출발하면, 단축어 앱이 잠깐 열렸다가 실행돼요. 왼쪽 위 <b>◀</b>나 화면 아래를 쓸어 올려서 몰입 비행으로 돌아오면 돼요.</div>
+    <div data-en="In the <b>Shortcuts</b> app tap <b>+</b> at the top right and name it <b>Molip Flight</b>, spelled exactly the same."><b>단축어</b> 앱에서 오른쪽 위 <b>+</b>를 누르고, 이름을 <b>몰입 비행</b>으로 정해요. 띄어쓰기까지 똑같이 써 주세요.</div>
+    <div data-en="Add a <b>Calculate</b> action and make it <b>Shortcut Input − 10</b>."><b>계산</b> 동작을 추가해서 <b>단축어 입력 − 10</b>으로 만들어요.</div>
+    <div data-en="Add a <b>Start Timer</b> action and set it to <b>Calculation Result</b> <b>minutes</b>. This alarm rings 10 minutes before landing."><b>타이머 시작</b> 동작을 추가하고 시간을 <b>계산 결과</b> <b>분</b>으로 해요. 착륙 10분 전에 울리는 알람이에요.</div>
+    <div data-en="Add an <b>Adjust Date</b> action that adds <b>Shortcut Input</b> <b>minutes</b> to the <b>Current Date</b>."><b>날짜 조절</b> 동작을 추가해서 <b>현재 날짜</b>에 <b>단축어 입력</b> <b>분</b>을 더해요.</div>
+    <div data-en="Add a <b>Set Focus</b> action: <b>turn Do Not Disturb on</b> until <b>Time → Adjusted Date</b>. It turns off by itself on arrival."><b>집중 모드 설정</b> 동작을 추가하고 <b>방해 금지 켜기</b>, 끄는 때는 <b>시간 → 조절된 날짜</b>로 해요. 도착하면 저절로 꺼져요.</div>
+    <div data-en="Turn on <b>Do Not Disturb + alarm via Shortcuts</b> in the app and depart: the Shortcuts app opens briefly and runs it. Tap <b>◀</b> at the top left or swipe up from the bottom to come back to Molip Flight.">앱에서 <b>단축어로 방해 금지 + 알람</b>을 켜고 출발하면, 단축어 앱이 잠깐 열렸다가 실행돼요. 왼쪽 위 <b>◀</b>나 화면 아래를 쓸어 올려서 몰입 비행으로 돌아오면 돼요.</div>
   </div>
-  <span class="lbl">앱이 보내는 값은 비행 시간(분) 숫자 하나예요. 엄격 모드여도 단축어가 도는 1분 동안은 딴짓으로 치지 않아요.</span>
+  <span class="lbl" data-en="The app passes just one number, the flight length in minutes. Even in strict mode the one minute the shortcut runs doesn't count as away.">앱이 보내는 값은 비행 시간(분) 숫자 하나예요. 엄격 모드여도 단축어가 도는 1분 동안은 딴짓으로 치지 않아요.</span>
 </div></div>
 
 <!-- WALLPAPER -->
 <div class="full" id="wallView" hidden>
   <div class="wallIn">
-    <div class="row sp" style="width:100%"><h2>배경화면 만들기</h2><button class="ghost" id="wallClose">닫기</button></div>
-    <div class="seg2" id="wallKind"><button data-wk="lock" aria-pressed="true">잠금화면</button><button data-wk="home" aria-pressed="false">바탕화면</button></div>
-    <div class="seg2" id="wallTheme"><button data-wt="night" aria-pressed="true">밤하늘</button><button data-wt="dawn" aria-pressed="false">새벽</button><button data-wt="paper" aria-pressed="false">종이</button></div>
-    <img id="wallImg" alt="내 비행 기록으로 만든 배경화면 미리보기">
-    <button class="pill" id="wallSave" style="width:100%">이미지 저장</button>
-    <span class="lbl" style="text-align:center">저장한 뒤 휴대폰 설정 → 배경화면에서 지정해 주세요.<br>아이폰은 이미지를 길게 눌러 '사진에 저장'을 눌러도 돼요.</span>
+    <div class="row sp" style="width:100%"><h2 data-en="Make a wallpaper">배경화면 만들기</h2><button class="ghost" id="wallClose" data-en="Close">닫기</button></div>
+    <div class="seg2" id="wallKind"><button data-wk="lock" aria-pressed="true" data-en="Lock screen">잠금화면</button><button data-wk="home" aria-pressed="false" data-en="Home screen">바탕화면</button></div>
+    <div class="seg2" id="wallTheme"><button data-wt="night" aria-pressed="true" data-en="Night sky">밤하늘</button><button data-wt="dawn" aria-pressed="false" data-en="Dawn">새벽</button><button data-wt="paper" aria-pressed="false" data-en="Paper">종이</button></div>
+    <img id="wallImg" alt="내 비행 기록으로 만든 배경화면 미리보기" data-en-alt="Preview of a wallpaper made from your flight log">
+    <button class="pill" id="wallSave" style="width:100%" data-en="Save image">이미지 저장</button>
+    <span class="lbl" style="text-align:center" data-en="After saving, set it in your phone's Settings → Wallpaper.<br>On iPhone you can also press and hold the image and tap 'Save to Photos'.">저장한 뒤 휴대폰 설정 → 배경화면에서 지정해 주세요.<br>아이폰은 이미지를 길게 눌러 '사진에 저장'을 눌러도 돼요.</span>
   </div>
 </div>
 
 <!-- LAYOVER BREAK -->
 <div class="full" id="breakView" hidden>
   <div class="brk">
-    <span class="lbl" style="letter-spacing:.2em">환승 라운지</span>
+    <span class="lbl" style="letter-spacing:.2em" data-en="Transfer lounge">환승 라운지</span>
     <div class="ringwrap">
       <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/>
         <circle id="brRing" cx="60" cy="60" r="54" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg>
       <b id="brTime" class="mono">5:00</b>
     </div>
-    <p>물 한 잔 마시고 기지개를 켜 보세요.<br>휴식이 끝나면 다음 비행을 고를 수 있어요.</p>
-    <button class="pill dark sm" id="brSkip">휴식 건너뛰기</button>
+    <p data-en="Have a glass of water and stretch.<br>When the break ends you can pick your next flight.">물 한 잔 마시고 기지개를 켜 보세요.<br>휴식이 끝나면 다음 비행을 고를 수 있어요.</p>
+    <button class="pill dark sm" id="brSkip" data-en="Skip break">휴식 건너뛰기</button>
   </div>
 </div>
 
@@ -834,12 +835,12 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 <div class="full" id="tickets" hidden>
   <div class="tkWrap">
     <div class="tkHead">
-      <div class="row sp"><h1>티켓 모음</h1><button class="rbtn" id="ticketsBack" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="row sp"><h1 data-en="Tickets">티켓 모음</h1><button class="rbtn" id="ticketsBack" aria-label="닫기" data-en-aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="tkSum" id="tkSum"></div>
       <div class="seg2" id="tkFilter">
-        <button data-tf="all" aria-pressed="true">전체</button>
-        <button data-tf="landed" aria-pressed="false">도착</button>
-        <button data-tf="other" aria-pressed="false">회항·미완료</button>
+        <button data-tf="all" aria-pressed="true" data-en="All">전체</button>
+        <button data-tf="landed" aria-pressed="false" data-en="Arrived">도착</button>
+        <button data-tf="other" aria-pressed="false" data-en="Diverted · unfinished">회항·미완료</button>
       </div>
     </div>
     <div class="tlist" id="tlist"></div>
@@ -851,6 +852,14 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+/* ---------- language: Korean or English, from the setting or the phone ---------- */
+const EN=(()=>{try{const l=localStorage.getItem('mf-lang');if(l)return l==='en'}catch(e){}return !/^ko/i.test(navigator.language||'')})();
+if(EN){
+  document.documentElement.lang='en';document.title='Molip Flight';
+  const t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(t)t.content='Molip Flight';
+  document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+  for(const a of ['placeholder','aria-label','alt','title'])document.querySelectorAll('[data-en-'+a+']').forEach(e=>e.setAttribute(a,e.getAttribute('data-en-'+a)));
+}
 const R=6371, rad=Math.PI/180;
 
 /* ---------- vector geo helpers ---------- */
@@ -1060,20 +1069,21 @@ SCL|산티아고|-70.79|-33.39|-3
 EZE|부에노스아이레스|-58.54|-34.82|-3
 GRU|상파울루|-46.47|-23.43|-3
 GIG|리우데자네이루|-43.24|-22.81|-3`.split('\n').map(l=>{const [c,n,lon,lat,tz]=l.split('|');return {c,n,ll:[+lon,+lat],tz:+tz,v:vec(+lon,+lat)}});
+if(EN){const N={ICN:"Seoul/Incheon",GMP:"Seoul/Gimpo",PUS:"Busan",CJU:"Jeju",TAE:"Daegu",KWJ:"Gwangju",RSU:"Yeosu",USN:"Ulsan",YNY:"Yangyang",CJJ:"Cheongju",MWX:"Muan",KPO:"Pohang",FNJ:"Pyongyang",NRT:"Tokyo/Narita",HND:"Tokyo/Haneda",KIX:"Osaka/Kansai",NGO:"Nagoya",FUK:"Fukuoka",CTS:"Sapporo",OKA:"Okinawa",KOJ:"Kagoshima",HIJ:"Hiroshima",SDJ:"Sendai",KMQ:"Komatsu",PEK:"Beijing/Capital",PKX:"Beijing/Daxing",PVG:"Shanghai/Pudong",SHA:"Shanghai/Hongqiao",CAN:"Guangzhou",SZX:"Shenzhen",CTU:"Chengdu",CKG:"Chongqing",XIY:"Xi'an",HGH:"Hangzhou",TAO:"Qingdao",DLC:"Dalian",SHE:"Shenyang",HRB:"Harbin",KMG:"Kunming",URC:"Urumqi",LXA:"Lhasa",HKG:"Hong Kong",MFM:"Macau",TPE:"Taipei/Taoyuan",TSA:"Taipei/Songshan",KHH:"Kaohsiung",UBN:"Ulaanbaatar",VVO:"Vladivostok",KHV:"Khabarovsk",IKT:"Irkutsk",YKS:"Yakutsk",PKC:"Petropavlovsk",OVB:"Novosibirsk",SVO:"Moscow",LED:"St. Petersburg",BKK:"Bangkok/Suvarnabhumi",DMK:"Bangkok/Don Mueang",HKT:"Phuket",CNX:"Chiang Mai",SGN:"Ho Chi Minh City",HAN:"Hanoi",DAD:"Da Nang",CXR:"Nha Trang",PQC:"Phu Quoc",MNL:"Manila",CEB:"Cebu",KUL:"Kuala Lumpur",BKI:"Kota Kinabalu",PEN:"Penang",SIN:"Singapore",CGK:"Jakarta",DPS:"Bali",RGN:"Yangon",PNH:"Phnom Penh",REP:"Siem Reap",VTE:"Vientiane",BWN:"Bandar Seri Begawan",DEL:"Delhi",BOM:"Mumbai",BLR:"Bengaluru",MAA:"Chennai",CCU:"Kolkata",KTM:"Kathmandu",CMB:"Colombo",MLE:"Maldives/Malé",DAC:"Dhaka",ISB:"Islamabad",KHI:"Karachi",TAS:"Tashkent",ALA:"Almaty",DXB:"Dubai",AUH:"Abu Dhabi",MCT:"Muscat",DOH:"Doha",BAH:"Bahrain",KWI:"Kuwait",RUH:"Riyadh",JED:"Jeddah",IKA:"Tehran",TLV:"Tel Aviv",AMM:"Amman",CAI:"Cairo",IST:"Istanbul",ATH:"Athens",LHR:"London/Heathrow",CDG:"Paris/Charles de Gaulle",NCE:"Nice",FRA:"Frankfurt",AMS:"Amsterdam",BRU:"Brussels",MUC:"Munich",ZRH:"Zurich",GVA:"Geneva",VIE:"Vienna",PRG:"Prague",WAW:"Warsaw",BUD:"Budapest",FCO:"Rome",MXP:"Milan",VCE:"Venice",MAD:"Madrid",BCN:"Barcelona",LIS:"Lisbon",DUB:"Dublin",EDI:"Edinburgh",MAN:"Manchester",CPH:"Copenhagen",ARN:"Stockholm",OSL:"Oslo",HEL:"Helsinki",KEF:"Reykjavik",LYR:"Svalbard",CMN:"Casablanca",LOS:"Lagos",ACC:"Accra",ADD:"Addis Ababa",NBO:"Nairobi",DAR:"Dar es Salaam",JNB:"Johannesburg",CPT:"Cape Town",MRU:"Mauritius",SEZ:"Seychelles",SYD:"Sydney",MEL:"Melbourne",BNE:"Brisbane",PER:"Perth",ADL:"Adelaide",CNS:"Cairns",DRW:"Darwin",AKL:"Auckland",CHC:"Christchurch",NAN:"Fiji/Nadi",NOU:"Nouméa",GUM:"Guam",SPN:"Saipan",ROR:"Palau",HNL:"Honolulu",PPT:"Tahiti",ANC:"Anchorage",FAI:"Fairbanks",SEA:"Seattle",YVR:"Vancouver",SFO:"San Francisco",LAX:"Los Angeles",LAS:"Las Vegas",PHX:"Phoenix",DEN:"Denver",DFW:"Dallas",IAH:"Houston",ORD:"Chicago",ATL:"Atlanta",MIA:"Miami",IAD:"Washington D.C.",JFK:"New York/JFK",EWR:"New York/Newark",BOS:"Boston",YYZ:"Toronto",YUL:"Montreal",BDA:"Bermuda",MEX:"Mexico City",CUN:"Cancún",HAV:"Havana",SJU:"San Juan",PTY:"Panama City",BOG:"Bogotá",LIM:"Lima",SCL:"Santiago",EZE:"Buenos Aires",GRU:"São Paulo",GIG:"Rio de Janeiro"};AIRPORTS.forEach(a=>{if(N[a.c])a.n=N[a.c]})}
 const AP={};AIRPORTS.forEach(a=>AP[a.c]=a);
 const distKm=(a,b)=>angle(a.v,b.v)*R;
 const flightMin=(a,b)=>Math.round(distKm(a,b)/760*60+20);
 
 const SCEN=[
-  {id:'read',n:'독서',c:'#30d158',p:'M4 6c3-1 6-1 8 1v12c-2-2-5-2-8-1zM20 6c-3-1-6-1-8 1v12c2-2 5-2 8-1z'},
-  {id:'work',n:'업무',c:'#a78bfa',p:'M3 6h18v11H3zM8 20h8M12 17v3'},
-  {id:'write',n:'글쓰기',c:'#40c8e0',p:'M5 19l4-1 10-10-3-3L6 15zM14 7l3 3'},
-  {id:'study',n:'공부',c:'#64a8ff',p:'M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5'},
-  {id:'code',n:'코딩',c:'#ff8a65',p:'M8 7l-5 5 5 5M16 7l5 5-5 5'},
-  {id:'focus',n:'몰입',c:'#ffcc4d',p:'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 .01 0'}
+  {id:'read',n:(EN?'Reading':'독서'),c:'#30d158',p:'M4 6c3-1 6-1 8 1v12c-2-2-5-2-8-1zM20 6c-3-1-6-1-8 1v12c2-2 5-2 8-1z'},
+  {id:'work',n:(EN?'Work':'업무'),c:'#a78bfa',p:'M3 6h18v11H3zM8 20h8M12 17v3'},
+  {id:'write',n:(EN?'Writing':'글쓰기'),c:'#40c8e0',p:'M5 19l4-1 10-10-3-3L6 15zM14 7l3 3'},
+  {id:'study',n:(EN?'Study':'공부'),c:'#64a8ff',p:'M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5'},
+  {id:'code',n:(EN?'Coding':'코딩'),c:'#ff8a65',p:'M8 7l-5 5 5 5M16 7l5 5-5 5'},
+  {id:'focus',n:(EN?'Focus':'몰입'),c:'#ffcc4d',p:'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 .01 0'}
 ];
 const icon=(s,stroke='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s.p}"/></svg>`;
-const PHASE={taxi:'탑승',climb:'상승',cruise:'순항',descent:'강하',landed:'도착',diverted:'회항'};
+const PHASE={taxi:(EN?'Boarding':'탑승'),climb:(EN?'Climb':'상승'),cruise:(EN?'Cruise':'순항'),descent:(EN?'Descent':'강하'),landed:(EN?'Arrived':'도착'),diverted:(EN?'Diverted':'회항')};
 const half=[[0,-12],[1.3,-10.6],[1.6,-4],[11,1.6],[11,3.4],[1.6,1.2],[1.2,7.4],[4.6,9.8],[4.6,11],[0,10]];
 const planePts=half.concat(half.slice(1,-1).reverse().map(([x,y])=>[-x,y]));
 document.querySelectorAll('.pp').forEach(p=>p.setAttribute('d','M'+planePts.map(p=>p.join(',')).join('L')+'Z'));
@@ -1082,50 +1092,51 @@ const ARR_SVG='<svg viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19zM9.68 13.27l4.
 
 const mirror=h=>h.concat(h.slice(1,-1).reverse().map(([x,y])=>[-x,y]));
 const TYPES={
-  prop:{n:'프로펠러기',d:'가까운 도시와 섬을 다녀요',z:.85,p:mirror([[0,-10],[1.5,-8.6],[1.7,-3],[4.2,-3.2],[4.4,-5],[5.8,-5],[6,-3],[11,-2.4],[11,.4],[1.7,1],[1.2,7],[4.6,8],[4.6,9.8],[0,9.2]])},
-  small:{n:'소형 여객기',d:'통로가 하나예요',z:.9,p:planePts},
-  mid:{n:'중형 여객기',d:'통로가 둘이에요',z:1.05,p:planePts},
-  big:{n:'대형 여객기',d:'바다를 건너요',z:1.22,p:planePts},
-  cargo:{n:'화물기',d:'밤에도 짐을 날라요',z:1.1,c:'#d7b98c',p:mirror([[0,-11.5],[2.2,-9.6],[2.5,-4],[11,1],[11,3],[2.5,1.8],[1.8,7.2],[5,9.4],[5,11],[0,10.2]])},
-  biz:{n:'자가용 제트',d:'작고 빨라요',z:.75,p:mirror([[0,-11],[1,-9],[1.2,-1],[8.5,3.6],[8.5,5],[1.2,3.8],[1.1,6],[4.6,8.6],[4.6,10],[0,9]])},
-  dbl:{n:'이층 여객기',d:'두 층짜리 큰 비행기',rare:1,z:1.42,c:'#a8e0ff',p:mirror([[0,-12.5],[2.3,-10.8],[2.7,-4.5],[12,2],[12,4.2],[2.7,2.6],[1.9,7.6],[5.6,10.2],[5.6,12],[0,11]])},
-  sst:{n:'초음속기',d:'소리보다 빨라요',rare:1,z:1.15,c:'#ffb3c7',p:mirror([[0,-13],[.9,-9.6],[1.5,-4],[3.6,1],[8.6,7.6],[8.6,9.6],[2,8.6],[.9,11.4],[0,11.8]])},
-  ship:{n:'비행선',d:'천천히 떠가요',rare:1,z:1.2,c:'#c9b6ff',p:mirror([[0,-12.5],[2.4,-10.6],[4,-6],[4.4,-1],[3.6,4.4],[2.2,8],[4.8,10.4],[4.8,12.2],[1.4,11.2],[0,12]])},
-  gold:{n:'황금 비행기',d:'잡으면 골드를 줘요',rare:1,z:1.15,c:'#ffcf4a',p:planePts}
+  prop:{n:(EN?'Propeller plane':'프로펠러기'),d:(EN?'Hops between nearby cities and islands':'가까운 도시와 섬을 다녀요'),z:.85,p:mirror([[0,-10],[1.5,-8.6],[1.7,-3],[4.2,-3.2],[4.4,-5],[5.8,-5],[6,-3],[11,-2.4],[11,.4],[1.7,1],[1.2,7],[4.6,8],[4.6,9.8],[0,9.2]])},
+  small:{n:(EN?'Small airliner':'소형 여객기'),d:(EN?'One aisle':'통로가 하나예요'),z:.9,p:planePts},
+  mid:{n:(EN?'Mid-size airliner':'중형 여객기'),d:(EN?'Two aisles':'통로가 둘이에요'),z:1.05,p:planePts},
+  big:{n:(EN?'Large airliner':'대형 여객기'),d:(EN?'Crosses oceans':'바다를 건너요'),z:1.22,p:planePts},
+  cargo:{n:(EN?'Cargo plane':'화물기'),d:(EN?'Hauls freight through the night':'밤에도 짐을 날라요'),z:1.1,c:'#d7b98c',p:mirror([[0,-11.5],[2.2,-9.6],[2.5,-4],[11,1],[11,3],[2.5,1.8],[1.8,7.2],[5,9.4],[5,11],[0,10.2]])},
+  biz:{n:(EN?'Private jet':'자가용 제트'),d:(EN?'Small and fast':'작고 빨라요'),z:.75,p:mirror([[0,-11],[1,-9],[1.2,-1],[8.5,3.6],[8.5,5],[1.2,3.8],[1.1,6],[4.6,8.6],[4.6,10],[0,9]])},
+  dbl:{n:(EN?'Double-decker':'이층 여객기'),d:(EN?'A big plane with two floors':'두 층짜리 큰 비행기'),rare:1,z:1.42,c:'#a8e0ff',p:mirror([[0,-12.5],[2.3,-10.8],[2.7,-4.5],[12,2],[12,4.2],[2.7,2.6],[1.9,7.6],[5.6,10.2],[5.6,12],[0,11]])},
+  sst:{n:(EN?'Supersonic jet':'초음속기'),d:(EN?'Faster than sound':'소리보다 빨라요'),rare:1,z:1.15,c:'#ffb3c7',p:mirror([[0,-13],[.9,-9.6],[1.5,-4],[3.6,1],[8.6,7.6],[8.6,9.6],[2,8.6],[.9,11.4],[0,11.8]])},
+  ship:{n:(EN?'Airship':'비행선'),d:(EN?'Drifts along slowly':'천천히 떠가요'),rare:1,z:1.2,c:'#c9b6ff',p:mirror([[0,-12.5],[2.4,-10.6],[4,-6],[4.4,-1],[3.6,4.4],[2.2,8],[4.8,10.4],[4.8,12.2],[1.4,11.2],[0,12]])},
+  gold:{n:(EN?'Golden plane':'황금 비행기'),d:(EN?'Catch it for gold':'잡으면 골드를 줘요'),rare:1,z:1.15,c:'#ffcf4a',p:planePts}
 };
 function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<.03)return km>3000?'sst':'ship';if(r<.05&&km>3000)return 'dbl';if(r<.16)return 'cargo';if(r<.21)return 'biz';return km<800?'prop':km<2600?'small':km<6000?'mid':'big'}
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
-  ['2.7.11','2026.11.29','좌석만 고르면 바로 탑승권 받기. 무엇을 들고 갈까요?(만드는 중)'],
-  ['2.7.10','2026.11.29','좌석 카드: 좌석 값을 빼고 실제로 늘어나는 마일을 보여 주기'],
-  ['2.7.9','2026.11.29','실제 비행기처럼 출입구 표시(대형기는 1등석 앞과 비즈니스 앞), 좌석 카드는 짧게, 좌석 값과 보너스는 크게'],
-  ['2.7.8','2026.11.29','엄격 모드는 만드는 중으로 (화면을 잠가도 딴짓으로 쳐서). 앱스토어 앱으로 만들 때 다시 열어요'],
-  ['2.7.7','2026.11.29','좌석 화면은 출입구와 가장 좋은 좌석부터, 비상구 줄은 다리 공간을 넓게, 출입구와 비상구 표시'],
-  ['2.7.6','2026.11.29','이륙과 착륙 때 창문 덮개가 열리는 창문 화면, 화면을 가리던 방송 글자 없애고 소리 방송으로'],
-  ['2.7.5','2026.11.26','1등석·비즈니스를 항공사처럼: 보너스 1등석 40%·비즈니스 27%, 좌석 값은 비행 시간에 비례해서 어떤 길이로 타도 손해 없이'],
-  ['2.7.4','2026.11.26','출시 전 점검: 업데이트 기록 보기, 깨진 기록은 바로 전 기록으로 되찾기, 앱을 닫는 순간에도 비행 저장, 마일이 모자라면 일반석으로, 작은 버튼 키우기, 지도 출처 글자 흔들림 없애기, 가만히 둔 홈 화면은 쉬기'],
-  ['2.7.3','2026.11.25','화면을 아래로 더 내림, 화면 아래 빈 공간 안내, 기록을 파일로 옮기기'],
-  ['2.7.2','2026.11.25','업데이트 직후 인터넷이 끊겨도 열리게'],
-  ['2.7.1','2026.11.25','작은 버튼과 흐린 글자 고침, 전화가 끝나면 소리 다시 켜기'],
-  ['2.7.0','2026.11.25','발열과 배터리 줄이기, 3분 뒤 절전 화면'],
-  ['2.6.1','2026.11.24','전체 점검에서 찾은 문제 수정'],
-  ['2.6.0','2026.11.24','3D 옆모습과 조종석'],
-  ['2.5.0','2026.11.24','게임 속 날씨, 개인정보 안내'],
-  ['2.4.0','2026.11.24','무엇을 눌러도 비행기 고정, 시간·거리 눌러서 바꿔 보기'],
-  ['2.3.0','2026.11.24','쉬는 시간을 전체 비행 시간에 비례해서'],
-  ['2.2.0','2026.11.24','고정된 비행기, 작은 가로 탑승권, 테스트 모드'],
-  ['2.1.0','2026.11.24','다른 비행기와 공항을 눌러 보기, 내 비행 정보와 기록'],
-  ['2.0.0','2026.11.24','골드와 기내 면세점, 지난 비행 다시 보기'],
-  ['1.9.0','2026.11.24','기내식 화면을 진짜 기내식처럼'],
-  ['1.8.0','2026.11.24','기내식과 간식 쉬는 시간'],
-  ['1.7.0','2026.11.24','창문을 새로 그림'],
-  ['1.6.0','2026.11.24','비즈니스와 1등석'],
-  ['1.5.0','2026.11.24','좌석 화면을 실제 비행기 배치로'],
-  ['1.4.0','2026.11.24','탑승권 찢기, 회항·취소 이유 고르기'],
-  ['1.3.0','2026.11.24','마일, 앱이 꺼져도 비행 이어서 하기'],
-  ['1.2.0','2026.11.24','홈 화면을 아래로, 아이폰 단축어'],
-  ['1.0.0','2026.11.23','몰입 비행 첫 버전']
+  ['2.8.0','2026.11.29',EN?'English! The app follows your phone language, and you can switch in Settings':'영어 추가: 휴대폰 언어를 따라가고, 설정에서 바꿀 수 있어요'],
+  ['2.7.11','2026.11.29',(EN?'Get your boarding pass right after picking a seat. What will you take on board? (coming soon)':'좌석만 고르면 바로 탑승권 받기. 무엇을 들고 갈까요?(만드는 중)')],
+  ['2.7.10','2026.11.29',(EN?'Seat card: shows the miles you really gain after the seat fee':'좌석 카드: 좌석 값을 빼고 실제로 늘어나는 마일을 보여 주기')],
+  ['2.7.9','2026.11.29',(EN?'Doors like real planes (large jets: before first class and before business), shorter seat card, bigger seat fee and bonus':'실제 비행기처럼 출입구 표시(대형기는 1등석 앞과 비즈니스 앞), 좌석 카드는 짧게, 좌석 값과 보너스는 크게')],
+  ['2.7.8','2026.11.29',(EN?'Strict mode is now coming soon (locking the screen counted as slacking). It returns in the App Store app':'엄격 모드는 만드는 중으로 (화면을 잠가도 딴짓으로 쳐서). 앱스토어 앱으로 만들 때 다시 열어요')],
+  ['2.7.7','2026.11.29',(EN?'Seat map opens at the door and the best seats, more legroom in exit rows, doors and exits marked':'좌석 화면은 출입구와 가장 좋은 좌석부터, 비상구 줄은 다리 공간을 넓게, 출입구와 비상구 표시')],
+  ['2.7.6','2026.11.29',(EN?'Window opens with the shade up for takeoff and landing; spoken announcements instead of text over the screen':'이륙과 착륙 때 창문 덮개가 열리는 창문 화면, 화면을 가리던 방송 글자 없애고 소리 방송으로')],
+  ['2.7.5','2026.11.26',(EN?'First and business like airlines: bonus 40% and 27%, seat fee grows with flight time so no length loses miles':'1등석·비즈니스를 항공사처럼: 보너스 1등석 40%·비즈니스 27%, 좌석 값은 비행 시간에 비례해서 어떤 길이로 타도 손해 없이')],
+  ['2.7.4','2026.11.26',(EN?'Pre-release check: update log, a broken save comes back from the last copy, the flight is saved as the app closes, economy if miles run short, bigger buttons, steady map credits, a resting home screen':'출시 전 점검: 업데이트 기록 보기, 깨진 기록은 바로 전 기록으로 되찾기, 앱을 닫는 순간에도 비행 저장, 마일이 모자라면 일반석으로, 작은 버튼 키우기, 지도 출처 글자 흔들림 없애기, 가만히 둔 홈 화면은 쉬기')],
+  ['2.7.3','2026.11.25',(EN?'Lower screen layout, help for an empty strip at the bottom, move your records with a file':'화면을 아래로 더 내림, 화면 아래 빈 공간 안내, 기록을 파일로 옮기기')],
+  ['2.7.2','2026.11.25',(EN?'Opens even if the internet drops right after an update':'업데이트 직후 인터넷이 끊겨도 열리게')],
+  ['2.7.1','2026.11.25',(EN?'Fixed small buttons and faint text, sound comes back after a call':'작은 버튼과 흐린 글자 고침, 전화가 끝나면 소리 다시 켜기')],
+  ['2.7.0','2026.11.25',(EN?'Less heat and battery use, dim screen after 3 minutes':'발열과 배터리 줄이기, 3분 뒤 절전 화면')],
+  ['2.6.1','2026.11.24',(EN?'Fixes from a full check':'전체 점검에서 찾은 문제 수정')],
+  ['2.6.0','2026.11.24',(EN?'3D side view and cockpit':'3D 옆모습과 조종석')],
+  ['2.5.0','2026.11.24',(EN?'In-game weather, privacy notice':'게임 속 날씨, 개인정보 안내')],
+  ['2.4.0','2026.11.24',(EN?'Plane stays put whatever you tap; tap time or distance to switch':'무엇을 눌러도 비행기 고정, 시간·거리 눌러서 바꿔 보기')],
+  ['2.3.0','2026.11.24',(EN?'Breaks scale with the whole flight':'쉬는 시간을 전체 비행 시간에 비례해서')],
+  ['2.2.0','2026.11.24',(EN?'Fixed plane, small landscape boarding pass, test mode':'고정된 비행기, 작은 가로 탑승권, 테스트 모드')],
+  ['2.1.0','2026.11.24',(EN?'Tap other planes and airports; your flight info and stats':'다른 비행기와 공항을 눌러 보기, 내 비행 정보와 기록')],
+  ['2.0.0','2026.11.24',(EN?'Gold and the duty-free shop; replay past flights':'골드와 기내 면세점, 지난 비행 다시 보기')],
+  ['1.9.0','2026.11.24',(EN?'In-flight meals that look like the real thing':'기내식 화면을 진짜 기내식처럼')],
+  ['1.8.0','2026.11.24',(EN?'Meal and snack breaks':'기내식과 간식 쉬는 시간')],
+  ['1.7.0','2026.11.24',(EN?'New window view':'창문을 새로 그림')],
+  ['1.6.0','2026.11.24',(EN?'Business and first class':'비즈니스와 1등석')],
+  ['1.5.0','2026.11.24',(EN?'Seat map laid out like a real plane':'좌석 화면을 실제 비행기 배치로')],
+  ['1.4.0','2026.11.24',(EN?'Tear the boarding pass; pick a reason to divert or cancel':'탑승권 찢기, 회항·취소 이유 고르기')],
+  ['1.3.0','2026.11.24',(EN?'Miles; the flight goes on even if the app closes':'마일, 앱이 꺼져도 비행 이어서 하기')],
+  ['1.2.0','2026.11.24',(EN?'Home screen moved down, iPhone Shortcuts':'홈 화면을 아래로, 아이폰 단축어')],
+  ['1.0.0','2026.11.23',(EN?'First version of Molip Flight':'몰입 비행 첫 버전')]
 ];
 const APP_VERSION=CHANGES[0][0];
 
@@ -1146,9 +1157,9 @@ if(!Number.isFinite(S.gold)||S.gold<0)S.gold=S.tickets.filter(t=>t.status==='lan
 if(!Array.isArray(S.owned))S.owned=[];
 if(!S.seen||typeof S.seen!=='object')S.seen={};if(!S.rare||typeof S.rare!=='object')S.rare={d:'',n:0};
 S.equip=Object.assign({plane:'sun',sky:'none'},S.equip);
-const SKINS={sun:['노랑',['#ffd60a'],0],sky:['하늘',['#64d2ff'],50],mint:['민트',['#5ef0b0'],50],pink:['분홍',['#ff8fc0'],50],red:['빨강',['#ff5a4a'],50],violet:['보라',['#b48cff'],50],pearl:['진주',['#ffffff','#cfd9ea'],80],dusk:['노을',['#ffb347','#ff5e8a','#8a5cff'],120],aurora:['오로라',['#5effa9','#42c8ff','#a06bff'],120]};
-const SKIES={none:['그대로',0],aurora:['오로라',80,'밤이면 어디서나 오로라'],meteor:['별똥별',80,'밤하늘에 별똥별'],rose:['분홍 하늘',80,'낮에 분홍빛 하늘']};
-const SPEEDS={40:['다시 보기 ×40',30],400:['다시 보기 ×400',60]};
+const SKINS={sun:[(EN?'Yellow':'노랑'),['#ffd60a'],0],sky:[(EN?'Sky':'하늘'),['#64d2ff'],50],mint:[(EN?'Mint':'민트'),['#5ef0b0'],50],pink:[(EN?'Pink':'분홍'),['#ff8fc0'],50],red:[(EN?'Red':'빨강'),['#ff5a4a'],50],violet:[(EN?'Purple':'보라'),['#b48cff'],50],pearl:[(EN?'Pearl':'진주'),['#ffffff','#cfd9ea'],80],dusk:[(EN?'Sunset':'노을'),['#ffb347','#ff5e8a','#8a5cff'],120],aurora:[(EN?'Aurora':'오로라'),['#5effa9','#42c8ff','#a06bff'],120]};
+const SKIES={none:[(EN?'As is':'그대로'),0],aurora:[(EN?'Aurora':'오로라'),80,(EN?'auroras anywhere at night':'밤이면 어디서나 오로라')],meteor:[(EN?'Shooting stars':'별똥별'),80,(EN?'shooting stars in the night sky':'밤하늘에 별똥별')],rose:[(EN?'Pink sky':'분홍 하늘'),80,(EN?'a pink sky by day':'낮에 분홍빛 하늘')]};
+const SPEEDS={40:[(EN?'Replay ×40':'다시 보기 ×40'),30],400:[(EN?'Replay ×400':'다시 보기 ×400'),60]};
 const owns=id=>S.owned.includes(id),skin=()=>SKINS[S.equip.plane]&&(S.equip.plane==='sun'||owns('plane:'+S.equip.plane))?SKINS[S.equip.plane]:SKINS.sun,skyPick=()=>owns('sky:'+S.equip.sky)?S.equip.sky:'none';
 
 /* ---------- test mode ----------
@@ -1161,7 +1172,7 @@ function startTest(){
   S.test=true;topUp();save();return true;
 }
 function stopTest(){
-  let raw=null;try{raw=localStorage.getItem(REAL);const p=JSON.parse(raw);if(!p||!AP[p.city]||!Array.isArray(p.tickets))return;localStorage.setItem('mf-v2',raw);localStorage.removeItem(REAL)}catch(e){toast('원래 기록을 불러오지 못했어요');return}
+  let raw=null;try{raw=localStorage.getItem(REAL);const p=JSON.parse(raw);if(!p||!AP[p.city]||!Array.isArray(p.tickets))return;localStorage.setItem('mf-v2',raw);localStorage.removeItem(REAL)}catch(e){toast((EN?'Could not load your original records':'원래 기록을 불러오지 못했어요'));return}
   F=null;location.reload();
 }
 setTimeout(()=>{if(!S.test&&!S.testDone&&startTest()&&mapReady&&mode==='home')renderHome()},0);
@@ -1176,12 +1187,12 @@ function stakeFor(m){return S.miles>=price(m)?price(m):0}
 /* like airlines: better seats earn more (business 1.35x, first 2x the economy bonus).
    The seat costs miles per minute and never comes back, so a better seat pays off a little at any length.
    Per minute: economy +2, business +2.7-0.5 = +2.2, first +4-1.5 = +2.5. Free flights are economy only. */
-const CLASS={first:{n:'1등석',fee:1.5,rate:.4},biz:{n:'비즈니스',fee:.5,rate:.27},eco:{n:'일반석',fee:0,rate:.2}};
+const CLASS={first:{n:(EN?'First':'1등석'),fee:1.5,rate:.4},biz:{n:(EN?'Business':'비즈니스'),fee:.5,rate:.27},eco:{n:(EN?'Economy':'일반석'),fee:0,rate:.2}};
 const clsOf=k=>CLASS[k]||CLASS.eco,bonusFor=(m,k)=>Math.round(price(m)*clsOf(k).rate),feeFor=(m,k)=>Math.round(m*clsOf(k).fee);
 function seatBlock(m,k){
   const c=clsOf(k);if(!c.fee)return '';const st=stakeFor(m),fee=feeFor(m,k);
-  if(!st)return `무료 비행은 일반석만 탈 수 있어요`;
-  return S.miles<st+fee?`${c.n}은 ${fmtMi(st+fee-S.miles)}마일이 더 필요해요`:'';
+  if(!st)return (EN?`Free flights are economy only`:`무료 비행은 일반석만 탈 수 있어요`);
+  return S.miles<st+fee?(EN?`${c.n} needs ${fmtMi(st+fee-S.miles)} more miles`:`${c.n}은 ${fmtMi(st+fee-S.miles)}마일이 더 필요해요`):'';
 }
 let prevAt=0;
 function save(){try{
@@ -1190,11 +1201,11 @@ function save(){try{
   S.sv=SAVE_V;localStorage.setItem('mf-v2',JSON.stringify(S))}catch(e){}}
 
 const fmtHM=m=>{m=Math.round(m);const h=Math.floor(m/60),mm=m%60;return h?`${h}h ${String(mm).padStart(2,'0')}m`:`${mm}m`};
-const fmtKo=m=>{const h=Math.floor(m/60),mm=m%60;return (h?h+'시간':'')+(h&&mm?' ':'')+(mm?mm+'분':'')||'0분'};
+const fmtKo=m=>{const h=Math.floor(m/60),mm=m%60;return (h?h+(EN?'h':'시간'):'')+(h&&mm?' ':'')+(mm?mm+(EN?'m':'분'):'')||(EN?'0m':'0분')};
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3200)}
 
 /* ---------- map styles ---------- */
-const KO=["coalesce",["get","name:ko"],["get","name"]];
+const KO=EN?["coalesce",["get","name:en"],["get","name"]]:["coalesce",["get","name:ko"],["get","name"]];
 const BASE={};let curStyle=S.style||'sat',baseSymbols=[],showLabels=true,trafficOn=true;
 function prep(style,kind){
   const s=JSON.parse(JSON.stringify(style));
@@ -1293,7 +1304,7 @@ function tempAt(lon,lat,t){
   return 28-Math.pow(Math.abs(lat)/90,1.35)*44+season*13*Math.sign(lat)*Math.min(1,Math.abs(lat)/45)+4*Math.cos((hour-15)/24*2*Math.PI)-3*wxAt(lon,lat,t).cover;
 }
 function wxText(lon,lat,t){const w=wxAt(lon,lat,t),c=Math.round(tempAt(lon,lat,t)),cold=c<=0;
-  return {w,c,cold,n:w.storm>.45&&!cold?'천둥번개':w.rain>.35?(cold?'눈':'비'):w.cover>.75?'흐림':w.cover>.35?'구름 조금':'맑음'}}
+  return {w,c,cold,n:w.storm>.45&&!cold?(EN?'Thunderstorm':'천둥번개'):w.rain>.35?(cold?(EN?'Snow':'눈'):(EN?'Rain':'비')):w.cover>.75?(EN?'Cloudy':'흐림'):w.cover>.35?(EN?'Partly cloudy':'구름 조금'):(EN?'Clear':'맑음')}}
 const WXC=[[-180,85.051],[180,85.051],[180,-85.051],[-180,-85.051]];
 let wxUrl='',wxTime=0;
 function wxImage(){
@@ -1383,19 +1394,19 @@ function clearRoute(){dropPlane();['preview','remain','flown','sel','plane'].for
 function renderHome(){
   topUp();
   const h=new Date().getHours();
-  $('hello').textContent=h>=5&&h<12?'좋은 아침이에요':h>=12&&h<18?'좋은 오후예요':h>=18&&h<22?'좋은 저녁이에요':'좋은 밤이에요';
+  $('hello').textContent=h>=5&&h<12?(EN?'Good morning':'좋은 아침이에요'):h>=12&&h<18?(EN?'Good afternoon':'좋은 오후예요'):h>=18&&h<22?(EN?'Good evening':'좋은 저녁이에요'):(EN?'Good night':'좋은 밤이에요');
   $('here').textContent=AP[S.city].n;
   $('kVisited').textContent=S.visited.length;$('kFlights').textContent=S.flights;$('kMinutes').textContent=fmtHM(S.minutes);
   const km=S.tickets.filter(t=>t.status==='landed'&&AP[t.from]&&AP[t.to]).reduce((s,t)=>s+distKm(AP[t.from],AP[t.to]),0);
   $('kKm').textContent=Math.round(km).toLocaleString('en-US')+' km';
   $('tcount').textContent=S.tickets.length?S.tickets.length:'';
-  $('kMiles').textContent=fmtMi(S.miles);$('kGold').textContent=fmtMi(S.gold);$('kReach').textContent=S.test?'테스트 중':'지금 '+fmtKo(Math.min(840,maxMin()))+'까지';
+  $('kMiles').textContent=fmtMi(S.miles);$('kGold').textContent=fmtMi(S.gold);$('kReach').textContent=S.test?(EN?'Testing':'테스트 중'):(EN?'up to ':'지금 ')+fmtKo(Math.min(840,maxMin()))+(EN?'':'까지');
 }
 
 /* select */
 function renderSelect(keepCam){
   const from=AP[S.city],q=$('search').value.trim().toLowerCase();
-  $('tval').textContent=fmtHM(target);$('selFrom').textContent=from.n+' 출발';
+  $('tval').textContent=fmtHM(target);$('selFrom').textContent=from.n+(EN?' departure':' 출발');
   const all=AIRPORTS.filter(a=>a.c!==from.c).map(a=>({a,m:flightMin(from,a)}));
   let list=q?all.filter(x=>x.a.c.toLowerCase().includes(q)||x.a.n.toLowerCase().includes(q)).sort((x,y)=>x.m-y.m).slice(0,24)
     :all.filter(x=>x.m>=30&&Math.abs(x.m-target)<=12).sort((x,y)=>Math.abs(x.m-target)-Math.abs(y.m-target)).slice(0,10);
@@ -1404,14 +1415,14 @@ function renderSelect(keepCam){
   const band=Math.max(30,target*.1);nearSet=new Set(all.filter(x=>x.m>=30&&Math.abs(x.m-target)<=band).map(x=>x.a.c));
   const lim=maxMin(),m0=plan.to&&!plan.random?plan.min:target,cost=$('selCost'),ok=m0<=lim;
   cost.classList.toggle('no',!ok);
-  cost.innerHTML=!ok?`${fmtMi(price(m0))}마일 필요 · 지금은 ${fmtKo(lim)}까지`
-    :stakeFor(m0)?`보유 ${fmtMi(S.miles)} · 보증금 <b>${fmtMi(price(m0))}</b> · 도착하면 <b>+${fmtMi(price(m0)*.2)}</b>`
-    :`보유 ${fmtMi(S.miles)} · <b>무료 비행</b> · 도착하면 <b>+${fmtMi(price(m0)*.2)}</b>`;
+  cost.innerHTML=!ok?(EN?`${fmtMi(price(m0))} miles needed · up to ${fmtKo(lim)} for now`:`${fmtMi(price(m0))}마일 필요 · 지금은 ${fmtKo(lim)}까지`)
+    :stakeFor(m0)?(EN?`You have ${fmtMi(S.miles)} · deposit <b>${fmtMi(price(m0))}</b> · on arrival <b>+${fmtMi(price(m0)*.2)}</b>`:`보유 ${fmtMi(S.miles)} · 보증금 <b>${fmtMi(price(m0))}</b> · 도착하면 <b>+${fmtMi(price(m0)*.2)}</b>`)
+    :(EN?`You have ${fmtMi(S.miles)} · <b>free flight</b> · on arrival <b>+${fmtMi(price(m0)*.2)}</b>`:`보유 ${fmtMi(S.miles)} · <b>무료 비행</b> · 도착하면 <b>+${fmtMi(price(m0)*.2)}</b>`);
   if(plan.random)$('toSeat').disabled=!ok;
-  const el=$('alist');el.innerHTML=list.length?'':'<span class="lbl" style="padding:8px">이 시간에 맞는 공항이 없어요. 시간을 바꾸거나 검색해 보세요.</span>';
+  const el=$('alist');el.innerHTML=list.length?'':(EN?'<span class="lbl" style="padding:8px">No airport fits this time. Change the time or search.</span>':'<span class="lbl" style="padding:8px">이 시간에 맞는 공항이 없어요. 시간을 바꾸거나 검색해 보세요.</span>');
   for(const {a,m} of list){
     const b=document.createElement('button');b.className='arow';b.disabled=m<30||m>lim;b.setAttribute('aria-pressed',plan.to===a.c);
-    b.innerHTML=`<b>${a.c}</b><span>${a.n}${S.visited.includes(a.c)?'<em>가 봄</em>':''}</span><i>${m<30?'&lt;30m':m>lim?'마일 부족 · '+fmtHM(m):fmtHM(m)}</i>`;
+    b.innerHTML=(EN?`<b>${a.c}</b><span>${a.n}${S.visited.includes(a.c)?'<em>been</em>':''}</span><i>${m<30?'&lt;30m':m>lim?'Not enough miles · '+fmtHM(m):fmtHM(m)}</i>`:`<b>${a.c}</b><span>${a.n}${S.visited.includes(a.c)?'<em>가 봄</em>':''}</span><i>${m<30?'&lt;30m':m>lim?'마일 부족 · '+fmtHM(m):fmtHM(m)}</i>`);
     b.onclick=()=>pickCity(a,m);
     el.appendChild(b);
   }
@@ -1459,8 +1470,8 @@ const settleCam=()=>{clearTimeout(camT);if(mode==='select'&&!plan.to||mode==='se
 $('tslider').onchange=()=>{clearTimeout(camT);camT=setTimeout(settleCam,150)};
 $('search').oninput=()=>renderSelect(true);
 function fitTarget(){const top=Math.max(30,Math.floor(Math.min(840,maxMin())/5)*5);if(target>top)target=top;$('tslider').value=m2s(target)}
-$('goSelect').onclick=()=>{fitTarget();plan={to:null,min:0,random:false};$('search').value='';$('toSeat').disabled=true;$('selTitle').textContent='얼마나 집중할까요?';$('destPart').hidden=false;show('select');camKey='';renderSelect()};
-$('goRandom').onclick=()=>{fitTarget();plan={to:null,min:0,random:true};$('search').value='';$('selTitle').textContent='랜덤 비행 · 시간만 정하세요';$('destPart').hidden=true;$('toSeat').disabled=false;show('select');camKey='';renderSelect()};
+$('goSelect').onclick=()=>{fitTarget();plan={to:null,min:0,random:false};$('search').value='';$('toSeat').disabled=true;$('selTitle').textContent=(EN?'How long will you focus?':'얼마나 집중할까요?');$('destPart').hidden=false;show('select');camKey='';renderSelect()};
+$('goRandom').onclick=()=>{fitTarget();plan={to:null,min:0,random:true};$('search').value='';$('selTitle').textContent=(EN?'Random flight · just pick the time':'랜덤 비행 · 시간만 정하세요');$('destPart').hidden=true;$('toSeat').disabled=false;show('select');camKey='';renderSelect()};
 $('selBack').onclick=()=>show('home');
 $('toSeat').onclick=()=>{
   if(plan.random){
@@ -1476,19 +1487,19 @@ $('toSeat').onclick=()=>{
 /* seats */
 /* fictional aircraft by flight length; letters follow the usual airline convention */
 const PLANES={
-  S:{n:'소형기',w:'268px',cabins:[{k:'biz',n:'비즈니스',a:1,b:3,c:'AC DF',door:1},{k:'eco',n:'일반석',a:10,b:27,c:'ABC DEF',exits:[10,18,19],wing:[15,21]}]},
-  M:{n:'중형기',w:'322px',cabins:[{k:'biz',n:'비즈니스',a:1,b:5,c:'A DG K',door:1},{k:'eco',n:'일반석',a:10,b:33,c:'AC DEFG HK',door:1,exits:[10,24],wing:[17,24],mid:24}]},
-  L:{n:'대형기',w:'354px',cabins:[{k:'first',n:'1등석',a:1,b:2,c:'A DG K',door:1},{k:'biz',n:'비즈니스',a:7,b:11,c:'A DG K',door:1},{k:'eco',n:'일반석',a:20,b:43,c:'ABC DEFG HJK',exits:[20,32],wing:[26,33],mid:32}]}
+  S:{n:(EN?'Small jet':'소형기'),w:'268px',cabins:[{k:'biz',n:(EN?'Business':'비즈니스'),a:1,b:3,c:'AC DF',door:1},{k:'eco',n:(EN?'Economy':'일반석'),a:10,b:27,c:'ABC DEF',exits:[10,18,19],wing:[15,21]}]},
+  M:{n:(EN?'Mid-size jet':'중형기'),w:'322px',cabins:[{k:'biz',n:(EN?'Business':'비즈니스'),a:1,b:5,c:'A DG K',door:1},{k:'eco',n:(EN?'Economy':'일반석'),a:10,b:33,c:'AC DEFG HK',door:1,exits:[10,24],wing:[17,24],mid:24}]},
+  L:{n:(EN?'Large jet':'대형기'),w:'354px',cabins:[{k:'first',n:(EN?'First':'1등석'),a:1,b:2,c:'A DG K',door:1},{k:'biz',n:(EN?'Business':'비즈니스'),a:7,b:11,c:'A DG K',door:1},{k:'eco',n:(EN?'Economy':'일반석'),a:20,b:43,c:'ABC DEFG HJK',exits:[20,32],wing:[26,33],mid:32}]}
 };
 const planeFor=m=>PLANES[m<150?'S':m<420?'M':'L'];
 const svgIcon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
 function seatInfo(cab,row,letter){
   const groups=cab.c.split(' '),gi=groups.findIndex(g=>g.includes(letter)),g=groups[gi],i=g.indexOf(letter),out=[];
   const win=(gi===0&&i===0)||(gi===groups.length-1&&i===g.length-1),aisle=(i===0&&gi>0)||(i===g.length-1&&gi<groups.length-1);
-  out.push(win?'창가':aisle?'통로':'가운데');if(win&&aisle)out.push('통로');
-  if(g.length===2)out.push('2인석');
-  if(cab.exits&&cab.exits.includes(row))out.push('비상구 옆 넓은 자리');
-  if(win&&cab.wing&&row>=cab.wing[0]&&row<=cab.wing[1])out.push('날개 위');
+  out.push(win?(EN?'window':'창가'):aisle?(EN?'aisle':'통로'):(EN?'middle':'가운데'));if(win&&aisle)out.push((EN?'aisle':'통로'));
+  if(g.length===2)out.push((EN?'pair':'2인석'));
+  if(cab.exits&&cab.exits.includes(row))out.push((EN?'exit row, extra legroom':'비상구 옆 넓은 자리'));
+  if(win&&cab.wing&&row>=cab.wing[0]&&row<=cab.wing[1])out.push((EN?'over the wing':'날개 위'));
   return out;
 }
 let seatKey='';
@@ -1501,16 +1512,16 @@ function buildSeats(){
     const groups=cab.c.split(' '),lux=cab.k!=='eco',sw=lux?'minmax(0,40px)':'minmax(0,34px)',aisle=lux?'34px':'20px';
     const cols=groups.map(g=>`repeat(${g.length},${sw})`).join(' '+aisle+' ');
     const doorAtExit=cab.door&&cab.exits&&cab.exits.includes(cab.a);
-    h+=(ci?service:'')+(cab.door&&!doorAtExit?'<div class="door" aria-hidden="true"><span>출입구</span></div>':'')+`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · 1분에 ${CLASS[cab.k].fee}마일 · 보너스 ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`;
+    h+=(ci?service:'')+(cab.door&&!doorAtExit?(EN?'<div class="door" aria-hidden="true"><span>Door</span></div>':'<div class="door" aria-hidden="true"><span>출입구</span></div>'):'')+(EN?`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · ${CLASS[cab.k].fee} mi per min · bonus ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`:`<section class="cabin ${cab.k}" data-cabin="${cab.k}" style="--cols:${cols};--gap:${lux?'6px':'3px'};--pitch:${lux?'12px':'7px'}"><div class="cabname"><b>${cab.n}</b><span>${groups.map(g=>g.length).join('-')}${lux?` · 1분에 ${CLASS[cab.k].fee}마일 · 보너스 ${Math.round(CLASS[cab.k].rate*100)}%`:''}</span></div>${lux&&seatBlock(plan.min,cab.k)?`<div class="cabname" style="margin-top:-6px">${seatBlock(plan.min,cab.k)}</div>`:''}`);
     h+='<div class="srow" aria-hidden="true">'+groups.map(g=>[...g].map(l=>`<span class="ch">${l}</span>`).join('')).join('<span></span>')+'</div>';
     for(let r=cab.a;r<=cab.b;r++){
       if(cab.mid===r)h+=service;
       const ex=cab.exits&&cab.exits.includes(r),rn=String(r).padStart(2,'0');
       if(cab.wing&&r===cab.wing[0])h+='<div class="wing">';
-      if(ex)h+=`<div class="exitgap" aria-hidden="true"><span${cab.door&&r===cab.a?' class="in">출입구':'>비상구'}</span><span>비상구</span></div>`;
+      if(ex)h+=(EN?`<div class="exitgap" aria-hidden="true"><span${cab.door&&r===cab.a?' class="in">Door':'>Exit'}</span><span>Exit</span></div>`:`<div class="exitgap" aria-hidden="true"><span${cab.door&&r===cab.a?' class="in">출입구':'>비상구'}</span><span>비상구</span></div>`);
       h+=`<div class="srow${ex?' exitrow':''}">`+groups.map(g=>[...g].map(l=>{
         const id=rn+l,taken=rnd()<(lux?.4:.32),lock=lux&&!taken&&!!seatBlock(plan.min,cab.k);
-        return `<button class="seat${lock?' lock':''}" data-seat="${id}" data-cab="${cab.k}" ${taken?'disabled':''} ${lock?'aria-disabled="true"':''} aria-pressed="false" aria-label="${id} ${cab.n} ${seatInfo(cab,r,l).join(' ')}${taken?' 찬 자리':''}"></button>`}).join('')).join(`<span class="rn">${r}</span>`)+'</div>';
+        return (EN?`<button class="seat${lock?' lock':''}" data-seat="${id}" data-cab="${cab.k}" ${taken?'disabled':''} ${lock?'aria-disabled="true"':''} aria-pressed="false" aria-label="${id} ${cab.n} ${seatInfo(cab,r,l).join(' ')}${taken?' taken':''}"></button>`:`<button class="seat${lock?' lock':''}" data-seat="${id}" data-cab="${cab.k}" ${taken?'disabled':''} ${lock?'aria-disabled="true"':''} aria-pressed="false" aria-label="${id} ${cab.n} ${seatInfo(cab,r,l).join(' ')}${taken?' 찬 자리':''}"></button>`)}).join('')).join(`<span class="rn">${r}</span>`)+'</div>';
       if(cab.wing&&r===cab.wing[1])h+='</div>';
     }
     h+='</section>';
@@ -1537,10 +1548,10 @@ function renderSeats(){
   const b=plan.seat&&$('fuse').querySelector(`[data-seat="${plan.seat}"]`);
   if(b){b.classList.add('sel');b.setAttribute('aria-pressed','true');b.style.setProperty('--sc',sc?sc.c:'#fff');b.innerHTML=sc?icon(sc,'#000'):''}
   const pc=clsOf(plan.cls);
-  const tags=planSeatInfo(),short=[tags[0],...tags.filter(t=>t==='비상구 옆 넓은 자리').map(()=>'넓은 자리')];
+  const tags=planSeatInfo(),short=[tags[0],...tags.filter(t=>t===(EN?'exit row, extra legroom':'비상구 옆 넓은 자리')).map(()=>(EN?'extra legroom':'넓은 자리'))];
   $('fcSeat').textContent=plan.seat?[plan.seat+' '+pc.n,...short].join(' · '):'';
   const fee=feeFor(plan.min,plan.cls),bonus=bonusFor(plan.min,plan.cls);
-  $('fcMiles').innerHTML=plan.seat?(fee?`<span class="fee">좌석 값 -${fmtMi(fee)}마일</span>`:'')+`<span class="bonus">도착 보너스 +${fmtMi(bonus)}마일</span>`+(fee?`<span class="net">= 실제로 +${fmtMi(bonus-fee)}마일</span>`:''):'';
+  $('fcMiles').innerHTML=plan.seat?(fee?(EN?`<span class="fee">Seat fee -${fmtMi(fee)} mi</span>`:`<span class="fee">좌석 값 -${fmtMi(fee)}마일</span>`):'')+(EN?`<span class="bonus">Arrival bonus +${fmtMi(bonus)} mi</span>`:`<span class="bonus">도착 보너스 +${fmtMi(bonus)}마일</span>`)+(fee?(EN?`<span class="net">= you gain +${fmtMi(bonus-fee)} mi</span>`:`<span class="net">= 실제로 +${fmtMi(bonus-fee)}마일</span>`):''):'';
   $('chips').innerHTML=SCEN.map(s=>`<button class="chip" data-scen="${s.id}" style="--c:${s.c}" aria-pressed="${plan.scen===s.id}">${icon(s)}${s.n}</button>`).join('');
   $('chips').querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{plan.scen=b.dataset.scen;renderSeats();setTimeout(()=>$('focusCard').hidden=true,350)});
   $('toPass').disabled=!plan.seat;
@@ -1592,7 +1603,7 @@ function drawPass(){
     for(let y=step/2;y<h;y+=step)for(let x=step/2;x<w;x+=step){const lx=Math.floor(x/sx),ly=Math.floor(y/sy+H*.08);if(ly<H&&data[(ly*W+lx)*4+3]>100){g.beginPath();g.arc(x,y,.85,0,7);g.fill()}}
   }
   if(pp){const lg=g.createLinearGradient(0,0,w,0);pp.band.forEach((c,i)=>lg.addColorStop(i/2,c));g.fillStyle=lg;g.fillRect(0,0,w,5)}else{g.fillStyle=P.color;g.fillRect(0,0,w,4)}
-  word(g,'몰입 항공',L,24,'600 11px '+SANS,ink);word(g,pp?pp.tag:'BOARDING PASS',Rr,24,'500 9px '+MONO,pp?ink:'#8e8e93','right');
+  word(g,(EN?'MOLIP AIR':'몰입 항공'),L,24,'600 11px '+SANS,ink);word(g,pp?pp.tag:'BOARDING PASS',Rr,24,'500 9px '+MONO,pp?ink:'#8e8e93','right');
   word(g,P.from,L,60,'500 32px '+MONO,ink);word(g,P.to,Rr,60,'500 32px '+MONO,ink,'right');
   const a=L+66,b=Rr-66,mid=(a+b)/2;
   g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=1.3;g.setLineDash([2.5,3.5]);g.beginPath();g.moveTo(a,54);g.quadraticCurveTo(mid,36,b,54);g.stroke();g.setLineDash([]);
@@ -1605,7 +1616,7 @@ function drawPass(){
   P.fields.forEach(([k,v],i)=>{const c=i%3,x=c===0?L:c===1?mid:Rr,y=101+Math.floor(i/3)*29,al=['left','center','right'][c];word(g,k,x,y,'400 9px '+SANS,'#8e8e93',al);word(g,v,x,y+13,'500 11px '+MONO,ink,al,col-4)});
   drawStub(P,bg,ink);document.querySelector('.tmain').style.background=bg;
   { const {g,w}=art('hintArt');g.strokeStyle='#8e8e93';g.lineWidth=2;g.lineCap='round';g.lineJoin='round';for(const k of [0,9]){const x=w*.84+k;g.beginPath();g.moveTo(x-4,4);g.lineTo(x+4,11);g.lineTo(x-4,18);g.stroke()} }
-  { const {g,w}=art('checkArt');word(g,'탑승 수속',w/2,16,'600 16px '+SANS,'#000','center') }
+  { const {g,w}=art('checkArt');word(g,(EN?'CHECK-IN':'탑승 수속'),w/2,16,'600 16px '+SANS,'#000','center') }
 }
 function drawStub(P,bg,ink){
   const {g,w,h}=art('stubArt');g.fillStyle=bg;g.fillRect(0,0,w,h);
@@ -1628,15 +1639,15 @@ function makeRip(lean){
 }
 function renderPass(){
   const from=AP[S.city],to=AP[plan.to],sc=SCEN.find(s=>s.id===plan.scen),now=new Date(),hide=plan.random;
-  pass={from:from.c,to:hide?'???':to.c,fromN:from.n,toN:hide?'미공개':to.n,dur:fmtHM(plan.min),color:sc.c,cls:plan.cls,seat:plan.seat,seed:plan.no+plan.seat,
-    fields:[['좌석',plan.seat+(planSeatInfo()[0]?' '+planSeatInfo()[0]:'')],['거리',hide?'??? km':Math.round(distKm(from,to)).toLocaleString('en-US')+' km'],['탑승','지금'],
-      ['날짜',`${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`],['편명',plan.no],['집중',sc.n]]};
-  $('passArt').setAttribute('aria-label',`탑승권. ${clsOf(plan.cls).n}. ${pass.fromN}에서 ${pass.toN}, ${pass.dur}, `+pass.fields.map(x=>x.join(' ')).join(', '));
+  pass={from:from.c,to:hide?'???':to.c,fromN:from.n,toN:hide?(EN?'Hidden':'미공개'):to.n,dur:fmtHM(plan.min),color:sc.c,cls:plan.cls,seat:plan.seat,seed:plan.no+plan.seat,
+    fields:[[(EN?'Seat':'좌석'),plan.seat+(planSeatInfo()[0]?' '+planSeatInfo()[0]:'')],[(EN?'Distance':'거리'),hide?'??? km':Math.round(distKm(from,to)).toLocaleString('en-US')+' km'],[(EN?'Board':'탑승'),(EN?'Now':'지금')],
+      [(EN?'Date':'날짜'),`${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`],[(EN?'Flight':'편명'),plan.no],[(EN?'Focus':'집중'),sc.n]]};
+  $('passArt').setAttribute('aria-label',(EN?`Boarding pass. ${clsOf(plan.cls).n}. From ${pass.fromN} to ${pass.toN}, ${pass.dur}, `:`탑승권. ${clsOf(plan.cls).n}. ${pass.fromN}에서 ${pass.toN}, ${pass.dur}, `)+pass.fields.map(x=>x.join(' ')).join(', '));
   const st=$('stub');st.style.transition='none';st.style.transform='';st.style.opacity=1;$('ticket').classList.remove('recoil');
   makeRip((Math.random()-.5)*8);
   requestAnimationFrame(drawPass);
   // web fonts arrive in pieces: ask for exactly these letters, then paint once more
-  const all=JSON.stringify(pass)+'몰입 항공 BOARDING PASS FIRST BUSINESS CLASS 탑승 수속';
+  const all=JSON.stringify(pass)+(EN?'MOLIP AIR BOARDING PASS FIRST BUSINESS CLASS CHECK-IN':'몰입 항공 BOARDING PASS FIRST BUSINESS CLASS 탑승 수속');
   if(document.fonts&&document.fonts.load)Promise.all(['400 12px "Pretendard Variable"','600 16px "Pretendard Variable"','500 44px "JetBrains Mono"','400 12px "JetBrains Mono"'].map(x=>document.fonts.load(x,all))).then(drawPass).catch(()=>{});
 }
 addEventListener('resize',()=>requestAnimationFrame(drawPass));
@@ -1685,8 +1696,8 @@ $('checkIn').onclick=()=>tear();
 /* ---------- board, ready, takeoff ---------- */
 function drawRest(){
   const sv=services(F.min,F.restK),on=$('optMeal').checked;$('optMealRow').hidden=!sv.length;$('restRow').hidden=!sv.length||!on;if(!sv.length)return;
-  $('optMealInfo').textContent=on?serviceText(sv):'쉬지 않고 날아요.';
-  $('restRow').innerHTML=Object.entries(REST).map(([k,[n]])=>`<button data-rest="${k}" aria-pressed="${F.restK===k}">${n} · ${services(F.min,k).reduce((a,x)=>a+x.dur,0)}분</button>`).join('');
+  $('optMealInfo').textContent=on?serviceText(sv):(EN?'Fly straight through without breaks.':'쉬지 않고 날아요.');
+  $('restRow').innerHTML=Object.entries(REST).map(([k,[n]])=>(EN?`<button data-rest="${k}" aria-pressed="${F.restK===k}">${n} · ${services(F.min,k).reduce((a,x)=>a+x.dur,0)}m</button>`:`<button data-rest="${k}" aria-pressed="${F.restK===k}">${n} · ${services(F.min,k).reduce((a,x)=>a+x.dur,0)}분</button>`)).join('');
   $('restRow').querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>{F.restK=b.dataset.rest;drawRest()});
 }
 $('optMeal').onchange=()=>{if(F)drawRest()};
@@ -1698,7 +1709,7 @@ function board(){
   const pr=S.prefs||{};$('optStrict').checked=false;$('optWarn').checked=pr.warn!==false;$('optSc').checked=isIOS&&!!pr.sc;$('optMeal').checked=pr.meal!==false;F.restK=REST[pr.restK]?pr.restK:'mid';drawRest();$('optScRow').hidden=!isIOS;$('dndNote').hidden=isIOS;
   const st=stakeFor(r.min);
   const rc=clsOf(r.cls);
-  $('readyMiles').innerHTML=st?`보증금 <b>${fmtMi(st)}마일</b>을 걸어요. 도착하면 <b>${fmtMi(st+bonusFor(r.min,r.cls))}마일</b>을 받아요.<br>${rc.fee?`${rc.n} 좌석 값은 <b>${feeFor(r.min,r.cls)}마일</b>이고 돌려받지 않아요.<br>`:''}회항하면 보증금 절반을 잃어요. 1분 안 취소는 무료예요.`:`보증금 없는 <b>무료 비행</b>이에요. 도착하면 <b>${fmtMi(price(r.min)*.2)}마일</b>을 받아요.`;
+  $('readyMiles').innerHTML=st?(EN?`You put down a <b>${fmtMi(st)}-mile</b> deposit. On arrival you get <b>${fmtMi(st+bonusFor(r.min,r.cls))} miles</b>.<br>${rc.fee?`The ${rc.n} seat fee is <b>${feeFor(r.min,r.cls)} miles</b> and is not refunded.<br>`:''}Divert and you lose half the deposit. Cancel within 1 minute for free.`:`보증금 <b>${fmtMi(st)}마일</b>을 걸어요. 도착하면 <b>${fmtMi(st+bonusFor(r.min,r.cls))}마일</b>을 받아요.<br>${rc.fee?`${rc.n} 좌석 값은 <b>${feeFor(r.min,r.cls)}마일</b>이고 돌려받지 않아요.<br>`:''}회항하면 보증금 절반을 잃어요. 1분 안 취소는 무료예요.`):(EN?`A <b>free flight</b> with no deposit. On arrival you get <b>${fmtMi(price(r.min)*.2)} miles</b>.`:`보증금 없는 <b>무료 비행</b>이에요. 도착하면 <b>${fmtMi(price(r.min)*.2)}마일</b>을 받아요.`);
   show('ready');
 }
 $('go').onclick=()=>{
@@ -1711,7 +1722,7 @@ $('go').onclick=()=>{
   if(useSc){
     // Hand the flight length (minutes) to the user's own iOS Shortcut; the minute it takes doesn't count as away time.
     F.graceUntil=Date.now()+60000;
-    setTimeout(()=>{location.href=`shortcuts://run-shortcut?name=${encodeURIComponent('몰입 비행')}&input=text&text=${F.min}`},400);
+    setTimeout(()=>{location.href=(EN?`shortcuts://run-shortcut?name=${encodeURIComponent('Molip Flight')}&input=text&text=${F.min}`:`shortcuts://run-shortcut?name=${encodeURIComponent('몰입 비행')}&input=text&text=${F.min}`)},400);
   }
   $('strictTag').hidden=!F.strict;
   if(F.warnOn&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
@@ -1719,7 +1730,7 @@ $('go').onclick=()=>{
   setMarkers(F.random?[[F.from,'dep']]:[[F.from,'dep'],[F.to,'arr']]);map.getSource('preview')&&map.getSource('preview').setData(EMPTY);
   if(F.random){map.setMinZoom(6.5)}
   show('flight');enterView(true);updateFlightLayers(true);keepAwake(true);
-  const sc=SCEN.find(s=>s.id===F.scen),dest=F.random?'알 수 없는 목적지':AP[F.to].n;
+  const sc=SCEN.find(s=>s.id===F.scen),dest=F.random?(EN?'Unknown destination':'알 수 없는 목적지'):AP[F.to].n;
   announce('welcome');autoWindow(90000);
 };
 /* the flight in progress is kept in storage, so a killed app picks it up again */
@@ -1736,7 +1747,7 @@ function resumeFlight(){
   show('flight');advance(true);$('strictTag').hidden=!F.strict;
   if(gap>=5000&&!covered&&!F.paused)F.away++;
   enterView(true);updateFlightLayers(true);keepAwake(true);snap();
-  if(F.paused)showPause();else toast('비행을 이어서 해요');
+  if(F.paused)showPause();else toast((EN?'Picking up your flight':'비행을 이어서 해요'));
   return true;
 }
 let capT=null;
@@ -1797,7 +1808,7 @@ function setFollow(on){
 function enterView(first){
   if(!F)return;
   if(view==='route'&&F.random&&F.status==='flying')view='chase';
-  $('btnView').setAttribute('aria-label',{chase:'따라가기',top:'위에서',route:'전체 항로'}[view]);
+  $('btnView').setAttribute('aria-label',{chase:(EN?'Follow':'따라가기'),top:(EN?'Top-down':'위에서'),route:(EN?'Whole route':'전체 항로')}[view]);
   if(view==='route'||mode==='done'){cam=null;setFollow(false);if(!(F.random&&F.status==='flying'))fitLine(arc(F.A,F.B,0,1,64),{padding:{top:110,bottom:120,left:40,right:70},duration:1000});return}
   const c=map.getCenter(),lock=followOn&&!first;map.stop();followZ=view==='chase'?8.6:6.2;
   cam={lock,t0:performance.now(),d:first?2200:900,z:map.getZoom(),p:map.getPitch(),b:map.getBearing(),pad:(map.getPadding().bottom||0),padT:(map.getPadding().top||0),padL:(map.getPadding().left||0),padR:(map.getPadding().right||0),c:vec(c.lng,c.lat)};
@@ -1837,17 +1848,17 @@ $('winView').addEventListener('dblclick',()=>$('btnWindow').click());
 
 /* pause & divert */
 const canCancel=()=>F&&Date.now()-F.depUTC<CANCEL_MS;
-function divertLabel(){if(!F)return;$('divert').textContent=canCancel()?'비행 취소하기 · 마일 전부 돌려받기':F.stake?`회항하기 · ${fmtMi(F.stake/2)}마일 잃음`:'회항하기'}
+function divertLabel(){if(!F)return;$('divert').textContent=canCancel()?(EN?'Cancel flight · get all miles back':'비행 취소하기 · 마일 전부 돌려받기'):F.stake?(EN?`Divert · lose ${fmtMi(F.stake/2)} miles`:`회항하기 · ${fmtMi(F.stake/2)}마일 잃음`):(EN?'Divert':'회항하기')}
 $('btnPause').onclick=()=>{if(!F||F.status!=='flying')return;F.paused=true;snap();showPause()};
-function showPause(){divertLabel();clearTimeout(showPause.t);if(canCancel())showPause.t=setTimeout(divertLabel,CANCEL_MS-(Date.now()-F.depUTC)+50);$('pauseInfo').textContent=`남은 시간 ${fmtKo(Math.ceil((F.T-F.elapsed)/60000))} · 일시정지 중에는 비행이 멈춰요`;$('pauseSheet').hidden=false}
+function showPause(){divertLabel();clearTimeout(showPause.t);if(canCancel())showPause.t=setTimeout(divertLabel,CANCEL_MS-(Date.now()-F.depUTC)+50);$('pauseInfo').textContent=(EN?`${fmtKo(Math.ceil((F.T-F.elapsed)/60000))} left · the flight stops while paused`:`남은 시간 ${fmtKo(Math.ceil((F.T-F.elapsed)/60000))} · 일시정지 중에는 비행이 멈춰요`);$('pauseSheet').hidden=false}
 $('resume').onclick=()=>{advance();F.paused=false;snap();$('pauseSheet').hidden=true};
 const REASONS=[
-  {k:'urgent',n:'급한 연락',p:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},
-  {k:'plan',n:'다른 일정',p:'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4'},
-  {k:'tired',n:'피곤하거나 아파요',p:'M4 18v-7M4 15h16v3M20 15v-2a3 3 0 0 0-3-3h-6v5M7.5 11.5a1.5 1.5 0 1 0 .01 0'},
-  {k:'distract',n:'딴짓을 했어요',p:'M8 3h8v18H8zM11 18h2'},
-  {k:'focus',n:'집중이 안 돼요',p:'M12 3a9 9 0 1 0 .01 0M9 10v.01M15 10v.01M8.5 16c2-2 5-2 7 0'},
-  {k:'done',n:'할 일을 끝냈어요',p:'M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6'}
+  {k:'urgent',n:(EN?'Urgent call':'급한 연락'),p:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},
+  {k:'plan',n:(EN?'Another plan':'다른 일정'),p:'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4'},
+  {k:'tired',n:(EN?'Tired or unwell':'피곤하거나 아파요'),p:'M4 18v-7M4 15h16v3M20 15v-2a3 3 0 0 0-3-3h-6v5M7.5 11.5a1.5 1.5 0 1 0 .01 0'},
+  {k:'distract',n:(EN?'Got distracted':'딴짓을 했어요'),p:'M8 3h8v18H8zM11 18h2'},
+  {k:'focus',n:(EN?'Can\'t focus':'집중이 안 돼요'),p:'M12 3a9 9 0 1 0 .01 0M9 10v.01M15 10v.01M8.5 16c2-2 5-2 7 0'},
+  {k:'done',n:(EN?'Finished my task':'할 일을 끝냈어요'),p:'M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6'}
 ];
 const reasonName=k=>(REASONS.find(r=>r.k===k)||{}).n||'';
 let stop=null;
@@ -1858,9 +1869,9 @@ $('reasonGrid').querySelectorAll('[data-reason]').forEach(b=>b.onclick=()=>{if(s
 $('divert').onclick=()=>{
   if(!F||F.status!=='flying')return;
   stop={cancel:canCancel(),reason:null};pickReason(null);
-  $('reasonTitle').textContent=stop.cancel?'왜 취소하나요?':'왜 멈추나요?';
-  $('reasonInfo').textContent=stop.cancel?`보증금${F.fee?'과 좌석 값':''}은 모두 돌려받아요. 이유는 티켓에 남아요.`:F.stake?`회항하면 ${fmtMi(F.stake/2)}마일을 잃어요.${F.fee?` 좌석 값 ${F.fee}마일도 돌려받지 못해요.`:''} 이유는 티켓에 남아요.`:'이유는 티켓에 남아요.';
-  $('reasonGo').textContent=stop.cancel?'비행 취소하기':'회항하기';
+  $('reasonTitle').textContent=stop.cancel?(EN?'Why cancel?':'왜 취소하나요?'):(EN?'Why stop?':'왜 멈추나요?');
+  $('reasonInfo').textContent=stop.cancel?(EN?`You get back the deposit${F.fee?' and seat fee':''}. The reason stays on your ticket.`:`보증금${F.fee?'과 좌석 값':''}은 모두 돌려받아요. 이유는 티켓에 남아요.`):F.stake?(EN?`Diverting loses ${fmtMi(F.stake/2)} miles.${F.fee?` The ${F.fee}-mile seat fee is not refunded either.`:''} The reason stays on your ticket.`:`회항하면 ${fmtMi(F.stake/2)}마일을 잃어요.${F.fee?` 좌석 값 ${F.fee}마일도 돌려받지 못해요.`:''} 이유는 티켓에 남아요.`):(EN?'The reason stays on your ticket.':'이유는 티켓에 남아요.');
+  $('reasonGo').textContent=stop.cancel?(EN?'Cancel flight':'비행 취소하기'):(EN?'Divert':'회항하기');
   $('pauseSheet').hidden=true;$('reasonSheet').hidden=false;
 };
 $('reasonBack').onclick=()=>{stop=null;$('reasonSheet').hidden=true;showPause()};
@@ -1869,20 +1880,20 @@ $('reasonGo').onclick=()=>{
   const cancel=stop.cancel,why=stop.reason;stop=null;$('reasonSheet').hidden=true;clearTimeout(capT);$('caption').hidden=true;
   const fee=F.fee||0,lost=cancel?0:Math.round(F.stake/2);
   F.paused=false;F.status='diverted';S.miles+=F.stake-lost+(cancel?fee:0);S.live=null;setTicket(cancel?'canceled':'diverted',cancel?0:-lost-fee,why);$('pauseSheet').hidden=true;winOn=false;$('winView').hidden=true;keepAwake(false);$('layover').hidden=true;endFlightExtras();
-  $('doneMiles').textContent=cancel?`1분 안에 취소해서 마일을 모두 돌려받았어요 · 보유 ${fmtMi(S.miles)}마일`:lost?`-${fmtMi(lost)}마일${fee?` · 좌석 값 -${fee}`:''} · 보유 ${fmtMi(S.miles)}마일`:`잃은 마일 없음 · 보유 ${fmtMi(S.miles)}마일`;
-  $('doneGold').hidden=true;$('doneSub').textContent=cancel?'취소':'회항';$('doneTitle').textContent=cancel?'비행을 취소했어요':AP[F.from].n+'(으)로 돌아왔어요';$('doneTime').textContent=fmtHM(F.elapsed/60000);
-  $('doneNote').textContent=`이유: ${reasonName(why)} · 집중 시간에는 더해지지 않아요. 다음 비행에서 다시 도전해 보세요.`;$('doneBadge').hidden=true;map.setMinZoom(0);show('done');
+  $('doneMiles').textContent=cancel?(EN?`Canceled within 1 minute, all miles back · you have ${fmtMi(S.miles)} miles`:`1분 안에 취소해서 마일을 모두 돌려받았어요 · 보유 ${fmtMi(S.miles)}마일`):lost?(EN?`-${fmtMi(lost)} miles${fee?` · seat fee -${fee}`:''} · you have ${fmtMi(S.miles)} miles`:`-${fmtMi(lost)}마일${fee?` · 좌석 값 -${fee}`:''} · 보유 ${fmtMi(S.miles)}마일`):(EN?`No miles lost · you have ${fmtMi(S.miles)} miles`:`잃은 마일 없음 · 보유 ${fmtMi(S.miles)}마일`);
+  $('doneGold').hidden=true;$('doneSub').textContent=cancel?(EN?'Canceled':'취소'):(EN?'Diverted':'회항');$('doneTitle').textContent=cancel?(EN?'Flight canceled':'비행을 취소했어요'):AP[F.from].n+(EN?'':'(으)로 돌아왔어요');$('doneTime').textContent=fmtHM(F.elapsed/60000);
+  $('doneNote').textContent=(EN?`Reason: ${reasonName(why)} · not added to your focus time. Try again on your next flight.`:`이유: ${reasonName(why)} · 집중 시간에는 더해지지 않아요. 다음 비행에서 다시 도전해 보세요.`);$('doneBadge').hidden=true;map.setMinZoom(0);show('done');
 };
 function setTicket(st,mi,why){const t=S.tickets.find(x=>x.no===F.no&&x.status==='flying');if(t){t.status=st;t.miles=mi;const rs=Math.min(F.min,Math.round((F.rest||0)/60000));if(rs)t.rest=rs;if(F.foods&&F.foods.length)t.food=F.foods;if(why){t.reason=why;t.flown=Math.floor(F.elapsed/60000)}}save()}
 function land(){
   dropExcuse();F.status='landed';const isNew=!S.visited.includes(F.to);clearTimeout(capT);$('caption').hidden=true;
   S.city=F.to;if(isNew)S.visited.push(F.to);S.flights++;const rested=Math.min(F.min,Math.round((F.rest||0)/60000)),focus=F.min-rested;S.minutes+=focus;
   const bonus=bonusFor(F.min,F.cls),fee=F.fee||0;S.miles+=(F.stake||0)+bonus;const gold=goldFor(F.min,isNew);S.gold+=gold;S.live=null;setTicket('landed',bonus-fee);
-  $('doneGold').hidden=false;$('doneGold').innerHTML=`<i class="coin"></i>+${gold}골드${isNew?' (새 공항 +5)':''} · 보유 ${fmtMi(S.gold)}골드`;
-  $('doneMiles').textContent=`${fee?clsOf(F.cls).n+' 보너스 ':''}+${fmtMi(bonus)}마일${fee?` · 좌석 값 -${fee}`:''} · 보유 ${fmtMi(S.miles)}마일`;
+  $('doneGold').hidden=false;$('doneGold').innerHTML=(EN?`<i class="coin"></i>+${gold} gold${isNew?' (new airport +5)':''} · you have ${fmtMi(S.gold)} gold`:`<i class="coin"></i>+${gold}골드${isNew?' (새 공항 +5)':''} · 보유 ${fmtMi(S.gold)}골드`);
+  $('doneMiles').textContent=(EN?`${fee?clsOf(F.cls).n+' bonus ':''}+${fmtMi(bonus)} miles${fee?` · seat fee -${fee}`:''} · you have ${fmtMi(S.miles)} miles`:`${fee?clsOf(F.cls).n+' 보너스 ':''}+${fmtMi(bonus)}마일${fee?` · 좌석 값 -${fee}`:''} · 보유 ${fmtMi(S.miles)}마일`);
   winOn=false;$('winView').hidden=true;$('btnWindow').setAttribute('aria-pressed',false);map.setMinZoom(0);
-  $('doneSub').textContent='도착';$('doneTitle').textContent=AP[F.to].n+'에 도착했어요';$('doneTime').textContent=fmtHM(F.min);
-  $('doneNote').textContent=`${SCEN.find(s=>s.id===F.scen).n} ${fmtKo(focus)} 집중${rested?` · ${fmtKo(rested)} 휴식`:''} · 자리 비움 ${F.away}회 · 기내 활동 ${F.breaks}회`+(F.strict&&F.awayMs>30000?` · 딴짓으로 ${fmtKo(Math.round(F.awayMs/60000))} 늦게 도착`:'')+'';$('doneBadge').hidden=!isNew;
+  $('doneSub').textContent=(EN?'Arrived':'도착');$('doneTitle').textContent=AP[F.to].n+(EN?'':'에 도착했어요');$('doneTime').textContent=fmtHM(F.min);
+  $('doneNote').textContent=(EN?`${SCEN.find(s=>s.id===F.scen).n} ${fmtKo(focus)}${rested?` · ${fmtKo(rested)} break`:''} · away ${F.away}× · cabin breaks ${F.breaks}×`:`${SCEN.find(s=>s.id===F.scen).n} ${fmtKo(focus)} 집중${rested?` · ${fmtKo(rested)} 휴식`:''} · 자리 비움 ${F.away}회 · 기내 활동 ${F.breaks}회`)+(F.strict&&F.awayMs>30000?(EN?` · ${fmtKo(Math.round(F.awayMs/60000))} late from slacking`:` · 딴짓으로 ${fmtKo(Math.round(F.awayMs/60000))} 늦게 도착`):'')+'';$('doneBadge').hidden=!isNew;
   endFlightExtras();
   setMarkers([[F.from,'dep'],[F.to,'arr']]);updateFlightLayers(true);$('layover').hidden=false;show('done');view='route';enterView();
   keepAwake(false);announce('landed');updateLockScreen();
@@ -1930,12 +1941,12 @@ setInterval(()=>{if(document.hidden)advance()},10000);
    Played through the sound engine that the take-off tap unlocked, so iOS plays them later without a tap.
    Nothing is written over the screen. A missing file only plays the chime. */
 const PA={
-  welcome:'손님 여러분, 안녕하십니까. 몰입 항공에 탑승해 주셔서 감사합니다. 저희 비행기는 곧 이륙하겠습니다. 좌석 등받이와 테이블을 제자리로 해 주시고, 창문 덮개를 열어 주시기 바랍니다. 휴대전화 알림은 잠시 꺼 두시고, 지금부터 하실 일에 집중해 주십시오. 즐거운 비행 되십시오.',
-  meal:'손님 여러분, 잠시 후 식사와 음료를 준비해 드리겠습니다. 하시던 일을 이어 가셔도 괜찮습니다.',
-  snack:'손님 여러분, 잠시 후 간식과 음료를 준비해 드리겠습니다. 편하게 쉬어 가셔도 좋습니다.',
-  warn:'손님 여러분, 저희 비행기는 약 10분 후 목적지에 도착하겠습니다. 하시던 일을 마무리해 주시기 바랍니다.',
-  descent:'손님 여러분, 저희 비행기는 곧 착륙하겠습니다. 좌석 벨트를 매 주시고, 창문 덮개를 열어 주시기 바랍니다.',
-  landed:'손님 여러분, 저희 비행기는 목적지에 도착했습니다. 오늘 집중하시느라 수고 많으셨습니다. 몰입 항공을 이용해 주셔서 감사합니다. 안녕히 가십시오.'
+  welcome:(EN?'Ladies and gentlemen, welcome aboard Molip Air. We will be taking off shortly. Please return your seat back and tray table to the upright position and open your window shade. Please silence your phone notifications and focus on what you are about to do. Have a pleasant flight.':'손님 여러분, 안녕하십니까. 몰입 항공에 탑승해 주셔서 감사합니다. 저희 비행기는 곧 이륙하겠습니다. 좌석 등받이와 테이블을 제자리로 해 주시고, 창문 덮개를 열어 주시기 바랍니다. 휴대전화 알림은 잠시 꺼 두시고, 지금부터 하실 일에 집중해 주십시오. 즐거운 비행 되십시오.'),
+  meal:(EN?'Ladies and gentlemen, we will shortly be serving a meal and drinks. Please feel free to keep working.':'손님 여러분, 잠시 후 식사와 음료를 준비해 드리겠습니다. 하시던 일을 이어 가셔도 괜찮습니다.'),
+  snack:(EN?'Ladies and gentlemen, we will shortly be serving snacks and drinks. Please feel free to take a break.':'손님 여러분, 잠시 후 간식과 음료를 준비해 드리겠습니다. 편하게 쉬어 가셔도 좋습니다.'),
+  warn:(EN?'Ladies and gentlemen, we will be arriving at our destination in about 10 minutes. Please begin wrapping up what you are working on.':'손님 여러분, 저희 비행기는 약 10분 후 목적지에 도착하겠습니다. 하시던 일을 마무리해 주시기 바랍니다.'),
+  descent:(EN?'Ladies and gentlemen, we will be landing shortly. Please fasten your seat belt and open your window shade.':'손님 여러분, 저희 비행기는 곧 착륙하겠습니다. 좌석 벨트를 매 주시고, 창문 덮개를 열어 주시기 바랍니다.'),
+  landed:(EN?'Ladies and gentlemen, we have arrived at our destination. Thank you for your hard work and focus today, and thank you for flying Molip Air. Goodbye.':'손님 여러분, 저희 비행기는 목적지에 도착했습니다. 오늘 집중하시느라 수고 많으셨습니다. 몰입 항공을 이용해 주셔서 감사합니다. 안녕히 가십시오.')
 };
 const paBuf={};let paSrc=null;
 async function announce(k){
@@ -1943,7 +1954,7 @@ async function announce(k){
   chime();if(S.paOff||document.hidden)return;
   try{
     const a=ac();
-    if(paBuf[k]===undefined){paBuf[k]=null;const r=await fetch('voice/'+k+'.mp3');if(r.ok)paBuf[k]=await a.decodeAudioData(await r.arrayBuffer())}
+    if(paBuf[k]===undefined){paBuf[k]=null;const r=await fetch((EN?'voice/en/':'voice/')+k+'.mp3');if(r.ok)paBuf[k]=await a.decodeAudioData(await r.arrayBuffer())}
     const b=paBuf[k];if(!b)return;
     if(paSrc)try{paSrc.stop()}catch(e){}
     const src=a.createBufferSource(),g=a.createGain();src.buffer=b;g.gain.value=.95;src.connect(g).connect(a.destination);src.start(a.currentTime+1.4);paSrc=src;
@@ -1968,27 +1979,27 @@ function checkPrep(){
 /* 10 minutes before landing */
 function checkWarn(){
   if(!F||!F.warnOn||F.warned||F.T<12*60000||F.T-F.elapsed>10*60000)return;F.warned=true;
-  const dest=F.random?'목적지':AP[F.to].n;
+  const dest=F.random?(EN?'destination':'목적지'):AP[F.to].n;
   announce('warn');buzz([220,120,220,120,220]);
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)
-    navigator.serviceWorker.ready.then(r=>r.showNotification('착륙 10분 전',{body:`${dest} 도착까지 10분 남았어요. 하던 일을 마무리해 주세요.`,icon:'icon-192.png',badge:'icon-192.png',vibrate:[220,120,220],tag:'mf-warn'})).catch(()=>{});
+    navigator.serviceWorker.ready.then(r=>r.showNotification((EN?'Landing in 10 minutes':'착륙 10분 전'),{body:(EN?`10 minutes until ${dest}. Please wrap up what you are doing.`:`${dest} 도착까지 10분 남았어요. 하던 일을 마무리해 주세요.`),icon:'icon-192.png',badge:'icon-192.png',vibrate:[220,120,220],tag:'mf-warn'})).catch(()=>{});
 }
 
 /* in-flight activities: a short allowance to leave the app without it counting as away */
 const CABIN=[
-  {k:'call',n:'전화',m:10,p:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},
-  {k:'kakao',n:'카톡 답장',m:3,p:'M12 4c5 0 9 3 9 7s-4 7-9 7c-.8 0-1.6-.1-2.3-.2L6 20v-3.6C4.2 15.1 3 13.2 3 11c0-4 4-7 9-7z'},
-  {k:'wc',n:'화장실',m:5,p:'M7 3a2 2 0 1 0 .01 0M17 3a2 2 0 1 0 .01 0M5 8h4l1 6H8v7H6v-7H4zM15 8h4v6h-1v7h-2v-7h-1z'},
-  {k:'snack',n:'간식·물',m:5,p:'M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2'},
-  {k:'stretch',n:'스트레칭',m:3,p:'M12 3a2 2 0 1 0 .01 0M4 8l8 1 8-1M12 9v5l-3 7M12 14l3 7'},
-  {k:'other',n:'잠깐 다른 일',m:2,p:'M12 7v5l3 2M12 3a9 9 0 1 0 .01 0'}
+  {k:'call',n:(EN?'Phone call':'전화'),m:10,p:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},
+  {k:'kakao',n:(EN?'Reply to messages':'카톡 답장'),m:3,p:'M12 4c5 0 9 3 9 7s-4 7-9 7c-.8 0-1.6-.1-2.3-.2L6 20v-3.6C4.2 15.1 3 13.2 3 11c0-4 4-7 9-7z'},
+  {k:'wc',n:(EN?'Restroom':'화장실'),m:5,p:'M7 3a2 2 0 1 0 .01 0M17 3a2 2 0 1 0 .01 0M5 8h4l1 6H8v7H6v-7H4zM15 8h4v6h-1v7h-2v-7h-1z'},
+  {k:'snack',n:(EN?'Snack · water':'간식·물'),m:5,p:'M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2'},
+  {k:'stretch',n:(EN?'Stretch':'스트레칭'),m:3,p:'M12 3a2 2 0 1 0 .01 0M4 8l8 1 8-1M12 9v5l-3 7M12 14l3 7'},
+  {k:'other',n:(EN?'Something else':'잠깐 다른 일'),m:2,p:'M12 7v5l3 2M12 3a9 9 0 1 0 .01 0'}
 ];
-$('cabinGrid').innerHTML=CABIN.map(c=>`<button class="cab" data-cab="${c.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.p}"/></svg><b>${c.n}</b><small>${c.m}분까지</small></button>`).join('');
+$('cabinGrid').innerHTML=CABIN.map(c=>(EN?`<button class="cab" data-cab="${c.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.p}"/></svg><b>${c.n}</b><small>up to ${c.m} min</small></button>`:`<button class="cab" data-cab="${c.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.p}"/></svg><b>${c.n}</b><small>${c.m}분까지</small></button>`)).join('');
 $('cabinGrid').querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>{
   if(!F||F.status!=='flying')return;const c=CABIN.find(x=>x.k===b.dataset.cab);
-  if(F.excuse&&F.excuse.k==='meal'){toast('지금은 쉬는 시간이에요. 편하게 다녀오세요');$('cabinSheet').hidden=true;return}
+  if(F.excuse&&F.excuse.k==='meal'){toast((EN?'It\'s a break right now. Go ahead':'지금은 쉬는 시간이에요. 편하게 다녀오세요'));$('cabinSheet').hidden=true;return}
   F.excuse={...c,until:Date.now()+c.m*60000};F.breaks++;$('cabinSheet').hidden=true;$('excuse').hidden=false;
-  toast(`${c.n} 다녀오세요. ${c.m}분 안에 돌아와 주세요`);
+  toast((EN?`${c.n}: go ahead. Please be back within ${c.m} min`:`${c.n} 다녀오세요. ${c.m}분 안에 돌아와 주세요`));
 });
 $('btnCabin').onclick=()=>{if(F&&F.status==='flying')$('cabinSheet').hidden=false};
 $('cabinClose').onclick=()=>$('cabinSheet').hidden=true;
@@ -1998,7 +2009,7 @@ function dropExcuse(){if(F&&F.excuse&&F.excuse.start)F.rest=(F.rest||0)+Math.max
 function tickExcuse(){
   if(!F||!F.excuse){$('excuse').hidden=true;return}
   const left=F.excuse.until-Date.now();
-  if(left<=0){const meal=F.excuse.k==='meal';dropExcuse();$('excuse').hidden=true;$('mealView').hidden=true;toast(meal?'쉬는 시간이 끝났어요. 다시 집중해 볼까요?':'기내 활동 시간이 끝났어요. 다시 집중해 주세요');snap();buzz([120,80,120]);return}
+  if(left<=0){const meal=F.excuse.k==='meal';dropExcuse();$('excuse').hidden=true;$('mealView').hidden=true;toast(meal?(EN?'Break is over. Ready to focus again?':'쉬는 시간이 끝났어요. 다시 집중해 볼까요?'):(EN?'Cabin break is over. Back to focus':'기내 활동 시간이 끝났어요. 다시 집중해 주세요'));snap();buzz([120,80,120]);return}
   if(F.excuse.start)$('mealBar').style.width=Math.max(0,left/(F.excuse.until-F.excuse.start)*100)+'%';
   $('mealTime').textContent=`${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
   $('excuse').hidden=false;$('exText').textContent=`${F.excuse.n} · ${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
@@ -2103,20 +2114,21 @@ const ART=(()=>{
   };
 })();
 
-const FOOD={bibim:['비빔밥'],bulgogi:['불고기 덮밥'],jjigae:['김치찌개'],gimbap:['김밥'],sushi:['초밥'],ramen:['라멘'],bento:['도시락'],tempura:['새우튀김'],
-  dimsum:['만두'],fried:['볶음밥'],mala:['마라탕'],pho:['쌀국수'],padthai:['팟타이'],nasi:['나시고렝'],curry:['커리'],kebab:['케밥'],pasta:['파스타'],pizza:['피자'],croissant:['크루아상 샌드위치'],
-  burger:['햄버거'],taco:['타코'],burrito:['부리토'],pancake:['팬케이크'],chicken:['그릴 치킨'],pie:['미트파이'],bowl:['샐러드볼'],steak:['스테이크'],lobster:['랍스터'],
-  nuts:['땅콩'],cookie:['쿠키'],pretzel:['프레첼'],fruit:['과일'],sand:['샌드위치'],popcorn:['팝콘'],donut:['도넛'],ice:['아이스크림']};
+const FOOD={bibim:[(EN?'Bibimbap':'비빔밥')],bulgogi:[(EN?'Bulgogi rice bowl':'불고기 덮밥')],jjigae:[(EN?'Kimchi stew':'김치찌개')],gimbap:[(EN?'Gimbap':'김밥')],sushi:[(EN?'Sushi':'초밥')],ramen:[(EN?'Ramen':'라멘')],bento:[(EN?'Bento':'도시락')],tempura:[(EN?'Shrimp tempura':'새우튀김')],
+  dimsum:[(EN?'Dumplings':'만두')],fried:[(EN?'Fried rice':'볶음밥')],mala:[(EN?'Malatang':'마라탕')],pho:[(EN?'Pho':'쌀국수')],padthai:[(EN?'Pad thai':'팟타이')],nasi:[(EN?'Nasi goreng':'나시고렝')],curry:[(EN?'Curry':'커리')],kebab:[(EN?'Kebab':'케밥')],pasta:[(EN?'Pasta':'파스타')],pizza:[(EN?'Pizza':'피자')],croissant:[(EN?'Croissant sandwich':'크루아상 샌드위치')],
+  burger:[(EN?'Burger':'햄버거')],taco:[(EN?'Tacos':'타코')],burrito:[(EN?'Burrito':'부리토')],pancake:[(EN?'Pancakes':'팬케이크')],chicken:[(EN?'Grilled chicken':'그릴 치킨')],pie:[(EN?'Meat pie':'미트파이')],bowl:[(EN?'Salad bowl':'샐러드볼')],steak:[(EN?'Steak':'스테이크')],lobster:[(EN?'Lobster':'랍스터')],
+  nuts:[(EN?'Peanuts':'땅콩')],cookie:[(EN?'Cookie':'쿠키')],pretzel:[(EN?'Pretzel':'프레첼')],fruit:[(EN?'Fruit':'과일')],sand:[(EN?'Sandwich':'샌드위치')],popcorn:[(EN?'Popcorn':'팝콘')],donut:[(EN?'Donut':'도넛')],ice:[(EN?'Ice cream':'아이스크림')]};
 const SNACKS=['nuts','cookie','pretzel','fruit','sand','popcorn','donut','ice'];
 const MEALS={KR:['bibim','bulgogi','jjigae','gimbap'],JP:['sushi','ramen','bento','tempura'],CN:['dimsum','fried','mala'],SEA:['pho','padthai','nasi','tempura'],ME:['curry','kebab','chicken'],EU:['pasta','pizza','croissant'],AM:['burger','taco','burrito','pancake'],AF:['chicken','kebab','bowl'],OC:['pie','chicken','bowl']};
 const SIDES=[['빵'],['샐러드'],['딸기'],['치즈']],SWEETS=[['케이크'],['푸딩'],['초콜릿'],['쿠키']];
 const DRINKS=[['물'],['주스'],['우유'],['녹차'],['커피'],['콜라']];
+const FN=EN?{'빵':'Bread','샐러드':'Salad','딸기':'Strawberries','치즈':'Cheese','케이크':'Cake','푸딩':'Pudding','초콜릿':'Chocolate','쿠키':'Cookie','물':'Water','주스':'Juice','우유':'Milk','녹차':'Green tea','커피':'Coffee','콜라':'Cola'}:{},fname=k=>FN[k]||k;
 const KRS='ICN GMP PUS CJU TAE KWJ RSU USN YNY CJJ MWX KPO FNJ'.split(' '),JPS='NRT HND KIX NGO FUK CTS OKA KOJ HIJ SDJ KMQ'.split(' ');
 function regionOf(a){const [x,y]=a.ll;
   if(KRS.includes(a.c))return 'KR';if(JPS.includes(a.c))return 'JP';if(x<-25&&!(x<-140&&y<0)||x>172&&y>0)return 'AM';
   if(x<-140||y<-10&&x>110||x>150&&y<15)return 'OC';if(x>92&&y<22)return 'SEA';if(x>97&&y<46)return 'CN';if(x>=34&&x<=97&&y>0&&y<44)return 'ME';return y<36?'AF':'EU'}
 /* when the cart comes, in minutes after takeoff */
-const REST={low:['적게',.1],mid:['보통',1/6],high:['많이',.25]};
+const REST={low:[(EN?'Short':'적게'),.1],mid:[(EN?'Normal':'보통'),1/6],high:[(EN?'Long':'많이'),.25]};
 const restRate=k=>(REST[k]||REST.mid)[1];
 /* total rest is a share of the flight; meals get two parts, drinks one, spread evenly over the trip */
 function services(m,k){
@@ -2125,8 +2137,8 @@ function services(m,k){
   const parts=kinds.reduce((a,x)=>a+(x==='meal'?2:1),0),unit=m*restRate(k)/parts,gap=m/(n+1);
   return kinds.map((kind,i)=>{const dur=Math.max(3,Math.round(unit*(kind==='meal'?2:1)));return {at:Math.round(gap*(i+1)),kind,dur,wait:Math.max(2,Math.min(20,Math.floor(gap-dur-3)))}});
 }
-const SERVE={meal:{n:'기내식'},snack:{n:'음료와 간식'}};
-function serviceText(l){return (l.length>3?`${fmtKo(l[0].at)} 뒤부터 ${l.length}번, 기내식 ${l[0].dur}분과 음료 ${l[1].dur}분`:l.map(x=>`${fmtKo(x.at)} 뒤 ${SERVE[x.kind].n} ${x.dur}분`).join(', '))+`. 모두 ${fmtKo(l.reduce((a,x)=>a+x.dur,0))} 쉬어요. 안 받아도 돼요.`}
+const SERVE={meal:{n:(EN?'Meal':'기내식')},snack:{n:(EN?'Drinks and snacks':'음료와 간식')}};
+function serviceText(l){return (l.length>3?(EN?`${l.length} from ${fmtKo(l[0].at)} in: meal ${l[0].dur} min and drinks ${l[1].dur} min`:`${fmtKo(l[0].at)} 뒤부터 ${l.length}번, 기내식 ${l[0].dur}분과 음료 ${l[1].dur}분`):l.map(x=>(EN?`${SERVE[x.kind].n} ${x.dur} min after ${fmtKo(x.at)}`:`${fmtKo(x.at)} 뒤 ${SERVE[x.kind].n} ${x.dur}분`)).join(', '))+(EN?`. ${fmtKo(l.reduce((a,x)=>a+x.dur,0))} of breaks in all. You can skip them.`:`. 모두 ${fmtKo(l.reduce((a,x)=>a+x.dur,0))} 쉬어요. 안 받아도 돼요.`)}
 function checkService(){
   if(!F||!F.mealOn||F.status!=='flying')return;const L=services(F.min,F.restK);
   while(F.svc<L.length&&F.elapsed>=L[F.svc].at*60000){
@@ -2139,11 +2151,11 @@ function checkService(){
 function announceMeal(kind,dur){
   const n=SERVE[kind].n;announce(kind);buzz([80,60,80]);
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)
-    navigator.serviceWorker.ready.then(r=>r.showNotification(n+' 시간',{body:`${n} 카트가 왔어요. ${dur}분 쉬어 갈까요?`,icon:'icon-192.png',badge:'icon-192.png',tag:'mf-meal'})).catch(()=>{});
+    navigator.serviceWorker.ready.then(r=>r.showNotification(n+(EN?' time':' 시간'),{body:(EN?`The ${n} cart is here. Take a ${dur}-minute break?`:`${n} 카트가 왔어요. ${dur}분 쉬어 갈까요?`),icon:'icon-192.png',badge:'icon-192.png',tag:'mf-meal'})).catch(()=>{});
 }
 function tickOffer(){
   const on=F&&F.offer&&!F.excuse&&!F.paused;$('offer').hidden=!on;
-  if(on)$('offText').textContent=`${F.offer.kind==='meal'?'기내식':'음료·간식'} ${F.offer.dur}분`;
+  if(on)$('offText').textContent=(EN?`${F.offer.kind==='meal'?'Meal':'Drinks · snacks'} ${F.offer.dur} min`:`${F.offer.kind==='meal'?'기내식':'음료·간식'} ${F.offer.dur}분`);
 }
 $('offNo').onclick=()=>{if(F)F.offer=null;$('offer').hidden=true;if(F)snap()};
 let pickMeal=null,tray=null;
@@ -2159,9 +2171,9 @@ function menuFor(o){
 }
 $('offYes').onclick=()=>{
   if(!F||!F.offer)return;const o=F.offer,m=menuFor(o),c=clsOf(F.cls);pickMeal={...m,main:null,drink:0};
-  $('menuTitle').textContent=SERVE[o.kind].n;$('menuInfo').textContent=`${c.fee?c.n+' 메뉴예요. ':''}비행 ${fmtKo(F.min)}에 맞춘 쉬는 시간 ${o.dur}분이에요. 앱을 나가도 자리 비움이 아니고, 쉰 만큼은 집중 시간에서 빼요.`;
-  $('menuMain').innerHTML=m.opts.map(k=>`<button class="mopt" data-food="${k}" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>${FOOD[k][0]}</span><small>${S.foods&&S.foods[k]?'':'처음'}</small></button>`).join('');
-  $('menuDrink').innerHTML=DRINKS.map((d,i)=>`<button class="dopt" data-drink="${i}" aria-pressed="${i===0}"><canvas aria-hidden="true"></canvas>${d[0]}</button>`).join('');
+  $('menuTitle').textContent=SERVE[o.kind].n;$('menuInfo').textContent=(EN?`${c.fee?c.n+' menu. ':''}A ${o.dur}-minute break sized for your ${fmtKo(F.min)} flight. Leaving the app doesn't count as away, and the break comes off your focus time.`:`${c.fee?c.n+' 메뉴예요. ':''}비행 ${fmtKo(F.min)}에 맞춘 쉬는 시간 ${o.dur}분이에요. 앱을 나가도 자리 비움이 아니고, 쉰 만큼은 집중 시간에서 빼요.`);
+  $('menuMain').innerHTML=m.opts.map(k=>(EN?`<button class="mopt" data-food="${k}" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>${FOOD[k][0]}</span><small>${S.foods&&S.foods[k]?'':'new'}</small></button>`:`<button class="mopt" data-food="${k}" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>${FOOD[k][0]}</span><small>${S.foods&&S.foods[k]?'':'처음'}</small></button>`)).join('');
+  $('menuDrink').innerHTML=DRINKS.map((d,i)=>`<button class="dopt" data-drink="${i}" aria-pressed="${i===0}"><canvas aria-hidden="true"></canvas>${fname(d[0])}</button>`).join('');
   $('menuMain').querySelectorAll('canvas').forEach((c,i)=>paint(c,104,70,g=>ART.dish(g,m.opts[i],104,70)));
   $('menuDrink').querySelectorAll('canvas').forEach((c,i)=>paint(c,44,44,g=>ART.drink(g,DRINKS[i][0],44,44,1)));
   $('menuMain').querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{pickMeal.main=b.dataset.food;$('menuMain').querySelectorAll('.mopt').forEach(x=>x.setAttribute('aria-pressed',x===b));$('menuGo').disabled=false});
@@ -2172,16 +2184,16 @@ $('menuClose').onclick=()=>$('menuSheet').hidden=true;
 $('menuGo').onclick=()=>{
   if(!F||!F.offer||F.excuse||!pickMeal||!pickMeal.main)return;const p=pickMeal,o=F.offer,sv={n:SERVE[o.kind].n,m:o.dur||10},k=p.main;pickMeal=null;
   S.foods=S.foods||{};const isNew=!S.foods[k];S.foods[k]=(S.foods[k]||0)+1;F.offer=null;F.foods=[...(F.foods||[]),k];
-  F.excuse={k:'meal',n:(o.kind==='meal'?'기내식':'음료')+' 시간',m:sv.m,start:Date.now(),until:Date.now()+sv.m*60000};
+  F.excuse={k:'meal',n:(o.kind==='meal'?(EN?'Meal':'기내식'):(EN?'Drink':'음료'))+(EN?' time':' 시간'),m:sv.m,start:Date.now(),until:Date.now()+sv.m*60000};
   const meal=o.kind==='meal',c=clsOf(F.cls).fee?F.cls:'';
-  tray=[{n:FOOD[k][0],k,t:'main',max:7,b:0,lid:meal&&!c}];if(meal)tray.push({n:p.side[0],k:p.side[0],t:'a',max:4,b:0},{n:p.sweet[0],k:p.sweet[0],t:'b',max:4,b:0});tray.push({n:DRINKS[p.drink][0],k:DRINKS[p.drink][0],t:'drink',max:4,b:0});
-  $('tray').className='mealtray '+c+(meal?'':' snack');$('mealView').className='full '+c;$('mealTitle').textContent=(o.kind==='meal'?'기내식':'음료')+' 시간'+(isNew?' · 처음 먹어요!':'');$('mealRoute').textContent=F.from+' → '+(F.random?'???':F.to);
-  $('mealHint').textContent=tray[0].lid?'은박 뚜껑을 눌러서 열어 주세요':'음식을 눌러서 드세요';$('mealTime').textContent=sv.m+':00';$('mealBar').style.width='100%';$('mealEnd').textContent='자리로 돌아가기';
+  tray=[{n:FOOD[k][0],k,t:'main',max:7,b:0,lid:meal&&!c}];if(meal)tray.push({n:fname(p.side[0]),k:p.side[0],t:'a',max:4,b:0},{n:fname(p.sweet[0]),k:p.sweet[0],t:'b',max:4,b:0});tray.push({n:fname(DRINKS[p.drink][0]),k:DRINKS[p.drink][0],t:'drink',max:4,b:0});
+  $('tray').className='mealtray '+c+(meal?'':' snack');$('mealView').className='full '+c;$('mealTitle').textContent=(o.kind==='meal'?(EN?'Meal':'기내식'):(EN?'Drink':'음료'))+(EN?' time':' 시간')+(isNew?(EN?' · first taste!':' · 처음 먹어요!'):'');$('mealRoute').textContent=F.from+' → '+(F.random?'???':F.to);
+  $('mealHint').textContent=tray[0].lid?(EN?'Tap the foil lid to open it':'은박 뚜껑을 눌러서 열어 주세요'):(EN?'Tap the food to eat':'음식을 눌러서 드세요');$('mealTime').textContent=sv.m+':00';$('mealBar').style.width='100%';$('mealEnd').textContent=(EN?'Back to my seat':'자리로 돌아가기');
   $('offer').hidden=$('menuSheet').hidden=true;$('mealView').hidden=false;drawTray();snap();
 };
 const CUTLERY='<div class="cut" aria-hidden="true"><svg viewBox="0 0 60 80" fill="none" stroke="#8b939d" stroke-width="2.4" stroke-linecap="round"><path d="M13 12v12q0 5 4 5t4-5V12M17 12v16M17 30v40"/><path d="M33 12q-6 8-4 20h4zM33 32v38" fill="#cfd5db"/><path d="M46 30v40"/><ellipse cx="46" cy="20" rx="5.5" ry="9" fill="#cfd5db"/></svg></div>';
 function drawTray(){
-  $('tray').innerHTML=tray.map((t,i)=>`<button class="dish ${t.t}" data-i="${i}" aria-label="${t.n} 먹기"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>몰입 항공 기내식</small></b></span>`:''}</button>`).join('')+CUTLERY;
+  $('tray').innerHTML=tray.map((t,i)=>(EN?`<button class="dish ${t.t}" data-i="${i}" aria-label="Eat ${t.n}"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>Molip Air meal</small></b></span>`:''}</button>`:`<button class="dish ${t.t}" data-i="${i}" aria-label="${t.n} 먹기"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>몰입 항공 기내식</small></b></span>`:''}</button>`)).join('')+CUTLERY;
   $('tray').querySelectorAll('.dish').forEach(b=>{const t=tray[+b.dataset.i],c=b.querySelector('canvas'),w=c.clientWidth,h=c.clientHeight;t.w=w;t.h=h;
     t.g=paint(c,w,h,g=>t.t==='main'?ART.dish(g,t.k,w,h):t.t==='drink'?ART.drink(g,t.k,w,h,1):ART.small(g,t.k,w,h));
     b.onclick=e=>eat(t,b,e)});
@@ -2189,7 +2201,7 @@ function drawTray(){
 /* a tap takes a bite where the finger landed; drinks go down a little each time */
 function eat(t,b,e){
   if(!tray||t.b>=t.max)return;
-  if(t.lid){t.lid=false;b.querySelector('.lid').classList.add('open');for(let i=0;i<3;i++)setTimeout(()=>ripSound(18),i*70);buzz(14);$('mealHint').textContent='맛있게 드세요!';return}
+  if(t.lid){t.lid=false;b.querySelector('.lid').classList.add('open');for(let i=0;i<3;i++)setTimeout(()=>ripSound(18),i*70);buzz(14);$('mealHint').textContent=(EN?'Enjoy your meal!':'맛있게 드세요!');return}
   t.b++;buzz(10);ripSound(t.t==='drink'?2:26);const {g,w,h}=t,last=t.b>=t.max;
   if(t.t==='drink'){g.clearRect(0,0,w,h);ART.drink(g,t.k,w,h,1-t.b/t.max)}
   else if(last){g.clearRect(0,0,w,h);for(let i=0;i<14;i++){g.fillStyle=['#c79a5a','#a97536','#dcbb85'][i%3];g.beginPath();g.arc(w*(.3+.4*Math.random()),h*(.3+.4*Math.random()),1+Math.random()*1.6,0,7);g.fill()}}
@@ -2200,15 +2212,15 @@ function eat(t,b,e){
     const r=Math.min(w,h)*(t.t==='main'?.25:.29);g.save();g.globalCompositeOperation='destination-out';
     for(let i=0;i<9;i++){const a=i/9*6.283;g.beginPath();g.arc(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.42,0,7);g.fill()}g.beginPath();g.arc(x,y,r*.75,0,7);g.fill();g.restore();
   }
-  if(last)b.setAttribute('aria-label',t.n+' 다 먹음');
+  if(last)b.setAttribute('aria-label',t.n+(EN?' finished':' 다 먹음'));
   const done=tray.every(x=>x.b>=x.max);
-  $('mealHint').textContent=done?'잘 먹었습니다! 남은 시간은 편하게 쉬세요':last?`${t.n}, 다 먹었어요`:t.t==='drink'?`${t.n} 한 모금`:`${t.n} 한 입`;
-  if(done)$('mealEnd').textContent='다 먹었어요 · 자리로 돌아가기';
+  $('mealHint').textContent=done?(EN?'All done! Relax for the rest of the break':'잘 먹었습니다! 남은 시간은 편하게 쉬세요'):last?(EN?`${t.n}, all gone`:`${t.n}, 다 먹었어요`):t.t==='drink'?(EN?`A sip of ${t.n}`:`${t.n} 한 모금`):(EN?`A bite of ${t.n}`:`${t.n} 한 입`);
+  if(done)$('mealEnd').textContent=(EN?'All done · back to my seat':'다 먹었어요 · 자리로 돌아가기');
 }
-$('mealEnd').onclick=()=>{dropExcuse();tray=null;$('mealView').hidden=$('excuse').hidden=true;if(F)snap();toast('맛있게 드셨나요? 다시 집중해 볼까요?')};
+$('mealEnd').onclick=()=>{dropExcuse();tray=null;$('mealView').hidden=$('excuse').hidden=true;if(F)snap();toast((EN?'Did you enjoy it? Ready to focus again?':'맛있게 드셨나요? 다시 집중해 볼까요?'))};
 $('mealHide').onclick=()=>{$('mealView').hidden=true;if(!winOn)$('btnWindow').click()};
 function openFoods(){const keys=Object.keys(FOOD),got=keys.filter(k=>S.foods&&S.foods[k]);$('foodCount').textContent=got.length+'/'+keys.length;
-  $('foodGrid').innerHTML=keys.map(k=>{const n=S.foods&&S.foods[k];return `<div class="fopt${n?'':' no'}" style="cursor:default"><canvas aria-hidden="true"></canvas>${n?FOOD[k][0]:'???'}<small>${n?n+'번':''}</small></div>`}).join('');
+  $('foodGrid').innerHTML=keys.map(k=>{const n=S.foods&&S.foods[k];return (EN?`<div class="fopt${n?'':' no'}" style="cursor:default"><canvas aria-hidden="true"></canvas>${n?FOOD[k][0]:'???'}<small>${n?n+'×':''}</small></div>`:`<div class="fopt${n?'':' no'}" style="cursor:default"><canvas aria-hidden="true"></canvas>${n?FOOD[k][0]:'???'}<small>${n?n+'번':''}</small></div>`)}).join('');
   $('foodGrid').querySelectorAll('canvas').forEach((c,i)=>paint(c,84,56,g=>ART.dish(g,keys[i],84,56)));$('foodSheet').hidden=false}
 $('foodOpen').onclick=()=>{$('cabinSheet').hidden=true;openFoods()};
 $('foodOpen2').onclick=()=>{$('settingsSheet').hidden=true;openFoods()};
@@ -2224,7 +2236,7 @@ document.addEventListener('visibilitychange',()=>{
   if(F&&F.status==='flying'&&mode==='flight')keepAwake(true);
   const s=Math.round((Date.now()-hiddenAt)/1000),covered=F&&F.excuse&&F.excuse.until>=Date.now();
   if(F&&F.status==='flying'&&mode==='flight'&&hiddenAt&&s>=5&&!covered){F.away++;
-    toast(F.strict?`자리 비움 ${s}초 · 엄격 모드라 그만큼 도착이 늦어져요`:`자리 비움 ${s}초가 기록됐어요`)}});
+    toast(F.strict?(EN?`Away ${s}s · strict mode delays your arrival by that much`:`자리 비움 ${s}초 · 엄격 모드라 그만큼 도착이 늦어져요`):(EN?`Away ${s}s recorded`:`자리 비움 ${s}초가 기록됐어요`))}});
 
 /* ---------- other aircraft (fictional traffic) ---------- */
 const PREF=['SK','NV','AO','LN','QZ','HX','VT','RA','EJ','TW','OM','PY'],traffic=[];
@@ -2244,7 +2256,7 @@ function updateTraffic(dt,spd){
 
 /* ---------- radar: tap a plane, an airport, or your own flight ---------- */
 let sel=null,selT=0;
-const DIR8=['북','북동','동','남동','남','남서','서','북서'],dirOf=h=>DIR8[Math.round(((h%360)+360)%360/45)%8];
+const DIR8=[(EN?'N':'북'),(EN?'NE':'북동'),(EN?'E':'동'),(EN?'SE':'남동'),(EN?'S':'남'),(EN?'SW':'남서'),(EN?'W':'서'),(EN?'NW':'북서')],dirOf=h=>DIR8[Math.round(((h%360)+360)%360/45)%8];
 function tapMap(e){
   if(!['home','select','flight','replay'].includes(mode)||winOn||v3)return;
   const {x,y}=e.point,near=(layer,r)=>map.getLayer(layer)?map.queryRenderedFeatures([[x-r,y-r],[x+r,y+r]],{layers:[layer]}):[];
@@ -2260,19 +2272,19 @@ function tapMap(e){
 function setSpd(v){speed=v;document.querySelectorAll('[data-tsp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tsp===v))}
 document.querySelectorAll('[data-tsp]').forEach(b=>b.onclick=()=>{if(!S.test)return;if(F&&F.status==='flying')advance();setSpd(+b.dataset.tsp)});
 function callCart(kind){
-  if(!F||F.status!=='flying'||!S.test)return;if(F.excuse&&F.excuse.k==='meal'){toast('지금 먹고 있어요');return}
+  if(!F||F.status!=='flying'||!S.test)return;if(F.excuse&&F.excuse.k==='meal'){toast((EN?'Eating now':'지금 먹고 있어요'));return}
   const L=services(F.min,F.restK),hit=L.find(x=>x.kind===kind),dur=hit?hit.dur:L[0]?Math.max(3,Math.round(L[0].dur*(kind==='meal'?2:.5))):10;
   dropExcuse();setSpd(1);F.offer={kind,i:Math.floor(Math.random()*8),end:F.T,dur};announceMeal(kind,dur);tickOffer();snap();
 }
 $('tMeal').onclick=()=>callCart('meal');$('tSnack').onclick=()=>callCart('snack');
-$('tLand').onclick=()=>{if(F&&F.status==='flying'&&S.test){setSpd(1);F.elapsed=Math.max(F.elapsed,F.T-20000);toast('20초 뒤에 착륙해요')}};
+$('tLand').onclick=()=>{if(F&&F.status==='flying'&&S.test){setSpd(1);F.elapsed=Math.max(F.elapsed,F.T-20000);toast((EN?'Landing in 20 seconds':'20초 뒤에 착륙해요'))}};
 function closeCard(){sel=null;$('infoCard').hidden=true;map&&map.getSource&&mapReady&&map.getSource('sel')&&map.getSource('sel').setData(EMPTY)}
 function openPlane(i){
   const t=traffic[i];if(!t)return;sel={k:'plane',i,cs:t.cs};selT=0;
   const first=!S.seen[t.ty];S.seen[t.ty]=(S.seen[t.ty]||0)+(t.met?0:1);let gain=0,msg='';
-  if(first){gain+=1;msg=`새 비행기 발견! ${TYPES[t.ty].n} +1골드`}
+  if(first){gain+=1;msg=(EN?`New plane found! ${TYPES[t.ty].n} +1 gold`:`새 비행기 발견! ${TYPES[t.ty].n} +1골드`)}
   if(t.ty==='gold'&&!t.met){const d=new Date().toDateString();if(S.rare.d!==d)S.rare={d,n:0};
-    if(S.rare.n<3){S.rare.n++;gain+=3;msg=`황금 비행기를 잡았어요! +${gain}골드`;chime();buzz([20,40,60])}else if(!msg)msg='오늘은 황금 비행기를 3번 다 잡았어요'}
+    if(S.rare.n<3){S.rare.n++;gain+=3;msg=(EN?`You caught the golden plane! +${gain} gold`:`황금 비행기를 잡았어요! +${gain}골드`);chime();buzz([20,40,60])}else if(!msg)msg=(EN?'You caught the golden plane 3 times today':'오늘은 황금 비행기를 3번 다 잡았어요')}
   t.met=true;S.gold+=gain;if(gain||first)save();if(msg)toast(msg);if(mode==='home')renderHome();
   renderCard();drawSel();$('infoCard').hidden=false;
 }
@@ -2281,7 +2293,7 @@ $('hudmid').onclick=openMe;$('hudmid').onkeydown=e=>{if(e.key==='Enter'||e.key==
 function drawSel(){
   if(!map||!mapReady||!map.getSource('sel'))return;
   if(!sel||sel.k!=='plane'){if(sel)map.getSource('sel').setData(EMPTY);return}
-  const t=traffic[sel.i];if(!t||t.cs!==sel.cs){toast('그 비행기는 착륙했어요');closeCard();return}
+  const t=traffic[sel.i];if(!t||t.cs!==sel.cs){toast((EN?'That plane has landed':'그 비행기는 착륙했어요'));closeCard();return}
   const line=(p,q,o)=>({type:'Feature',properties:{o},geometry:{type:'LineString',coordinates:arc(t.a.v,t.b.v,p,q,40)}});
   map.getSource('sel').setData({type:'FeatureCollection',features:[line(0,Math.max(.001,t.p),1),line(Math.min(.999,t.p),1,.4),{type:'Feature',properties:{},geometry:{type:'Point',coordinates:ll(slerp(t.a.v,t.b.v,t.p,t.om))}}]});
 }
@@ -2289,22 +2301,22 @@ const clockAt=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'
 const flySpeed=(Tm,p)=>Math.round((260+500*Math.min(1,Math.min(p*Tm,(1-p)*Tm)/6))/10)*10;
 function renderCard(){
   const el=$('infoCard');if(!sel)return;
-  const head=(t)=>`<div class="hd"><b>${t}</b><button id="icX" aria-label="닫기">×</button></div>`;
+  const head=(t)=>(EN?`<div class="hd"><b>${t}</b><button id="icX" aria-label="Close">×</button></div>`:`<div class="hd"><b>${t}</b><button id="icX" aria-label="닫기">×</button></div>`);
   if(sel.k==='plane'){
     const t=traffic[sel.i];if(!t||t.cs!==sel.cs)return;const Tm=t.T/60000,a=altAt(Tm,t.p),T=TYPES[t.ty],pos=slerp(t.a.v,t.b.v,t.p,t.om),h=bearing(ll(pos),ll(slerp(t.a.v,t.b.v,Math.min(1,t.p+.002),t.om)));
     const alt=t.ty==='ship'?1500:a.alt*(t.ty==='sst'?1.45:t.ty==='prop'?.55:1),v=t.ty==='ship'?110:flySpeed(Tm,t.p)*(t.ty==='sst'?2.6:t.ty==='prop'?.65:1);
-    el.innerHTML=head(t.cs)+`<div class="ty">${T.n}${T.rare?'<em>희귀</em>':''}</div><div class="rt">${t.a.c}<span><i style="width:${t.p*100}%"></i></span>${t.b.c}</div>
-      <dl><dt>노선</dt><dd>${t.a.n} → ${t.b.n}</dd><dt>높이</dt><dd>${(Math.round(alt/100)*100).toLocaleString('en-US')} ft</dd><dt>속도</dt><dd>${Math.round(v)} km/h</dd><dt>방향</dt><dd>${dirOf(h)}</dd><dt>도착까지</dt><dd>${fmtKo(Math.max(1,Math.round((1-t.p)*Tm)))}</dd></dl>`;
+    el.innerHTML=head(t.cs)+(EN?`<div class="ty">${T.n}${T.rare?'<em>Rare</em>':''}</div><div class="rt">${t.a.c}<span><i style="width:${t.p*100}%"></i></span>${t.b.c}</div><dl><dt>Route</dt><dd>${t.a.n} → ${t.b.n}</dd><dt>Altitude</dt><dd>${(Math.round(alt/100)*100).toLocaleString('en-US')} ft</dd><dt>Speed</dt><dd>${Math.round(v)} km/h</dd><dt>Heading</dt><dd>${dirOf(h)}</dd><dt>Arrives in</dt><dd>${fmtKo(Math.max(1,Math.round((1-t.p)*Tm)))}</dd></dl>`:`<div class="ty">${T.n}${T.rare?'<em>희귀</em>':''}</div><div class="rt">${t.a.c}<span><i style="width:${t.p*100}%"></i></span>${t.b.c}</div>
+      <dl><dt>노선</dt><dd>${t.a.n} → ${t.b.n}</dd><dt>높이</dt><dd>${(Math.round(alt/100)*100).toLocaleString('en-US')} ft</dd><dt>속도</dt><dd>${Math.round(v)} km/h</dd><dt>방향</dt><dd>${dirOf(h)}</dd><dt>도착까지</dt><dd>${fmtKo(Math.max(1,Math.round((1-t.p)*Tm)))}</dd></dl>`);
   }else{
     if(!F)return;const s=planeState(),Tm=F.T/60000,a=altAt(Tm,s.p),hide=F.random&&!F.replay,left=Math.max(0,F.T-F.elapsed);
     const W=210,H=54,y=v=>H-3-v/a.ca*(H-12),pts=[];for(let i=0;i<=60;i++){const q=altAt(Tm,i/60);pts.push([i/60*W,y(q.alt)])}
     const path=pts.map(([px,py],i)=>(i?'L':'M')+px.toFixed(1)+' '+py.toFixed(1)).join(''),cx=s.p*W,cy=y(a.alt);
-    el.innerHTML=head(F.no)+`<div class="ty">${planeFor(F.min).n} · 좌석 ${F.seat}</div>
+    el.innerHTML=head(F.no)+(EN?`<div class="ty">${planeFor(F.min).n} · seat ${F.seat}</div><svg viewBox="0 0 ${W} ${H+14}" role="img" aria-label="Altitude chart. Now ${Math.round(a.alt/100)*100} feet, cruising at ${a.ca} feet"><path d="${path}L${W} ${H}L0 ${H}Z" fill="#ffd60a" opacity=".12"/><path d="${path}" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linejoin="round"/><line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#fff" stroke-opacity=".18"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#ffd60a" stroke="#161619" stroke-width="2"/><text x="0" y="${H+12}" font-size="10" fill="#8e8e93">Takeoff</text><text x="${W}" y="${H+12}" font-size="10" fill="#8e8e93" text-anchor="end">Landing</text></svg><dl><dt>Altitude</dt><dd>${(Math.round(a.alt/100)*100).toLocaleString('en-US')} ft</dd><dt>Speed</dt><dd>${flySpeed(Tm,s.p)} km/h</dd><dt>Heading</dt><dd>${dirOf(s.hdg)}</dd>${hide?'':`<dt>Position</dt><dd>${Math.abs(s.pos[1]).toFixed(1)}°${s.pos[1]<0?'S':'N'} ${Math.abs(((s.pos[0]+540)%360)-180).toFixed(1)}°${((s.pos[0]+540)%360)-180<0?'W':'E'}</dd>`}${hide?'':`<dt>Weather here</dt><dd>${(w=>w.n+' '+w.c+'°')(wxText(s.pos[0],s.pos[1],F.depUTC+F.elapsed))}</dd>`}${F.replay?'':`<dt>Arrival</dt><dd>${F.paused?'Paused':clockAt(Date.now()+left)}</dd>`}</dl>`:`<div class="ty">${planeFor(F.min).n} · 좌석 ${F.seat}</div>
       <svg viewBox="0 0 ${W} ${H+14}" role="img" aria-label="비행 높이 그래프. 지금 ${Math.round(a.alt/100)*100}피트, 순항 높이 ${a.ca}피트">
         <path d="${path}L${W} ${H}L0 ${H}Z" fill="#ffd60a" opacity=".12"/><path d="${path}" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linejoin="round"/>
         <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#fff" stroke-opacity=".18"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#ffd60a" stroke="#161619" stroke-width="2"/>
         <text x="0" y="${H+12}" font-size="10" fill="#8e8e93">이륙</text><text x="${W}" y="${H+12}" font-size="10" fill="#8e8e93" text-anchor="end">착륙</text></svg>
-      <dl><dt>높이</dt><dd>${(Math.round(a.alt/100)*100).toLocaleString('en-US')} ft</dd><dt>속도</dt><dd>${flySpeed(Tm,s.p)} km/h</dd><dt>방향</dt><dd>${dirOf(s.hdg)}</dd>${hide?'':`<dt>위치</dt><dd>${Math.abs(s.pos[1]).toFixed(1)}°${s.pos[1]<0?'S':'N'} ${Math.abs(((s.pos[0]+540)%360)-180).toFixed(1)}°${((s.pos[0]+540)%360)-180<0?'W':'E'}</dd>`}${hide?'':`<dt>이곳 날씨</dt><dd>${(w=>w.n+' '+w.c+'°')(wxText(s.pos[0],s.pos[1],F.depUTC+F.elapsed))}</dd>`}${F.replay?'':`<dt>도착 예정</dt><dd>${F.paused?'멈춤':clockAt(Date.now()+left)}</dd>`}</dl>`;
+      <dl><dt>높이</dt><dd>${(Math.round(a.alt/100)*100).toLocaleString('en-US')} ft</dd><dt>속도</dt><dd>${flySpeed(Tm,s.p)} km/h</dd><dt>방향</dt><dd>${dirOf(s.hdg)}</dd>${hide?'':`<dt>위치</dt><dd>${Math.abs(s.pos[1]).toFixed(1)}°${s.pos[1]<0?'S':'N'} ${Math.abs(((s.pos[0]+540)%360)-180).toFixed(1)}°${((s.pos[0]+540)%360)-180<0?'W':'E'}</dd>`}${hide?'':`<dt>이곳 날씨</dt><dd>${(w=>w.n+' '+w.c+'°')(wxText(s.pos[0],s.pos[1],F.depUTC+F.elapsed))}</dd>`}${F.replay?'':`<dt>도착 예정</dt><dd>${F.paused?'멈춤':clockAt(Date.now()+left)}</dd>`}</dl>`);
   }
   $('icX').onclick=closeCard;
 }
@@ -2315,14 +2327,14 @@ function openAirport(c){
   const been=S.tickets.filter(t=>t.status==='landed'&&t.to===c).length,m=flightMin(AP[S.city],a);
   $('apName').innerHTML=`${a.n} <span class="mono" style="color:var(--yellow);font-size:15px">${c}</span>`;
   const wx=wxText(a.ll[0],a.ll[1]);
-  $('apInfo').textContent=`${wx.n} ${wx.c}° · 현지 시각 ${hh(local.getUTCHours())}:${hh(local.getUTCMinutes())} · ${here?'지금 있는 곳':been?`${been}번 갔어요`:S.visited.includes(c)?'가 본 공항':'아직 안 가 봤어요'}${here||c===S.city?'':` · ${fmtKo(m)}, ${Math.round(distKm(AP[S.city],a)).toLocaleString('en-US')}km`}`;
+  $('apInfo').textContent=(EN?`${wx.n} ${wx.c}° · local time ${hh(local.getUTCHours())}:${hh(local.getUTCMinutes())} · ${here?'You are here':been?`Visited ${been}×`:S.visited.includes(c)?'Visited':'Not visited yet'}${here||c===S.city?'':` · ${fmtKo(m)}, ${Math.round(distKm(AP[S.city],a)).toLocaleString('en-US')}km`}`:`${wx.n} ${wx.c}° · 현지 시각 ${hh(local.getUTCHours())}:${hh(local.getUTCMinutes())} · ${here?'지금 있는 곳':been?`${been}번 갔어요`:S.visited.includes(c)?'가 본 공항':'아직 안 가 봤어요'}${here||c===S.city?'':` · ${fmtKo(m)}, ${Math.round(distKm(AP[S.city],a)).toLocaleString('en-US')}km`}`);
   let z=Math.floor(Date.now()/3600000);for(const ch of c)z=(z*31+ch.charCodeAt(0))%2147483647;z=z||1;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
   const row=(i,live)=>{let b;do b=AIRPORTS[Math.floor(rnd()*AIRPORTS.length)];while(b===a);const d=new Date(local.getTime()+(8+i*17+Math.floor(rnd()*9))*60000),late=rnd()<.18;
-    return `<div><span>${hh(d.getUTCHours())}:${hh(d.getUTCMinutes())}</span><b>${b.n}</b><span>${PREF[Math.floor(rnd()*PREF.length)]}${100+Math.floor(rnd()*900)}</span><span class="${late?'late':'ok'}">${late?'지연':i===0&&live?live:'정시'}</span></div>`};
-  const air=k=>traffic.filter(t=>t[k]===a).slice(0,2).map(t=>{const d=new Date(local.getTime()+(k==='b'?(1-t.p)*t.T:-t.p*t.T));return `<div><span>${hh(d.getUTCHours())}:${hh(d.getUTCMinutes())}</span><b>${(k==='b'?t.a:t.b).n}</b><span>${t.cs.replace(' ','')}</span><span class="ok">비행 중</span></div>`}).join('');
-  $('apDep').innerHTML='<div><span>출발</span><span>도시</span><span>편명</span><span>상태</span></div>'+air('a')+[0,1,2,3].map(i=>row(i,'탑승 중')).join('');
-  $('apArr').innerHTML='<div><span>도착</span><span>도시</span><span>편명</span><span>상태</span></div>'+air('b')+[0,1,2,3].map(i=>row(i,'착륙 중')).join('');
-  const can=mode==='home'&&c!==S.city,ok=m>=30&&m<=maxMin();$('apFly').hidden=!can;$('apFly').disabled=!ok;$('apFly').textContent=ok?`여기로 떠나기 · ${fmtKo(m)}`:m<30?'너무 가까워서 비행할 수 없어요':`${fmtMi(price(m))}마일이 필요해요`;
+    return (EN?`<div><span>${hh(d.getUTCHours())}:${hh(d.getUTCMinutes())}</span><b>${b.n}</b><span>${PREF[Math.floor(rnd()*PREF.length)]}${100+Math.floor(rnd()*900)}</span><span class="${late?'late':'ok'}">${late?'Delayed':i===0&&live?live:'On time'}</span></div>`:`<div><span>${hh(d.getUTCHours())}:${hh(d.getUTCMinutes())}</span><b>${b.n}</b><span>${PREF[Math.floor(rnd()*PREF.length)]}${100+Math.floor(rnd()*900)}</span><span class="${late?'late':'ok'}">${late?'지연':i===0&&live?live:'정시'}</span></div>`)};
+  const air=k=>traffic.filter(t=>t[k]===a).slice(0,2).map(t=>{const d=new Date(local.getTime()+(k==='b'?(1-t.p)*t.T:-t.p*t.T));return (EN?`<div><span>${hh(d.getUTCHours())}:${hh(d.getUTCMinutes())}</span><b>${(k==='b'?t.a:t.b).n}</b><span>${t.cs.replace(' ','')}</span><span class="ok">In flight</span></div>`:`<div><span>${hh(d.getUTCHours())}:${hh(d.getUTCMinutes())}</span><b>${(k==='b'?t.a:t.b).n}</b><span>${t.cs.replace(' ','')}</span><span class="ok">비행 중</span></div>`)}).join('');
+  $('apDep').innerHTML=(EN?'<div><span>Departs</span><span>City</span><span>Flight</span><span>Status</span></div>':'<div><span>출발</span><span>도시</span><span>편명</span><span>상태</span></div>')+air('a')+[0,1,2,3].map(i=>row(i,(EN?'Boarding':'탑승 중'))).join('');
+  $('apArr').innerHTML=(EN?'<div><span>Arrives</span><span>City</span><span>Flight</span><span>Status</span></div>':'<div><span>도착</span><span>도시</span><span>편명</span><span>상태</span></div>')+air('b')+[0,1,2,3].map(i=>row(i,(EN?'Landing':'착륙 중'))).join('');
+  const can=mode==='home'&&c!==S.city,ok=m>=30&&m<=maxMin();$('apFly').hidden=!can;$('apFly').disabled=!ok;$('apFly').textContent=ok?(EN?`Fly here · ${fmtKo(m)}`:`여기로 떠나기 · ${fmtKo(m)}`):m<30?(EN?'Too close to fly':'너무 가까워서 비행할 수 없어요'):(EN?`${fmtMi(price(m))} miles needed`:`${fmtMi(price(m))}마일이 필요해요`);
   $('apFly').onclick=()=>{$('apSheet').hidden=true;$('goSelect').click();target=Math.max(30,Math.min(840,Math.round(m/5)*5));$('tslider').value=m2s(target);pickCity(a,m)};
   $('apSheet').hidden=false;
 }
@@ -2334,13 +2346,13 @@ function openLog(){
   const far=L.slice().sort((a,b)=>b.min-a.min)[0],cnt={};L.forEach(t=>cnt[t.to]=(cnt[t.to]||0)+1);const fav=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
   const box=(k,v,x)=>`<div><small>${k}</small><b>${v}</b><i>${x||'&nbsp;'}</i></div>`;
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const e=new Date(d);e.setDate(e.getDate()+1);days.push({d,m:L.filter(t=>t.date>=+d&&t.date<+e).reduce((s,t)=>s+t.min,0)})}
-  const top=Math.max(1,...days.map(x=>x.m)),wd='일월화수목금토',sum=days.reduce((s,x)=>s+x.m,0);
+  const top=Math.max(1,...days.map(x=>x.m)),wd=(EN?'SMTWTFS':'일월화수목금토'),sum=days.reduce((s,x)=>s+x.m,0);
   const sc=SCEN.map(x=>({x,m:L.filter(t=>t.scen===x.id).reduce((s,t)=>s+t.min-(t.rest||0),0)})).filter(v=>v.m).sort((a,b)=>b.m-a.m),sm=sc.length?sc[0].m:1,seen=Object.keys(TYPES).filter(k=>S.seen[k]);
-  $('logBody').innerHTML=`<div class="logGrid">${box('비행 거리',Math.round(tot).toLocaleString('en-US')+' km',`지구 ${(tot/40075).toFixed(tot<40075?2:1)}바퀴`)}${box('가 본 공항',S.visited.length+' / '+AIRPORTS.length,`${(S.visited.length/AIRPORTS.length*100).toFixed(1)}%`)}${box('가장 긴 비행',far?fmtKo(far.min):'-',far?`${AP[far.from].n} → ${AP[far.to].n}`:'')}${box('가장 자주 간 곳',fav?AP[fav[0]].n:'-',fav?fav[1]+'번':'')}${box('쉰 시간',fmtKo(L.reduce((a,t)=>a+(t.rest||0),0)),`집중 ${fmtKo(L.reduce((a,t)=>a+t.min-(t.rest||0),0))}`)}${box('도착 성공',ended?Math.round(L.length/ended*100)+'%':'-',`${L.length}번 도착, ${ended-L.length}번 회항`)}${box('비행 횟수',L.length+'번','도착한 비행')}${box('1등석 · 비즈니스',`${L.filter(t=>t.cls==='first').length} · ${L.filter(t=>t.cls==='biz').length}번`,`음식 ${Object.keys(FOOD).filter(k=>S.foods&&S.foods[k]).length}/${Object.keys(FOOD).length}가지`)}</div>
+  $('logBody').innerHTML=(EN?`<div class="logGrid">${box('Distance flown',Math.round(tot).toLocaleString('en-US')+' km',`${(tot/40075).toFixed(tot<40075?2:1)} times around Earth`)}${box('Airports visited',S.visited.length+' / '+AIRPORTS.length,`${(S.visited.length/AIRPORTS.length*100).toFixed(1)}%`)}${box('Longest flight',far?fmtKo(far.min):'-',far?`${AP[far.from].n} → ${AP[far.to].n}`:'')}${box('Most visited',fav?AP[fav[0]].n:'-',fav?fav[1]+'×':'')}${box('Break time',fmtKo(L.reduce((a,t)=>a+(t.rest||0),0)),`focus ${fmtKo(L.reduce((a,t)=>a+t.min-(t.rest||0),0))}`)}${box('Landed',ended?Math.round(L.length/ended*100)+'%':'-',`${L.length} landed, ${ended-L.length} diverted`)}${box('Flights',L.length+'','flights landed')}${box('First · Business',`${L.filter(t=>t.cls==='first').length} · ${L.filter(t=>t.cls==='biz').length}`,`food ${Object.keys(FOOD).filter(k=>S.foods&&S.foods[k]).length}/${Object.keys(FOOD).length}`)}</div><section><h3>Flight time, last 7 days<small>total ${fmtKo(sum)}</small></h3><div class="wk" style="margin-top:12px">${days.map((x,i)=>`<button data-wk="${i}" aria-pressed="${i===6}" aria-label="${x.d.toLocaleDateString('en-US',{month:'short',day:'numeric'})} ${fmtKo(x.m)}"><span>${fmtHM(x.m)}</span><i style="height:${x.m?Math.max(4,x.m/top*112):0}px"></i></button>`).join('')}</div><div class="wkx">${days.map((x,i)=>`<span>${i===6?'Today':wd[x.d.getDay()]}</span>`).join('')}</div></section>${sc.length?`<section style="display:grid;gap:9px"><h3>What you focused on</h3>${sc.map(v=>`<div class="sbar"><span>${icon(v.x)}${v.x.n}</span><u><i style="width:${v.m/sm*100}%"></i></u><b>${fmtHM(v.m)}</b></div>`).join('')}</section>`:''}<section style="display:grid;gap:10px"><h3>Plane collection<small>${seen.length}/${Object.keys(TYPES).length} · tap other planes on the map to find them</small></h3><div class="fgrid">${Object.entries(TYPES).map(([k,t])=>`<div class="fopt${S.seen[k]?'':' no'}" style="cursor:default"><canvas data-ty="${k}" style="width:56px;height:56px" aria-hidden="true"></canvas>${S.seen[k]?t.n:'???'}<small>${S.seen[k]?(t.rare?'Rare · ':'')+S.seen[k]+'×':t.rare?'Rare':''}</small></div>`).join('')}</div></section><span class="lbl">Based on the latest 200 tickets in your collection.</span>`:`<div class="logGrid">${box('비행 거리',Math.round(tot).toLocaleString('en-US')+' km',`지구 ${(tot/40075).toFixed(tot<40075?2:1)}바퀴`)}${box('가 본 공항',S.visited.length+' / '+AIRPORTS.length,`${(S.visited.length/AIRPORTS.length*100).toFixed(1)}%`)}${box('가장 긴 비행',far?fmtKo(far.min):'-',far?`${AP[far.from].n} → ${AP[far.to].n}`:'')}${box('가장 자주 간 곳',fav?AP[fav[0]].n:'-',fav?fav[1]+'번':'')}${box('쉰 시간',fmtKo(L.reduce((a,t)=>a+(t.rest||0),0)),`집중 ${fmtKo(L.reduce((a,t)=>a+t.min-(t.rest||0),0))}`)}${box('도착 성공',ended?Math.round(L.length/ended*100)+'%':'-',`${L.length}번 도착, ${ended-L.length}번 회항`)}${box('비행 횟수',L.length+'번','도착한 비행')}${box('1등석 · 비즈니스',`${L.filter(t=>t.cls==='first').length} · ${L.filter(t=>t.cls==='biz').length}번`,`음식 ${Object.keys(FOOD).filter(k=>S.foods&&S.foods[k]).length}/${Object.keys(FOOD).length}가지`)}</div>
     <section><h3>최근 7일 비행 시간<small>모두 ${fmtKo(sum)}</small></h3><div class="wk" style="margin-top:12px">${days.map((x,i)=>`<button data-wk="${i}" aria-pressed="${i===6}" aria-label="${x.d.getMonth()+1}월 ${x.d.getDate()}일 ${fmtKo(x.m)}"><span>${fmtHM(x.m)}</span><i style="height:${x.m?Math.max(4,x.m/top*112):0}px"></i></button>`).join('')}</div><div class="wkx">${days.map((x,i)=>`<span>${i===6?'오늘':wd[x.d.getDay()]}</span>`).join('')}</div></section>
     ${sc.length?`<section style="display:grid;gap:9px"><h3>무엇에 집중했나요</h3>${sc.map(v=>`<div class="sbar"><span>${icon(v.x)}${v.x.n}</span><u><i style="width:${v.m/sm*100}%"></i></u><b>${fmtHM(v.m)}</b></div>`).join('')}</section>`:''}
     <section style="display:grid;gap:10px"><h3>비행기 도감<small>${seen.length}/${Object.keys(TYPES).length} · 지도에서 다른 비행기를 눌러 찾아요</small></h3><div class="fgrid">${Object.entries(TYPES).map(([k,t])=>`<div class="fopt${S.seen[k]?'':' no'}" style="cursor:default"><canvas data-ty="${k}" style="width:56px;height:56px" aria-hidden="true"></canvas>${S.seen[k]?t.n:'???'}<small>${S.seen[k]?(t.rare?'희귀 · ':'')+S.seen[k]+'번':t.rare?'희귀':''}</small></div>`).join('')}</div></section>
-    <span class="lbl">티켓 모음에 남아 있는 최근 200장으로 계산해요.</span>`;
+    <span class="lbl">티켓 모음에 남아 있는 최근 200장으로 계산해요.</span>`);
   $('logBody').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>$('logBody').querySelectorAll('[data-wk]').forEach(x=>x.setAttribute('aria-pressed',x===b)));
   $('logBody').querySelectorAll('[data-ty]').forEach(c=>{const t=TYPES[c.dataset.ty],im=planeImage(t.c||'#f2f2f7',112,t.p);c.width=c.height=112;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(im.data),112,112),0,0)});
   $('logView').hidden=false;
@@ -2373,11 +2385,11 @@ function tickDim(now){
 }
 for(const n of ['pointerdown','keydown','wheel','pointermove'])addEventListener(n,e=>{touchAt=performance.now()},{passive:true,capture:true});
 $('dimView').addEventListener('click',e=>{e.stopPropagation();setDim(false)});$('dimView').onkeydown=()=>setDim(false);
-function drawCabinBtns(){$('paToggle').textContent='기내 방송 '+(S.paOff?'꺼짐':'켜짐');$('winToggle').textContent='이착륙 창문 '+(S.autoWinOff?'꺼짐':'켜짐')}
+function drawCabinBtns(){$('paToggle').textContent=(EN?'Announcements ':'기내 방송 ')+(S.paOff?(EN?'off':'꺼짐'):(EN?'on':'켜짐'));$('winToggle').textContent=(EN?'Takeoff window ':'이착륙 창문 ')+(S.autoWinOff?(EN?'off':'꺼짐'):(EN?'on':'켜짐'))}
 $('paToggle').onclick=()=>{S.paOff=!S.paOff;save();drawCabinBtns();if(!S.paOff){ac();announce('welcome')}else if(paSrc)try{paSrc.stop()}catch(e){}};
-$('winToggle').onclick=()=>{S.autoWinOff=!S.autoWinOff;save();drawCabinBtns();toast(S.autoWinOff?'창문은 직접 열어요':'이륙과 착륙 때 창문이 저절로 열려요')};
-function drawDimBtn(){$('dimToggle').textContent='절전 화면 '+(S.dimOff?'꺼짐':'켜짐')}
-$('dimToggle').onclick=()=>{S.dimOff=!S.dimOff;save();drawDimBtn();toast(S.dimOff?'화면이 저절로 어두워지지 않아요':'비행 중 3분 동안 안 누르면 어두워져요')};
+$('winToggle').onclick=()=>{S.autoWinOff=!S.autoWinOff;save();drawCabinBtns();toast(S.autoWinOff?(EN?'Open the window yourself':'창문은 직접 열어요'):(EN?'The window opens by itself for takeoff and landing':'이륙과 착륙 때 창문이 저절로 열려요'))};
+function drawDimBtn(){$('dimToggle').textContent=(EN?'Dim screen ':'절전 화면 ')+(S.dimOff?(EN?'off':'꺼짐'):(EN?'on':'켜짐'))}
+$('dimToggle').onclick=()=>{S.dimOff=!S.dimOff;save();drawDimBtn();toast(S.dimOff?(EN?'The screen won\'t dim by itself':'화면이 저절로 어두워지지 않아요'):(EN?'Dims after 3 minutes without a tap in flight':'비행 중 3분 동안 안 누르면 어두워져요'))};
 const COVERS=['shopView','logView','apSheet','settingsSheet','milesSheet','foodSheet','privSheet','wallView','bakSheet','gapSheet','newsSheet'];
 const coveredHome=()=>COVERS.some(i=>!$(i).hidden);
 function loop(now){
@@ -2410,11 +2422,11 @@ $('hudDist').onclick=()=>{hudD1=nextOf(['left','gone','all'],hudD1);if(F)hud(pla
 function hud(s){
   const pr=profile(s.p),left=Math.max(0,F.T-F.elapsed)/60000;
   const span=m=>(m>=60?Math.floor(m/60)+'<u>h</u> '+Math.floor(m%60):Math.ceil(m))+'<u>min</u>',hide=F.random&&F.status==='flying',kms=v=>Math.round(v).toLocaleString('en-US')+'<u>km</u>';
-  const T={left:['남은 시간',()=>span(left)],dep:['출발 시각',()=>clockAt(F.depUTC)],arr:['도착 예정',()=>F.paused?'멈춤':clockAt(Date.now()+left*60000)],gone:['날아온 시간',()=>span(F.elapsed/60000)]}[hudT1];
-  const D={left:['남은 거리',()=>hide?'???':kms(F.dist*(1-s.p))],gone:['날아온 거리',()=>kms(F.dist*s.p)],all:['전체 거리',()=>hide?'???':kms(F.dist)]}[hudD1];
+  const T={left:[(EN?'Time left':'남은 시간'),()=>span(left)],dep:[(EN?'Departed at':'출발 시각'),()=>clockAt(F.depUTC)],arr:[(EN?'Arrival':'도착 예정'),()=>F.paused?(EN?'Paused':'멈춤'):clockAt(Date.now()+left*60000)],gone:[(EN?'Time flown':'날아온 시간'),()=>span(F.elapsed/60000)]}[hudT1];
+  const D={left:[(EN?'Distance left':'남은 거리'),()=>hide?'???':kms(F.dist*(1-s.p))],gone:[(EN?'Distance flown':'날아온 거리'),()=>kms(F.dist*s.p)],all:[(EN?'Total distance':'전체 거리'),()=>hide?'???':kms(F.dist)]}[hudD1];
   $('hTimeL').textContent=T[0];$('hTime').innerHTML=T[1]();$('hDistL').textContent=D[0];$('hDist').innerHTML=D[1]();
   $('hFrom').textContent=F.from;$('hTo').textContent=F.random&&F.status==='flying'?'???':F.to;$('hBar').style.width=(s.p*100)+'%';
-  $('hPhase').textContent=F.paused?'일시정지':PHASE[pr.phase];tickExcuse();tickOffer();
+  $('hPhase').textContent=F.paused?(EN?'Paused':'일시정지'):PHASE[pr.phase];tickExcuse();tickOffer();
 }
 
 /* ---------- window: what the seat would see, drawn live ----------
@@ -2535,10 +2547,10 @@ void main(){
 function startSky(){
   const c=$('sky');
   if(!gl){
-    const g=c.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!g){toast('이 기기에서는 창문 화면을 그릴 수 없어요');return}
+    const g=c.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!g){toast((EN?'This device can\'t draw the window view':'이 기기에서는 창문 화면을 그릴 수 없어요'));return}
     const sh=(type,src)=>{const x=g.createShader(type);g.shaderSource(x,src);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)&&!g.isContextLost())console.error(g.getShaderInfoLog(x));return x};
     prog=g.createProgram();g.attachShader(prog,sh(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));g.attachShader(prog,sh(g.FRAGMENT_SHADER,SKY_FS));g.linkProgram(prog);
-    if(!g.getProgramParameter(prog,g.LINK_STATUS)){if(!g.isContextLost())toast('이 기기에서는 창문 화면을 그릴 수 없어요');return}
+    if(!g.getProgramParameter(prog,g.LINK_STATUS)){if(!g.isContextLost())toast((EN?'This device can\'t draw the window view':'이 기기에서는 창문 화면을 그릴 수 없어요'));return}
     gl=g;gl.useProgram(prog);
     const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
@@ -2589,8 +2601,8 @@ function skyState(s,azAt){
   const now=performance.now();
   $('wing').style.transform=`translateX(${(SK.wing-SK.yaw/rad)/35*100/1.8}%)`;
   if(now-infoAt>900){infoAt=now;
-    const temp=Math.round(15-6.5*Math.min(km,11)),mode0=SK.day>.75?'낮':SK.day>.04?'노을':'밤',land=overLand(SK.lon,SK.lat);
-    $('winInfo').innerHTML=`<b>${(Math.round(km/.03048)*100).toLocaleString('en-US')}</b> ft · 시속 <b>${SK.kmh}</b> km · 바깥 <b>${temp}</b>°C\n${SK.side<0?'왼쪽':'오른쪽'} 창 · ${mode0} · ${wxText(SK.lon,SK.lat,when).n} · 지금 아래는 ${land?'육지':'바다'}`;
+    const temp=Math.round(15-6.5*Math.min(km,11)),mode0=SK.day>.75?(EN?'Day':'낮'):SK.day>.04?(EN?'Sunset':'노을'):(EN?'Night':'밤'),land=overLand(SK.lon,SK.lat);
+    $('winInfo').innerHTML=(EN?`<b>${(Math.round(km/.03048)*100).toLocaleString('en-US')}</b> ft · <b>${SK.kmh}</b> km/h · outside <b>${temp}</b>°C\n${SK.side<0?'Left':'Right'} window · ${mode0} · ${wxText(SK.lon,SK.lat,when).n} · below: ${land?'land':'sea'}`:`<b>${(Math.round(km/.03048)*100).toLocaleString('en-US')}</b> ft · 시속 <b>${SK.kmh}</b> km · 바깥 <b>${temp}</b>°C\n${SK.side<0?'왼쪽':'오른쪽'} 창 · ${mode0} · ${wxText(SK.lon,SK.lat,when).n} · 지금 아래는 ${land?'육지':'바다'}`);
     const g=$('wingG').style;g.filter=`brightness(${(.1+.9*Math.max(SK.day,.06)).toFixed(2)})`;
     const v=$('winView').style,mix=(a,b)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*SK.day)).join()+')';
     v.setProperty('--amb',mix([17,18,28],[74,73,71]));v.setProperty('--zen',mix([3,5,12],[40,90,180]));v.setProperty('--hor',mix([10,14,28],[190,215,240]));v.setProperty('--low',mix([8,10,18],[205,215,226]));
@@ -2638,7 +2650,7 @@ const SKY_U=['res','off','coff','fwd','co','t','day','alt','cover','lat','lon','
 function start3(){
   if(!g3){
     const g=$('sky3').getContext('webgl',{antialias:false,premultipliedAlpha:false});if(g&&g.isContextLost())return true;const p=g&&program3(g,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}',SKY_FS);
-    if(!p){toast('이 기기에서는 3D를 그릴 수 없어요');return false}
+    if(!p){toast((EN?'This device can\'t draw 3D':'이 기기에서는 3D를 그릴 수 없어요'));return false}
     g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
     const l=g.getAttribLocation(p,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
     const u={};SKY_U.forEach(k=>u[k]=g.getUniformLocation(p,k));
@@ -2649,7 +2661,7 @@ function start3(){
     g.uniform1i(u.mask,0);g3={g,u};
   }
   if(!m3){
-    const g=$('mesh3').getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});if(!g){toast('이 기기에서는 3D를 그릴 수 없어요');return false}if(g.isContextLost())return true;
+    const g=$('mesh3').getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});if(!g){toast((EN?'This device can\'t draw 3D':'이 기기에서는 3D를 그릴 수 없어요'));return false}if(g.isContextLost())return true;
     const p=program3(g,`attribute vec3 p,n,c;attribute vec2 k;uniform mat4 M;uniform mat3 W;varying vec3 vp,vn,vc,vw;varying vec2 vk;void main(){gl_Position=M*vec4(p,1.);vp=p;vn=W*n;vw=W*p;vc=c;vk=k;}`,
     `precision highp float;varying vec3 vp,vn,vc,vw;varying vec2 vk;uniform vec3 sun,eye,s0,s1,s2,fogc;uniform float day,sunset,fogk,flash,big;
      vec3 skin(float k){return k<.5?mix(s0,s1,k*2.):mix(s1,s2,k*2.-1.);}
@@ -2677,7 +2689,7 @@ function start3(){
      }`);
     const q=program3(g,'attribute vec3 p;attribute vec4 c;attribute float z;uniform mat4 M;uniform float px;varying vec4 vc;void main(){gl_Position=M*vec4(p,1.);gl_PointSize=z*px/max(.4,gl_Position.w);vc=c;}','precision mediump float;varying vec4 vc;void main(){float d=length(gl_PointCoord-.5)*2.;float a=(exp(-d*d*5.)+smoothstep(.3,.0,d))*vc.a*smoothstep(1.,.75,d);gl_FragColor=vec4(vc.rgb*a,a*.0);}');
     const r=program3(g,'attribute vec3 p;attribute float a;uniform mat4 M;varying float va;void main(){gl_Position=M*vec4(p,1.);va=a;}','precision mediump float;varying float va;uniform vec3 c;void main(){gl_FragColor=vec4(c*va,va);}');
-    if(!p||!q||!r){toast('이 기기에서는 3D를 그릴 수 없어요');return false}
+    if(!p||!q||!r){toast((EN?'This device can\'t draw 3D':'이 기기에서는 3D를 그릴 수 없어요'));return false}
     const U=(pr,l)=>{const o={};l.forEach(k=>o[k]=g.getUniformLocation(pr,k));return o},A=(pr,l)=>{const o={};l.forEach(k=>o[k]=g.getAttribLocation(pr,k));return o};
     m3={g,p,q,r,up:U(p,['M','W','sun','eye','s0','s1','s2','fogc','day','sunset','fogk','flash','big']),ap:A(p,['p','n','c','k']),uq:U(q,['M','px']),aq:A(q,['p','c','z']),ur:U(r,['M','c']),ar:A(r,['p','a']),vb:g.createBuffer(),lb:g.createBuffer(),cb:g.createBuffer(),n:0,body:0,type:''};
   }
@@ -2849,10 +2861,10 @@ function updateLockScreen(){
   if(!('mediaSession' in navigator))return;
   try{
     if(!snd){navigator.mediaSession.metadata=null;return}
-    let title='몰입 비행',artist='';
-    if(F&&F.status==='flying'){const left=Math.ceil(Math.max(0,F.T-F.elapsed)/60000);title=`${F.from} → ${F.random?'???':F.to} · ${left>=60?Math.floor(left/60)+'시간 ':''}${left%60}분 남음`;artist=F.paused?'일시정지':SCEN.find(s=>s.id===F.scen).n+'에 집중하는 중'}
-    else if(F&&F.status==='landed'){title=`${AP[F.to].n} 도착`;artist='몰입 비행'}
-    navigator.mediaSession.metadata=new MediaMetadata({title,artist,album:'몰입 비행',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+    let title=(EN?'Molip Flight':'몰입 비행'),artist='';
+    if(F&&F.status==='flying'){const left=Math.ceil(Math.max(0,F.T-F.elapsed)/60000);title=(EN?`${F.from} → ${F.random?'???':F.to} · ${left>=60?Math.floor(left/60)+'h ':''}${left%60}m left`:`${F.from} → ${F.random?'???':F.to} · ${left>=60?Math.floor(left/60)+'시간 ':''}${left%60}분 남음`);artist=F.paused?(EN?'Paused':'일시정지'):SCEN.find(s=>s.id===F.scen).n+(EN?' · in flight':'에 집중하는 중')}
+    else if(F&&F.status==='landed'){title=(EN?`Arrived in ${AP[F.to].n}`:`${AP[F.to].n} 도착`);artist=(EN?'Molip Flight':'몰입 비행')}
+    navigator.mediaSession.metadata=new MediaMetadata({title,artist,album:(EN?'Molip Flight':'몰입 비행'),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
     navigator.mediaSession.setActionHandler('pause',()=>setSound('off'));
     navigator.mediaSession.setActionHandler('play',()=>setSound('engine'));
   }catch(e){}
@@ -2920,27 +2932,27 @@ async function makeWall(){
   {const [x,y]=P(AP[S.city].ll);g.strokeStyle=t.fg;g.lineWidth=4;g.beginPath();g.arc(x,y,16,0,7);g.stroke()}
   // text
   const ty=top+mh+150;g.textAlign='center';g.fillStyle=t.mute;g.font='600 34px "Pretendard Variable",Pretendard,sans-serif';
-  g.fillText('몰 입 비 행',W/2,top-60);
+  g.fillText((EN?'M O L I P   F L I G H T':'몰 입 비 행'),W/2,top-60);
   const km=landed.reduce((s,x)=>s+distKm(AP[x.from],AP[x.to]),0);
   g.fillStyle=t.fg;g.font='500 92px "JetBrains Mono",monospace';g.fillText(fmtHM(S.minutes),W/2,ty);
-  g.fillStyle=t.mute;g.font='500 34px "Pretendard Variable",Pretendard,sans-serif';g.fillText('함께 날아온 집중 시간',W/2,ty+60);
+  g.fillStyle=t.mute;g.font='500 34px "Pretendard Variable",Pretendard,sans-serif';g.fillText((EN?'Focus time flown together':'함께 날아온 집중 시간'),W/2,ty+60);
   g.font='500 40px "JetBrains Mono",monospace';g.fillStyle=t.fg;
-  g.fillText(`${S.visited.length} 공항   ·   ${S.flights} 비행   ·   ${Math.round(km).toLocaleString('en-US')} km`,W/2,ty+170);
+  g.fillText((EN?`${S.visited.length} airports   ·   ${S.flights} flights   ·   ${Math.round(km).toLocaleString('en-US')} km`:`${S.visited.length} 공항   ·   ${S.flights} 비행   ·   ${Math.round(km).toLocaleString('en-US')} km`),W/2,ty+170);
   const path=[...new Set(landed.slice(-6).flatMap(x=>[x.from,x.to]))];
   g.fillStyle=t.mute;g.font='500 34px "JetBrains Mono",monospace';
-  g.fillText(path.length?path.join('  →  '):'첫 비행을 기다리는 중',W/2,ty+250);
+  g.fillText(path.length?path.join('  →  '):(EN?'Waiting for the first flight':'첫 비행을 기다리는 중'),W/2,ty+250);
   return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
 }
 async function renderWall(){wallBlob=await makeWall();const u=URL.createObjectURL(wallBlob);const img=$('wallImg');if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);img.dataset.u=u;img.src=u}
 // Wallpaper is parked until a live version is possible; the generator code stays for later.
-$('goWall').onclick=()=>toast('배경화면은 아직 만드는 중이에요');
+$('goWall').onclick=()=>toast((EN?'Wallpapers are still being made':'배경화면은 아직 만드는 중이에요'));
 $('wallClose').onclick=()=>$('wallView').hidden=true;
 document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{wallKind=b.dataset.wk;document.querySelectorAll('[data-wk]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderWall()});
 document.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{wallTheme=b.dataset.wt;document.querySelectorAll('[data-wt]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderWall()});
 $('wallSave').onclick=async()=>{
   if(!wallBlob)return;const file=new File([wallBlob],`molip-flight-${wallKind}.png`,{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'몰입 비행 배경화면'});return}}catch(e){if(e&&e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(wallBlob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요');
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:(EN?'Molip Flight wallpaper':'몰입 비행 배경화면')});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(wallBlob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast((EN?'Image saved':'이미지를 저장했어요'));
 };
 
 /* ---------- tickets list ---------- */
@@ -2948,29 +2960,29 @@ let tkFilter='all';
 function renderTickets(){
   const all=S.tickets,landed=all.filter(t=>t.status==='landed');
   const mins=landed.reduce((s,t)=>s+t.min-(t.rest||0),0);
-  $('tkSum').innerHTML=`<div><small>모은 티켓</small><b>${all.length}</b></div><div><small>도착</small><b>${landed.length}</b></div><div><small>집중 시간</small><b>${fmtHM(mins)}</b></div>`;
+  $('tkSum').innerHTML=(EN?`<div><small>Tickets</small><b>${all.length}</b></div><div><small>Arrived</small><b>${landed.length}</b></div><div><small>Focus time</small><b>${fmtHM(mins)}</b></div>`:`<div><small>모은 티켓</small><b>${all.length}</b></div><div><small>도착</small><b>${landed.length}</b></div><div><small>집중 시간</small><b>${fmtHM(mins)}</b></div>`);
   const list=all.filter(t=>tkFilter==='all'||(tkFilter==='landed'?t.status==='landed':t.status!=='landed'));
   const el=$('tlist');
-  if(!list.length){el.innerHTML=`<div class="tkEmpty">${all.length?'이 분류에는 티켓이 없어요.':'아직 모은 티켓이 없어요.<br>첫 비행을 떠나면 탑승권이 여기에 모여요.'}</div>`;return}
-  const ST={landed:'도착',diverted:'회항',flying:'미완료',canceled:'취소'},plane='M'+planePts.map(p=>p.join(',')).join('L')+'Z';
+  if(!list.length){el.innerHTML=(EN?`<div class="tkEmpty">${all.length?'No tickets in this filter.':'No tickets yet.<br>Your boarding passes gather here after your first flight.'}</div>`:`<div class="tkEmpty">${all.length?'이 분류에는 티켓이 없어요.':'아직 모은 티켓이 없어요.<br>첫 비행을 떠나면 탑승권이 여기에 모여요.'}</div>`);return}
+  const ST={landed:(EN?'Arrived':'도착'),diverted:(EN?'Diverted':'회항'),flying:(EN?'Unfinished':'미완료'),canceled:(EN?'Canceled':'취소')},plane='M'+planePts.map(p=>p.join(',')).join('L')+'Z';
   const groups=new Map();
-  list.forEach(t=>{const d=new Date(t.date),k=`${d.getFullYear()}년 ${d.getMonth()+1}월`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)});
+  list.forEach(t=>{const d=new Date(t.date),k=(EN?`${d.toLocaleString('en-US',{month:'long'})} ${d.getFullYear()}`:`${d.getFullYear()}년 ${d.getMonth()+1}월`);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)});
   let h='';
   if(tkFilter==='other'){const n={};list.forEach(t=>{if(reasonName(t.reason))n[t.reason]=(n[t.reason]||0)+1});const top=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,3);
-    if(top.length)h+=`<div class="month">멈춘 이유<span>${top.map(([k,c])=>`${reasonName(k)} ${c}번`).join(' · ')}</span></div>`}
+    if(top.length)h+=(EN?`<div class="month">Why you stopped<span>${top.map(([k,c])=>`${reasonName(k)} ${c}×`).join(' · ')}</span></div>`:`<div class="month">멈춘 이유<span>${top.map(([k,c])=>`${reasonName(k)} ${c}번`).join(' · ')}</span></div>`)}
   for(const [k,ts] of groups){
     const gm=ts.filter(t=>t.status==='landed').reduce((s,t)=>s+t.min,0);
-    h+=`<div class="month">${k}<span>${ts.length}장 · ${fmtHM(gm)}</span></div>`;
+    h+=(EN?`<div class="month">${k}<span>${ts.length} tickets · ${fmtHM(gm)}</span></div>`:`<div class="month">${k}<span>${ts.length}장 · ${fmtHM(gm)}</span></div>`);
     h+=ts.map(t=>{const sc=SCEN.find(s=>s.id===t.scen)||SCEN[0],d=new Date(t.date),hide=t.random&&t.status!=='landed',to=hide?'???':t.to;
       const km=!hide&&AP[t.from]&&AP[t.to]?Math.round(distKm(AP[t.from],AP[t.to])).toLocaleString('en-US')+'km':'';
-      return `<div class="mini${t.status==='landed'?' can':' dim'}${clsOf(t.cls).fee?' '+t.cls:''}" style="--c:${sc.c}"${t.status==='landed'?` role="button" tabindex="0" data-rp="${all.indexOf(t)}" aria-label="${t.from}에서 ${t.to} 다시 보기"`:''}>
+      return (EN?`<div class="mini${t.status==='landed'?' can':' dim'}${clsOf(t.cls).fee?' '+t.cls:''}" style="--c:${sc.c}"${t.status==='landed'?` role="button" tabindex="0" data-rp="${all.indexOf(t)}" aria-label="Replay ${t.from} to ${t.to}"`:''}><div class="mm"><div class="codes">${t.from}<svg viewBox="-12 -12 24 24"><path d="${plane}" transform="rotate(90)"/></svg>${to}</div><div class="cities">${AP[t.from]?AP[t.from].n:''} → ${hide?'Hidden':(AP[t.to]?AP[t.to].n:'')}${t.random?' · random':''}</div><div class="meta"><span><i>Date</i>${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><span><i>Time</i>${fmtHM(t.min)}</span><span><i>${clsOf(t.cls).fee?clsOf(t.cls).n:'Seat'}</i>${t.seat}</span>${km?`<span><i>Distance</i>${km}</span>`:''}${t.rest?`<span><i>Break</i>${fmtHM(t.rest)}</span>`:''}${t.food&&t.food.length?`<span><i>Meal</i>${t.food.map(k=>FOOD[k]?FOOD[k][0]:'').filter(Boolean).join(', ')}</span>`:''}${reasonName(t.reason)?`<span><i>Reason</i>${reasonName(t.reason)}</span>`:''}${Number.isFinite(t.miles)&&t.miles?`<span><i>Miles</i>${t.miles>0?'+':'-'}${fmtMi(Math.abs(t.miles))}</span>`:''}</div></div><div class="stub">${icon(sc)}<b>${sc.n}</b><span class="stamp ${t.status}">${ST[t.status]||''}</span></div></div>`:`<div class="mini${t.status==='landed'?' can':' dim'}${clsOf(t.cls).fee?' '+t.cls:''}" style="--c:${sc.c}"${t.status==='landed'?` role="button" tabindex="0" data-rp="${all.indexOf(t)}" aria-label="${t.from}에서 ${t.to} 다시 보기"`:''}>
         <div class="mm">
           <div class="codes">${t.from}<svg viewBox="-12 -12 24 24"><path d="${plane}" transform="rotate(90)"/></svg>${to}</div>
           <div class="cities">${AP[t.from]?AP[t.from].n:''} → ${hide?'미공개':(AP[t.to]?AP[t.to].n:'')}${t.random?' · 랜덤':''}</div>
           <div class="meta"><span><i>날짜</i>${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><span><i>시간</i>${fmtHM(t.min)}</span><span><i>${clsOf(t.cls).fee?clsOf(t.cls).n:'좌석'}</i>${t.seat}</span>${km?`<span><i>거리</i>${km}</span>`:''}${t.rest?`<span><i>휴식</i>${fmtHM(t.rest)}</span>`:''}${t.food&&t.food.length?`<span><i>식사</i>${t.food.map(k=>FOOD[k]?FOOD[k][0]:'').filter(Boolean).join(', ')}</span>`:''}${reasonName(t.reason)?`<span><i>이유</i>${reasonName(t.reason)}</span>`:''}${Number.isFinite(t.miles)&&t.miles?`<span><i>마일</i>${t.miles>0?'+':'-'}${fmtMi(Math.abs(t.miles))}</span>`:''}</div>
         </div>
         <div class="stub">${icon(sc)}<b>${sc.n}</b><span class="stamp ${t.status}">${ST[t.status]||''}</span></div>
-      </div>`}).join('');
+      </div>`)}).join('');
   }
   el.innerHTML=h;
   el.querySelectorAll('[data-rp]').forEach(b=>{const go=()=>startReplay(S.tickets[+b.dataset.rp]);b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
@@ -2990,23 +3002,23 @@ function stepReplay(dt){
   if(RP.play&&F.elapsed<F.T){F.elapsed=Math.min(F.T,F.elapsed+dt*1000*RP.speed);$('rpSeek').value=F.elapsed/F.T*1000;if(F.elapsed>=F.T){RP.play=false;drawSpeeds()}}
 }
 function drawSpeeds(){
-  F&&(F.paused=!RP.play);$('rpPlay').innerHTML=RP.play?PAUSE_SVG:PLAY_SVG;$('rpPlay').setAttribute('aria-label',RP.play?'멈춤':'재생');
-  document.querySelectorAll('[data-spd]').forEach(b=>{const v=+b.dataset.spd,ok=v===1||owns('speed:'+v);b.setAttribute('aria-pressed',RP.speed===v);b.innerHTML=v===1?'실시간':ok?'×'+v:`×${v} <i class="coin"></i>${SPEEDS[v][1]}`});
+  F&&(F.paused=!RP.play);$('rpPlay').innerHTML=RP.play?PAUSE_SVG:PLAY_SVG;$('rpPlay').setAttribute('aria-label',RP.play?(EN?'Pause':'멈춤'):(EN?'Play':'재생'));
+  document.querySelectorAll('[data-spd]').forEach(b=>{const v=+b.dataset.spd,ok=v===1||owns('speed:'+v);b.setAttribute('aria-pressed',RP.speed===v);b.innerHTML=v===1?(EN?'Real time':'실시간'):ok?'×'+v:`×${v} <i class="coin"></i>${SPEEDS[v][1]}`});
 }
 $('rpPlay').onclick=()=>{if(!F)return;if(F.elapsed>=F.T)F.elapsed=0;RP.play=!RP.play;drawSpeeds()};
 $('rpSeek').oninput=e=>{if(F&&F.replay){F.elapsed=e.target.value/1000*F.T;updateFlightLayers(true)}};
-document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{const v=+b.dataset.spd;if(v!==1&&!owns('speed:'+v)){askBuy('speed:'+v,SPEEDS[v][0],SPEEDS[v][1],'지난 비행을 '+v+'배로 빠르게 볼 수 있어요. 한 번 사면 계속 써요.',()=>{RP.speed=v;drawSpeeds()});return}RP.speed=v;if(F&&F.elapsed<F.T)RP.play=true;drawSpeeds()});
+document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{const v=+b.dataset.spd;if(v!==1&&!owns('speed:'+v)){askBuy('speed:'+v,SPEEDS[v][0],SPEEDS[v][1],(EN?'Replay past flights at ':'지난 비행을 ')+v+(EN?'x speed. Buy once, keep it forever.':'배로 빠르게 볼 수 있어요. 한 번 사면 계속 써요.'),()=>{RP.speed=v;drawSpeeds()});return}RP.speed=v;if(F&&F.elapsed<F.T)RP.play=true;drawSpeeds()});
 $('rpClose').onclick=()=>{F=null;winOn=false;clearRoute();show('tickets')};
 
 /* ---------- duty-free shop ---------- */
 let buy=null;
 function askBuy(id,name,cost,info,then){
-  buy={id,cost,then};const lack=cost-S.gold;$('buyTitle').textContent=name;$('buyInfo').textContent=info+` 지금 ${fmtMi(S.gold)}골드가 있어요.`;
-  $('buyGo').disabled=lack>0;$('buyGo').innerHTML=lack>0?`${fmtMi(lack)}골드가 더 필요해요`:`<i class="coin"></i>${cost}골드로 사기`;$('buySheet').hidden=false;
+  buy={id,cost,then};const lack=cost-S.gold;$('buyTitle').textContent=name;$('buyInfo').textContent=info+(EN?` You have ${fmtMi(S.gold)} gold.`:` 지금 ${fmtMi(S.gold)}골드가 있어요.`);
+  $('buyGo').disabled=lack>0;$('buyGo').innerHTML=lack>0?(EN?`${fmtMi(lack)} more gold needed`:`${fmtMi(lack)}골드가 더 필요해요`):(EN?`<i class="coin"></i>Buy for ${cost} gold`:`<i class="coin"></i>${cost}골드로 사기`);$('buySheet').hidden=false;
 }
 $('buyGo').onclick=()=>{
   if(!buy||owns(buy.id)||S.gold<buy.cost)return;const b=buy;buy=null;S.gold-=b.cost;S.owned.push(b.id);save();
-  $('buySheet').hidden=true;chime();buzz([20,40,20]);toast('잘 사셨어요!');b.then&&b.then();if(!$('shopView').hidden)renderShop();if(mode==='home')renderHome();
+  $('buySheet').hidden=true;chime();buzz([20,40,20]);toast((EN?'Enjoy your purchase!':'잘 사셨어요!'));b.then&&b.then();if(!$('shopView').hidden)renderShop();if(mode==='home')renderHome();
 };
 $('buyClose').onclick=()=>{buy=null;$('buySheet').hidden=true};
 function skyArt(g,k){
@@ -3018,11 +3030,11 @@ function skyArt(g,k){
 }
 function renderShop(){
   $('shopGold').textContent=fmtMi(S.gold);
-  const card=(id,name,cost,on,own)=>`<button class="good${own?' own':''}" data-good="${id}" aria-pressed="${on}"><canvas aria-hidden="true"></canvas>${name}<em>${on?'쓰는 중':own?'가지고 있음':`<i class="coin"></i>${cost}`}</em></button>`;
+  const card=(id,name,cost,on,own)=>(EN?`<button class="good${own?' own':''}" data-good="${id}" aria-pressed="${on}"><canvas aria-hidden="true"></canvas>${name}<em>${on?'In use':own?'Owned':`<i class="coin"></i>${cost}`}</em></button>`:`<button class="good${own?' own':''}" data-good="${id}" aria-pressed="${on}"><canvas aria-hidden="true"></canvas>${name}<em>${on?'쓰는 중':own?'가지고 있음':`<i class="coin"></i>${cost}`}</em></button>`);
   const cur=SKINS[S.equip.plane]===skin()?S.equip.plane:'sun',sk=skyPick();
-  $('shopList').innerHTML='<h3>비행기 색<small>지도의 내 비행기와 지나온 길 색이 바뀌어요</small></h3><div class="goods">'+Object.entries(SKINS).map(([k,[n,,c]])=>card('plane:'+k,n,c,cur===k,!c||owns('plane:'+k))).join('')+'</div>'
-    +'<h3>창밖 풍경<small>비행 중 창문에서 볼 수 있어요</small></h3><div class="goods">'+Object.entries(SKIES).map(([k,[n,c]])=>card('sky:'+k,n,c,sk===k,!c||owns('sky:'+k))).join('')+'</div>'
-    +'<h3>다시 보기<small>티켓 모음에서 도착한 티켓을 누르면 지난 비행을 봐요</small></h3><div class="goods">'+Object.entries(SPEEDS).map(([k,[n,c]])=>card('speed:'+k,'×'+k,c,false,owns('speed:'+k))).join('')+'</div>';
+  $('shopList').innerHTML=(EN?'<h3>Plane color<small>Changes your plane and its trail on the map</small></h3><div class="goods">':'<h3>비행기 색<small>지도의 내 비행기와 지나온 길 색이 바뀌어요</small></h3><div class="goods">')+Object.entries(SKINS).map(([k,[n,,c]])=>card('plane:'+k,n,c,cur===k,!c||owns('plane:'+k))).join('')+'</div>'
+    +(EN?'<h3>Window view<small>Seen from the window in flight</small></h3><div class="goods">':'<h3>창밖 풍경<small>비행 중 창문에서 볼 수 있어요</small></h3><div class="goods">')+Object.entries(SKIES).map(([k,[n,c]])=>card('sky:'+k,n,c,sk===k,!c||owns('sky:'+k))).join('')+'</div>'
+    +(EN?'<h3>Replay<small>Tap a landed ticket in your collection to replay the flight</small></h3><div class="goods">':'<h3>다시 보기<small>티켓 모음에서 도착한 티켓을 누르면 지난 비행을 봐요</small></h3><div class="goods">')+Object.entries(SPEEDS).map(([k,[n,c]])=>card('speed:'+k,'×'+k,c,false,owns('speed:'+k))).join('')+'</div>';
   $('shopList').querySelectorAll('[data-good]').forEach(b=>{
     const [type,k]=b.dataset.good.split(':'),c=b.querySelector('canvas');
     paint(c,64,64,g=>{
@@ -3033,8 +3045,8 @@ function renderShop(){
     b.onclick=()=>{
       const equip=()=>{if(type==='plane'){S.equip.plane=k;paintPlane()}else if(type==='sky')S.equip.sky=k;save();renderShop()};
       const cost=type==='plane'?SKINS[k][2]:type==='sky'?SKIES[k][1]:SPEEDS[k][1];
-      if(!cost||owns(b.dataset.good)){if(type!=='speed')equip();else toast('티켓 모음에서 도착한 티켓을 눌러 보세요');return}
-      askBuy(b.dataset.good,type==='plane'?SKINS[k][0]+' 비행기':type==='sky'?SKIES[k][0]:SPEEDS[k][0],cost,type==='plane'?'한 번 사면 계속 써요.':type==='sky'?'창문을 열면 '+SKIES[k][2]+(k==='aurora'?'가':'이')+' 보여요. 한 번 사면 계속 써요.':'지난 비행을 '+k+'배로 빠르게 볼 수 있어요.',type==='speed'?null:equip);
+      if(!cost||owns(b.dataset.good)){if(type!=='speed')equip();else toast((EN?'Tap a landed ticket in your ticket collection':'티켓 모음에서 도착한 티켓을 눌러 보세요'));return}
+      askBuy(b.dataset.good,type==='plane'?SKINS[k][0]+(EN?' plane':' 비행기'):type==='sky'?SKIES[k][0]:SPEEDS[k][0],cost,type==='plane'?(EN?'Buy once, keep it forever.':'한 번 사면 계속 써요.'):type==='sky'?(EN?'Open the window to see ':'창문을 열면 ')+SKIES[k][2]+(k==='aurora'?(EN?'':'가'):(EN?'':'이'))+(EN?'. Buy once, keep it forever.':' 보여요. 한 번 사면 계속 써요.'):(EN?'Replay past flights at ':'지난 비행을 ')+k+(EN?'x speed.':'배로 빠르게 볼 수 있어요.'),type==='speed'?null:equip);
     };
   });
 }
@@ -3047,7 +3059,7 @@ $('goTickets').onclick=()=>show('tickets');$('ticketsBack').onclick=()=>show('ho
 $('btnLayers').onclick=e=>{e.stopPropagation();$('layerPop').hidden=!$('layerPop').hidden};
 document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{setStyle(b.dataset.style);$('layerPop').hidden=true});
 $('tLabels').onclick=()=>{showLabels=!showLabels;applyToggles()};
-$('tWeather').onclick=()=>{wxOn=!wxOn;S.wx=wxOn;save();drawWeather();toast(wxOn?'흰색은 구름, 파란색은 비예요. 진할수록 많이 와요':'날씨를 껐어요')};
+$('tWeather').onclick=()=>{wxOn=!wxOn;S.wx=wxOn;save();drawWeather();toast(wxOn?(EN?'White is cloud, blue is rain. Darker means more':'흰색은 구름, 파란색은 비예요. 진할수록 많이 와요'):(EN?'Weather off':'날씨를 껐어요'))};
 $('tTraffic').onclick=()=>{trafficOn=!trafficOn;applyToggles()};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#layerPop,#btnLayers'))$('layerPop').hidden=true;if(!e.target.closest('#soundPop,#btnSound'))$('soundPop').hidden=true});
 
@@ -3058,7 +3070,7 @@ const markApp=()=>{document.documentElement.classList.toggle('app',isStandalone(
 markApp();document.addEventListener('fullscreenchange',markApp);
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
-addEventListener('appinstalled',()=>{installEvt=null;$('goInstall').hidden=true;$('installSheet').hidden=true;toast('앱이 설치됐어요. 홈 화면에서 열어 보세요')});
+addEventListener('appinstalled',()=>{installEvt=null;$('goInstall').hidden=true;$('installSheet').hidden=true;toast((EN?'App installed. Open it from your home screen':'앱이 설치됐어요. 홈 화면에서 열어 보세요'))});
 if(isStandalone())$('goInstall').hidden=true;
 const SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 /* ---------- keep the screen glued to the bottom edge ----------
@@ -3073,7 +3085,7 @@ function shifted(){const v=window.visualViewport;return scrollY!==0||document.bo
 function fitScreen(force){
   document.documentElement.classList.toggle('oldicon',oldIcon());
   if(typing())return;
-  if(!S.gapTold&&mode==='home'&&oldIcon()){S.gapTold=true;save();toast('화면 아래가 비어 있으면 설정의 안내를 봐 주세요')}
+  if(!S.gapTold&&mode==='home'&&oldIcon()){S.gapTold=true;save();toast((EN?'If the bottom of the screen is empty, see the help in Settings':'화면 아래가 비어 있으면 설정의 안내를 봐 주세요'))}
   if(innerWidth!==fullW){fullW=innerWidth;fullH=0}
   if(force||shifted()){
     scrollTo(0,0);document.body.scrollTop=0;
@@ -3093,30 +3105,32 @@ addEventListener('pageshow',()=>fitSoon(350));addEventListener('orientationchang
 fitSoon(350);
 function drawGap(){
   const o=oldIcon(),[t,b]=inset(),v=window.visualViewport;
-  $('gapWhy').textContent=o?'아이콘이 예전 설정으로 추가돼 있어요. 아이폰은 이 설정을 추가할 때 한 번만 읽어서, 아래 순서로 다시 추가해야 빈 곳이 없어져요.':'먼저 화면 다시 맞추기를 눌러 보세요. 그래도 비어 있으면 이 화면을 찍어 두고, 아래 순서로 아이콘을 다시 추가해 주세요.';
-  $('gapNums').textContent=`화면 ${screen.width}×${screen.height} · 앱 ${innerWidth}×${innerHeight} · 모자란 높이 ${screen.height-innerHeight}\n안전 여백 위 ${t} 아래 ${b} · 밀림 ${Math.round(scrollY)} · 보이는 곳 ${v?Math.round(v.offsetTop)+'부터 '+Math.round(v.height):'-'}\n${isStandalone()?'앱으로 열림':'브라우저로 열림'}${isIOS&&isStandalone()?o?' · 예전 아이콘':' · 지금 아이콘':''}`;
+  $('gapWhy').textContent=o?(EN?'This icon was added with an older setting. The iPhone reads it only when the icon is added, so add it again with the steps below to remove the empty strip.':'아이콘이 예전 설정으로 추가돼 있어요. 아이폰은 이 설정을 추가할 때 한 번만 읽어서, 아래 순서로 다시 추가해야 빈 곳이 없어져요.'):(EN?'First tap Refit the screen. If it is still empty, take a screenshot of this page and add the icon again with the steps below.':'먼저 화면 다시 맞추기를 눌러 보세요. 그래도 비어 있으면 이 화면을 찍어 두고, 아래 순서로 아이콘을 다시 추가해 주세요.');
+  $('gapNums').textContent=(EN?`Screen ${screen.width}×${screen.height} · app ${innerWidth}×${innerHeight} · short by ${screen.height-innerHeight}\nSafe area top ${t} bottom ${b} · shifted ${Math.round(scrollY)} · visible from ${v?Math.round(v.offsetTop)+', height '+Math.round(v.height):'-'}\n${isStandalone()?'Opened as app':'Opened in browser'}${isIOS&&isStandalone()?o?' · old icon':' · current icon':''}`:`화면 ${screen.width}×${screen.height} · 앱 ${innerWidth}×${innerHeight} · 모자란 높이 ${screen.height-innerHeight}\n안전 여백 위 ${t} 아래 ${b} · 밀림 ${Math.round(scrollY)} · 보이는 곳 ${v?Math.round(v.offsetTop)+'부터 '+Math.round(v.height):'-'}\n${isStandalone()?'앱으로 열림':'브라우저로 열림'}${isIOS&&isStandalone()?o?' · 예전 아이콘':' · 지금 아이콘':''}`);
 }
-$('verLine').textContent='몰입 비행 v'+APP_VERSION+' · '+CHANGES[0][1];
+$('verLine').textContent=(EN?'Molip Flight v':'몰입 비행 v')+APP_VERSION+' · '+CHANGES[0][1];
+$('langToggle').textContent=EN?'언어: English → 한국어':'Language: 한국어 → English';
+$('langToggle').onclick=()=>{try{localStorage.setItem('mf-lang',EN?'ko':'en')}catch(e){}save();location.reload()};
 $('logNews').onclick=()=>{$('newsList').innerHTML=CHANGES.map(([v,d,t])=>`<div><b class="mono" style="color:#fff">v${v}</b> <span class="mono" style="color:#8a8a91;font-size:12px">${d}</span><br>${t}</div>`).join('');$('newsSheet').hidden=false};
 $('newsClose').onclick=()=>{$('newsSheet').hidden=true};
 $('gapOpen').onclick=()=>{drawGap();$('gapSheet').hidden=false};
 $('gapClose').onclick=()=>{$('gapSheet').hidden=true};
-$('gapFix').onclick=()=>{fitScreen(true);setTimeout(drawGap,600);toast('화면을 다시 맞췄어요')};
+$('gapFix').onclick=()=>{fitScreen(true);setTimeout(drawGap,600);toast((EN?'Screen refitted':'화면을 다시 맞췄어요'))};
 $('gapBak').onclick=$('bakOpen').onclick=()=>{bakIdle();$('bakInfo').textContent='';$('bakSheet').hidden=false};
 $('bakClose').onclick=()=>{bakIdle();$('bakSheet').hidden=true};
 
 /* ---------- carry the records over to a new icon ---------- */
 const BAK=['mf-v2','mf-real'];
 let bakPick=null,bakT=0;
-function bakIdle(){clearTimeout(bakT);bakPick=null;$('bakLoad').textContent='저장한 기록 불러오기'}
+function bakIdle(){clearTimeout(bakT);bakPick=null;$('bakLoad').textContent=(EN?'Load saved records':'저장한 기록 불러오기')}
 function bakText(){save();const o={app:'molip-flight',v:1,at:new Date().toISOString(),data:{}};for(const k of BAK){const r=localStorage.getItem(k);if(r)o.data[k]=JSON.parse(r)}return JSON.stringify(o)}
 $('bakSave').onclick=async()=>{
-  let file;try{const d=new Date();file=new File([bakText()],`molip-flight-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`,{type:'text/plain'})}catch(e){$('bakInfo').textContent='기록을 읽지 못했어요.';return}
+  let file;try{const d=new Date();file=new File([bakText()],`molip-flight-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`,{type:'text/plain'})}catch(e){$('bakInfo').textContent=(EN?'Could not read the records.':'기록을 읽지 못했어요.');return}
   if(isIOS&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});$('bakInfo').textContent='저장한 곳에 파일이 있는지 꼭 확인한 뒤에 아이콘을 지워 주세요. ‘파일에 저장’을 고르면 찾기 쉬워요.'}catch(e){$('bakInfo').textContent='아직 저장하지 않았어요.'}
+    try{await navigator.share({files:[file]});$('bakInfo').textContent=(EN?'Make sure the file is where you saved it before deleting the icon. Choosing “Save to Files” makes it easy to find.':'저장한 곳에 파일이 있는지 꼭 확인한 뒤에 아이콘을 지워 주세요. ‘파일에 저장’을 고르면 찾기 쉬워요.')}catch(e){$('bakInfo').textContent=(EN?'Not saved yet.':'아직 저장하지 않았어요.')}
     return;
   }
-  const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);$('bakInfo').textContent='받은 파일이 있는지 꼭 확인해 주세요.';
+  const a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);$('bakInfo').textContent=(EN?'Please check that the file was downloaded.':'받은 파일이 있는지 꼭 확인해 주세요.');
 };
 /* a record file holds plain numbers and names: anything that looks like markup is refused */
 function bakRead(text){
@@ -3127,7 +3141,7 @@ function bakRead(text){
   return out['mf-v2']&&(!out['mf-v2'].test||out['mf-real'])?out:null;
 }
 $('bakLoad').onclick=()=>{
-  if(S.live||F&&F.status==='flying'){$('bakInfo').textContent='비행이 끝난 뒤에 불러올 수 있어요.';return}
+  if(S.live||F&&F.status==='flying'){$('bakInfo').textContent=(EN?'You can load records after the flight.':'비행이 끝난 뒤에 불러올 수 있어요.');return}
   if(!bakPick){$('bakFile').value='';$('bakFile').click();return}
   const d=bakPick;bakIdle();
   // what was here stays in mf-before, so nothing is ever lost by loading the wrong file
@@ -3137,34 +3151,34 @@ $('bakLoad').onclick=()=>{
     localStorage.setItem('mf-before',JSON.stringify(Object.fromEntries(now)));
     localStorage.setItem('mf-v2',JSON.stringify({...d['mf-v2'],live:null}));
     if(d['mf-real'])localStorage.setItem('mf-real',JSON.stringify(d['mf-real']));else localStorage.removeItem('mf-real');
-  }catch(e){try{for(const [k,v] of now)if(v!==null)localStorage.setItem(k,v)}catch(_){}$('bakInfo').textContent='저장 공간이 모자라 불러오지 못했어요.';return}
+  }catch(e){try{for(const [k,v] of now)if(v!==null)localStorage.setItem(k,v)}catch(_){}$('bakInfo').textContent=(EN?'Not enough storage to load.':'저장 공간이 모자라 불러오지 못했어요.');return}
   save=()=>{};location.reload();
 };
 $('bakFile').onchange=async()=>{
   const f=$('bakFile').files[0];if(!f)return;let d=null;try{if(f.size<3e6)d=bakRead(await f.text())}catch(e){}
-  if(!d){bakIdle();$('bakInfo').textContent='몰입 비행 기록 파일이 아니에요.';return}
+  if(!d){bakIdle();$('bakInfo').textContent=(EN?'This is not a Molip Flight record file.':'몰입 비행 기록 파일이 아니에요.');return}
   bakIdle();bakPick=d;const r=d['mf-real']||d['mf-v2'];
-  $('bakInfo').textContent=`이 파일: 비행 ${+r.flights||0}번, 티켓 ${r.tickets.length}장, ${fmtMi(r.miles)}마일. 지금 기록은 이 파일의 기록으로 바뀌어요.`;
-  $('bakLoad').textContent='한 번 더 누르면 바꿔요';bakT=setTimeout(bakIdle,10000);
+  $('bakInfo').textContent=(EN?`This file: ${+r.flights||0} flights, ${r.tickets.length} tickets, ${fmtMi(r.miles)} miles. Your current records will be replaced by it.`:`이 파일: 비행 ${+r.flights||0}번, 티켓 ${r.tickets.length}장, ${fmtMi(r.miles)}마일. 지금 기록은 이 파일의 기록으로 바뀌어요.`);
+  $('bakLoad').textContent=(EN?'Tap again to replace':'한 번 더 누르면 바꿔요');bakT=setTimeout(bakIdle,10000);
 };
 $('goInstall').onclick=async()=>{
   if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;if(r&&r.outcome==='accepted')return}
   const inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
   $('installSteps').innerHTML=inApp?
-    `<div>지금은 카카오톡·네이버 같은 앱 안의 브라우저예요. 오른쪽 아래 ⋮ 또는 공유 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.</div><div>${isIOS?'Safari':'Chrome'}에서 이 페이지를 연 뒤 다시 <b>앱으로 설치</b>를 눌러 주세요.</div>`
+    (EN?`<div>You are in a browser inside another app (like KakaoTalk or Naver). Use ⋮ or the share menu and choose <b>Open in another browser</b>.</div><div>Open this page in ${isIOS?'Safari':'Chrome'}, then tap <b>Install as app</b> again.</div>`:`<div>지금은 카카오톡·네이버 같은 앱 안의 브라우저예요. 오른쪽 아래 ⋮ 또는 공유 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.</div><div>${isIOS?'Safari':'Chrome'}에서 이 페이지를 연 뒤 다시 <b>앱으로 설치</b>를 눌러 주세요.</div>`)
     :isIOS?
-    `<div>Safari 아래쪽(또는 위쪽)의 공유 버튼 ${SHARE_SVG} 을 눌러요.</div><div>목록을 내려서 <b>홈 화면에 추가</b>를 눌러요.</div><div>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 몰입 비행 아이콘이 생겨요.</div>`
-    :`<div>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 눌러요.</div><div><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</div><div><b>설치</b>를 누르면 앱 목록과 홈 화면에 몰입 비행이 생겨요.</div>`;
+    (EN?`<div>Tap the Share button ${SHARE_SVG} at the bottom (or top) of Safari.</div><div>Scroll down and tap <b>Add to Home Screen</b>.</div><div>Tap <b>Add</b> at the top right and the Molip Flight icon appears on your home screen.</div>`:`<div>Safari 아래쪽(또는 위쪽)의 공유 버튼 ${SHARE_SVG} 을 눌러요.</div><div>목록을 내려서 <b>홈 화면에 추가</b>를 눌러요.</div><div>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 몰입 비행 아이콘이 생겨요.</div>`)
+    :(EN?`<div>Tap the <b>⋮</b> menu at the top right of Chrome.</div><div>Tap <b>Install app</b> or <b>Add to Home screen</b>.</div><div>Tap <b>Install</b> and Molip Flight appears in your apps and on your home screen.</div>`:`<div>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 눌러요.</div><div><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</div><div><b>설치</b>를 누르면 앱 목록과 홈 화면에 몰입 비행이 생겨요.</div>`);
   $('installSheet').hidden=false;
 };
 $('installClose').onclick=()=>$('installSheet').hidden=true;
 $('goMiles').onclick=()=>{$('milesSheet').hidden=false};
 $('milesClose').onclick=()=>{$('milesSheet').hidden=true};
 let testArm=0;
-function drawTest(){testArm=0;$('testToggle').textContent=S.test?'테스트 끝내기':'테스트 모드 켜기';$('testInfo').textContent=S.test?'테스트 중에는 모든 비행과 좌석, 상점을 쓸 수 있어요. 끝내면 테스트 기록은 지워지고 원래 기록으로 돌아가요.':'모든 비행과 좌석, 상점을 마음껏 써 볼 수 있어요. 원래 기록은 따로 보관해요.'}
+function drawTest(){testArm=0;$('testToggle').textContent=S.test?(EN?'End test':'테스트 끝내기'):(EN?'Turn on test mode':'테스트 모드 켜기');$('testInfo').textContent=S.test?(EN?'In test mode every flight, seat and shop item is open. When you end it, test records are erased and your original records come back.':'테스트 중에는 모든 비행과 좌석, 상점을 쓸 수 있어요. 끝내면 테스트 기록은 지워지고 원래 기록으로 돌아가요.'):(EN?'Try every flight, seat and shop item freely. Your original records are kept aside.':'모든 비행과 좌석, 상점을 마음껏 써 볼 수 있어요. 원래 기록은 따로 보관해요.')}
 $('testToggle').onclick=()=>{
-  if(!S.test){if(startTest()){drawTest();renderHome();toast('테스트 모드를 켰어요')}else toast('비행이 끝난 뒤에 켤 수 있어요');return}
-  if(Date.now()-testArm>4000){testArm=Date.now();$('testToggle').textContent='한 번 더 누르면 끝나요';setTimeout(()=>{if(testArm&&Date.now()-testArm>=3900)drawTest()},4000);return}
+  if(!S.test){if(startTest()){drawTest();renderHome();toast((EN?'Test mode on':'테스트 모드를 켰어요'))}else toast((EN?'You can turn it on after the flight':'비행이 끝난 뒤에 켤 수 있어요'));return}
+  if(Date.now()-testArm>4000){testArm=Date.now();$('testToggle').textContent=(EN?'Tap again to end':'한 번 더 누르면 끝나요');setTimeout(()=>{if(testArm&&Date.now()-testArm>=3900)drawTest()},4000);return}
   stopTest();
 };
 $('goSettings').onclick=()=>{drawTest();drawDimBtn();drawCabinBtns();$('settingsSheet').hidden=false};
@@ -3181,7 +3195,7 @@ loadStyles().then(()=>{
   ['dragstart','zoomstart','rotatestart','pitchstart'].forEach(ev=>map.on(ev,e=>{if(e.originalEvent)lastInteract=performance.now()}));
   map.once('style.load',()=>{mapReady=true;document.querySelectorAll('.maplibregl-ctrl-attrib').forEach(e=>e.classList.remove('maplibregl-compact-show'));$('loading').style.opacity=0;$('loading').style.pointerEvents='none';setTimeout(()=>$('loading').hidden=true,600);if(!resumeFlight())show('home')});
   requestAnimationFrame(loop);
-}).catch(()=>{$('loading').textContent='지도를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'});
+}).catch(()=>{$('loading').textContent=(EN?'Could not load the map. Check your internet connection and refresh.':'지도를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.')});
 </script>
 </body>
 </html>
