@@ -560,7 +560,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
       <label class="opt"><input type="checkbox" id="optWarn" checked><span data-en="<b>10-minute landing alert</b><small>An announcement and a vibration let you know.</small>"><b>착륙 10분 전 알림</b><small>안내 방송과 진동으로 알려 드려요.</small></span></label>
       <label class="opt" id="optMealRow"><input type="checkbox" id="optMeal" checked><span data-en="<b>Meal and drink breaks</b><small id=&quot;optMealInfo&quot;></small>"><b>기내식과 음료 쉬는 시간</b><small id="optMealInfo"></small></span></label>
       <div class="restRow" id="restRow" role="group" aria-label="쉬는 시간 비율" data-en-aria-label="Break length"></div>
-      <label class="opt" id="optScRow"><input type="checkbox" id="optSc"><span data-en="<b>Do Not Disturb + alarm via Shortcuts</b><small>On departure the app runs the iPhone shortcut 'Molip Flight'. It turns on Do Not Disturb until arrival and sets a Clock timer for 10 minutes before landing, which rings even on the lock screen. <a href=&quot;#&quot; id=&quot;scHow&quot; style=&quot;color:#1a5fd0;font-weight:600;text-decoration:underline&quot;>How to make the shortcut</a></small>"><b>단축어로 방해 금지 + 알람</b><small>출발하면 아이폰 단축어 '몰입 비행'을 실행해요. 방해 금지를 도착 시간까지 켜고, 착륙 10분 전에 시계 타이머가 울려요. 잠금 화면에서도 울려요. <a href="#" id="scHow" style="color:#1a5fd0;font-weight:600;text-decoration:underline">단축어 만드는 법</a></small></span></label>
+      <label class="opt" id="optScRow"><input type="checkbox" id="optSc"><span data-en="<b>Do Not Disturb + alarm via Shortcuts</b><small>On departure the app runs the iPhone shortcut 'Flightime'. It turns on Do Not Disturb until arrival and sets a Clock timer for 10 minutes before landing, which rings even on the lock screen. <a href=&quot;#&quot; id=&quot;scHow&quot; style=&quot;color:#1a5fd0;font-weight:600;text-decoration:underline&quot;>How to make the shortcut</a></small>"><b>단축어로 방해 금지 + 알람</b><small>출발하면 아이폰 단축어 '몰입 비행'을 실행해요. 방해 금지를 도착 시간까지 켜고, 착륙 10분 전에 시계 타이머가 울려요. 잠금 화면에서도 울려요. <a href="#" id="scHow" style="color:#1a5fd0;font-weight:600;text-decoration:underline">단축어 만드는 법</a></small></span></label>
       <div class="opt" id="dndNote" data-en="<span><b>Turn on Do Not Disturb yourself</b><small>A web app can't turn on Do Not Disturb for you. On iPhone a shortcut can turn it on when you depart. Use Control Center to turn it on. Airplane mode may hide the map.</small></span>"><span><b>방해 금지는 직접 켜 주세요</b><small>웹앱은 방해 금지를 대신 켤 수 없어요. 아이폰에서는 단축어로 출발할 때 저절로 켜져요. 빠른 설정에서 방해 금지를 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
     </div>
     <p id="readyMiles" style="margin:0;font-size:14px;line-height:1.5;color:#333;text-align:center"></p>
@@ -778,7 +778,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
   <button class="pill dark sm" id="gapFix" data-en="Refit the screen">화면 다시 맞추기</button>
   <div class="steps">
     <div data-en="In <b>Move my records</b>, save your records to a file. Deleting the icon deletes your records, so do this first."><b>기록 옮기기</b>에서 기록을 파일로 저장해요. 아이콘을 지우면 기록도 지워져서 꼭 먼저 해야 해요.</div>
-    <div data-en="On the home screen, press and hold the Molip Flight icon and delete it.">홈 화면에서 몰입 비행 아이콘을 길게 눌러 지워요.</div>
+    <div data-en="On the home screen, press and hold the Flightime icon and delete it.">홈 화면에서 몰입 비행 아이콘을 길게 눌러 지워요.</div>
     <div data-en="Open the app address in Safari and tap <b>Add to Home Screen</b> in the Share menu.">Safari에서 앱 주소를 열고 공유에서 <b>홈 화면에 추가</b>를 눌러요.</div>
     <div data-en="Open the new icon and tap <b>Load saved records</b>.">새 아이콘으로 열고 <b>저장한 기록 불러오기</b>를 눌러요.</div>
   </div>
@@ -793,14 +793,14 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 </div></div>
 
 <div class="sheet" id="scSheet" hidden style="z-index:17"><div class="in" style="max-height:80vh;overflow:auto">
-  <div class="row sp"><h2 data-en="Make the 'Molip Flight' shortcut">단축어 '몰입 비행' 만들기</h2><button class="ghost" id="scClose" data-en="Close">닫기</button></div>
+  <div class="row sp"><h2 data-en="Make the 'Flightime' shortcut">단축어 '몰입 비행' 만들기</h2><button class="ghost" id="scClose" data-en="Close">닫기</button></div>
   <div class="steps">
-    <div data-en="In the <b>Shortcuts</b> app tap <b>+</b> at the top right and name it <b>Molip Flight</b>, spelled exactly the same."><b>단축어</b> 앱에서 오른쪽 위 <b>+</b>를 누르고, 이름을 <b>몰입 비행</b>으로 정해요. 띄어쓰기까지 똑같이 써 주세요.</div>
+    <div data-en="In the <b>Shortcuts</b> app tap <b>+</b> at the top right and name it <b>Flightime</b>, spelled exactly the same."><b>단축어</b> 앱에서 오른쪽 위 <b>+</b>를 누르고, 이름을 <b>몰입 비행</b>으로 정해요. 띄어쓰기까지 똑같이 써 주세요.</div>
     <div data-en="Add a <b>Calculate</b> action and make it <b>Shortcut Input − 10</b>."><b>계산</b> 동작을 추가해서 <b>단축어 입력 − 10</b>으로 만들어요.</div>
     <div data-en="Add a <b>Start Timer</b> action and set it to <b>Calculation Result</b> <b>minutes</b>. This alarm rings 10 minutes before landing."><b>타이머 시작</b> 동작을 추가하고 시간을 <b>계산 결과</b> <b>분</b>으로 해요. 착륙 10분 전에 울리는 알람이에요.</div>
     <div data-en="Add an <b>Adjust Date</b> action that adds <b>Shortcut Input</b> <b>minutes</b> to the <b>Current Date</b>."><b>날짜 조절</b> 동작을 추가해서 <b>현재 날짜</b>에 <b>단축어 입력</b> <b>분</b>을 더해요.</div>
     <div data-en="Add a <b>Set Focus</b> action: <b>turn Do Not Disturb on</b> until <b>Time → Adjusted Date</b>. It turns off by itself on arrival."><b>집중 모드 설정</b> 동작을 추가하고 <b>방해 금지 켜기</b>, 끄는 때는 <b>시간 → 조절된 날짜</b>로 해요. 도착하면 저절로 꺼져요.</div>
-    <div data-en="Turn on <b>Do Not Disturb + alarm via Shortcuts</b> in the app and depart: the Shortcuts app opens briefly and runs it. Tap <b>◀</b> at the top left or swipe up from the bottom to come back to Molip Flight.">앱에서 <b>단축어로 방해 금지 + 알람</b>을 켜고 출발하면, 단축어 앱이 잠깐 열렸다가 실행돼요. 왼쪽 위 <b>◀</b>나 화면 아래를 쓸어 올려서 몰입 비행으로 돌아오면 돼요.</div>
+    <div data-en="Turn on <b>Do Not Disturb + alarm via Shortcuts</b> in the app and depart: the Shortcuts app opens briefly and runs it. Tap <b>◀</b> at the top left or swipe up from the bottom to come back to Flightime.">앱에서 <b>단축어로 방해 금지 + 알람</b>을 켜고 출발하면, 단축어 앱이 잠깐 열렸다가 실행돼요. 왼쪽 위 <b>◀</b>나 화면 아래를 쓸어 올려서 몰입 비행으로 돌아오면 돼요.</div>
   </div>
   <span class="lbl" data-en="The app passes just one number, the flight length in minutes. Even in strict mode the one minute the shortcut runs doesn't count as away.">앱이 보내는 값은 비행 시간(분) 숫자 하나예요. 엄격 모드여도 단축어가 도는 1분 동안은 딴짓으로 치지 않아요.</span>
 </div></div>
@@ -855,8 +855,8 @@ const $=id=>document.getElementById(id);
 /* ---------- language: Korean or English, from the setting or the phone ---------- */
 const EN=(()=>{try{const l=localStorage.getItem('mf-lang');if(l)return l==='en'}catch(e){}return !/^ko/i.test(navigator.language||'')})();
 if(EN){
-  document.documentElement.lang='en';document.title='Molip Flight';
-  const t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(t)t.content='Molip Flight';
+  document.documentElement.lang='en';document.title='Flightime';
+  const t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(t)t.content='Flightime';
   document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
   for(const a of ['placeholder','aria-label','alt','title'])document.querySelectorAll('[data-en-'+a+']').forEach(e=>e.setAttribute(a,e.getAttribute('data-en-'+a)));
 }
@@ -1107,6 +1107,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.8.1','2026.11.29',EN?'The English name is now Flightime':'영어 이름을 Flightime으로'],
   ['2.8.0','2026.11.29',EN?'English! The app follows your phone language, and you can switch in Settings':'영어 추가: 휴대폰 언어를 따라가고, 설정에서 바꿀 수 있어요'],
   ['2.7.11','2026.11.29',(EN?'Get your boarding pass right after picking a seat. What will you take on board? (coming soon)':'좌석만 고르면 바로 탑승권 받기. 무엇을 들고 갈까요?(만드는 중)')],
   ['2.7.10','2026.11.29',(EN?'Seat card: shows the miles you really gain after the seat fee':'좌석 카드: 좌석 값을 빼고 실제로 늘어나는 마일을 보여 주기')],
@@ -1136,7 +1137,7 @@ const CHANGES=[
   ['1.4.0','2026.11.24',(EN?'Tear the boarding pass; pick a reason to divert or cancel':'탑승권 찢기, 회항·취소 이유 고르기')],
   ['1.3.0','2026.11.24',(EN?'Miles; the flight goes on even if the app closes':'마일, 앱이 꺼져도 비행 이어서 하기')],
   ['1.2.0','2026.11.24',(EN?'Home screen moved down, iPhone Shortcuts':'홈 화면을 아래로, 아이폰 단축어')],
-  ['1.0.0','2026.11.23',(EN?'First version of Molip Flight':'몰입 비행 첫 버전')]
+  ['1.0.0','2026.11.23',(EN?'First version of Flightime':'몰입 비행 첫 버전')]
 ];
 const APP_VERSION=CHANGES[0][0];
 
@@ -1603,7 +1604,7 @@ function drawPass(){
     for(let y=step/2;y<h;y+=step)for(let x=step/2;x<w;x+=step){const lx=Math.floor(x/sx),ly=Math.floor(y/sy+H*.08);if(ly<H&&data[(ly*W+lx)*4+3]>100){g.beginPath();g.arc(x,y,.85,0,7);g.fill()}}
   }
   if(pp){const lg=g.createLinearGradient(0,0,w,0);pp.band.forEach((c,i)=>lg.addColorStop(i/2,c));g.fillStyle=lg;g.fillRect(0,0,w,5)}else{g.fillStyle=P.color;g.fillRect(0,0,w,4)}
-  word(g,(EN?'MOLIP AIR':'몰입 항공'),L,24,'600 11px '+SANS,ink);word(g,pp?pp.tag:'BOARDING PASS',Rr,24,'500 9px '+MONO,pp?ink:'#8e8e93','right');
+  word(g,(EN?'FLIGHTIME':'몰입 항공'),L,24,'600 11px '+SANS,ink);word(g,pp?pp.tag:'BOARDING PASS',Rr,24,'500 9px '+MONO,pp?ink:'#8e8e93','right');
   word(g,P.from,L,60,'500 32px '+MONO,ink);word(g,P.to,Rr,60,'500 32px '+MONO,ink,'right');
   const a=L+66,b=Rr-66,mid=(a+b)/2;
   g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=1.3;g.setLineDash([2.5,3.5]);g.beginPath();g.moveTo(a,54);g.quadraticCurveTo(mid,36,b,54);g.stroke();g.setLineDash([]);
@@ -1647,7 +1648,7 @@ function renderPass(){
   makeRip((Math.random()-.5)*8);
   requestAnimationFrame(drawPass);
   // web fonts arrive in pieces: ask for exactly these letters, then paint once more
-  const all=JSON.stringify(pass)+(EN?'MOLIP AIR BOARDING PASS FIRST BUSINESS CLASS CHECK-IN':'몰입 항공 BOARDING PASS FIRST BUSINESS CLASS 탑승 수속');
+  const all=JSON.stringify(pass)+(EN?'FLIGHTIME BOARDING PASS FIRST BUSINESS CLASS CHECK-IN':'몰입 항공 BOARDING PASS FIRST BUSINESS CLASS 탑승 수속');
   if(document.fonts&&document.fonts.load)Promise.all(['400 12px "Pretendard Variable"','600 16px "Pretendard Variable"','500 44px "JetBrains Mono"','400 12px "JetBrains Mono"'].map(x=>document.fonts.load(x,all))).then(drawPass).catch(()=>{});
 }
 addEventListener('resize',()=>requestAnimationFrame(drawPass));
@@ -1722,7 +1723,7 @@ $('go').onclick=()=>{
   if(useSc){
     // Hand the flight length (minutes) to the user's own iOS Shortcut; the minute it takes doesn't count as away time.
     F.graceUntil=Date.now()+60000;
-    setTimeout(()=>{location.href=(EN?`shortcuts://run-shortcut?name=${encodeURIComponent('Molip Flight')}&input=text&text=${F.min}`:`shortcuts://run-shortcut?name=${encodeURIComponent('몰입 비행')}&input=text&text=${F.min}`)},400);
+    setTimeout(()=>{location.href=(EN?`shortcuts://run-shortcut?name=${encodeURIComponent('Flightime')}&input=text&text=${F.min}`:`shortcuts://run-shortcut?name=${encodeURIComponent('몰입 비행')}&input=text&text=${F.min}`)},400);
   }
   $('strictTag').hidden=!F.strict;
   if(F.warnOn&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
@@ -1941,12 +1942,12 @@ setInterval(()=>{if(document.hidden)advance()},10000);
    Played through the sound engine that the take-off tap unlocked, so iOS plays them later without a tap.
    Nothing is written over the screen. A missing file only plays the chime. */
 const PA={
-  welcome:(EN?'Ladies and gentlemen, welcome aboard Molip Air. We will be taking off shortly. Please return your seat back and tray table to the upright position and open your window shade. Please silence your phone notifications and focus on what you are about to do. Have a pleasant flight.':'손님 여러분, 안녕하십니까. 몰입 항공에 탑승해 주셔서 감사합니다. 저희 비행기는 곧 이륙하겠습니다. 좌석 등받이와 테이블을 제자리로 해 주시고, 창문 덮개를 열어 주시기 바랍니다. 휴대전화 알림은 잠시 꺼 두시고, 지금부터 하실 일에 집중해 주십시오. 즐거운 비행 되십시오.'),
+  welcome:(EN?'Ladies and gentlemen, welcome aboard Flightime. We will be taking off shortly. Please return your seat back and tray table to the upright position and open your window shade. Please silence your phone notifications and focus on what you are about to do. Have a pleasant flight.':'손님 여러분, 안녕하십니까. 몰입 항공에 탑승해 주셔서 감사합니다. 저희 비행기는 곧 이륙하겠습니다. 좌석 등받이와 테이블을 제자리로 해 주시고, 창문 덮개를 열어 주시기 바랍니다. 휴대전화 알림은 잠시 꺼 두시고, 지금부터 하실 일에 집중해 주십시오. 즐거운 비행 되십시오.'),
   meal:(EN?'Ladies and gentlemen, we will shortly be serving a meal and drinks. Please feel free to keep working.':'손님 여러분, 잠시 후 식사와 음료를 준비해 드리겠습니다. 하시던 일을 이어 가셔도 괜찮습니다.'),
   snack:(EN?'Ladies and gentlemen, we will shortly be serving snacks and drinks. Please feel free to take a break.':'손님 여러분, 잠시 후 간식과 음료를 준비해 드리겠습니다. 편하게 쉬어 가셔도 좋습니다.'),
   warn:(EN?'Ladies and gentlemen, we will be arriving at our destination in about 10 minutes. Please begin wrapping up what you are working on.':'손님 여러분, 저희 비행기는 약 10분 후 목적지에 도착하겠습니다. 하시던 일을 마무리해 주시기 바랍니다.'),
   descent:(EN?'Ladies and gentlemen, we will be landing shortly. Please fasten your seat belt and open your window shade.':'손님 여러분, 저희 비행기는 곧 착륙하겠습니다. 좌석 벨트를 매 주시고, 창문 덮개를 열어 주시기 바랍니다.'),
-  landed:(EN?'Ladies and gentlemen, we have arrived at our destination. Thank you for your hard work and focus today, and thank you for flying Molip Air. Goodbye.':'손님 여러분, 저희 비행기는 목적지에 도착했습니다. 오늘 집중하시느라 수고 많으셨습니다. 몰입 항공을 이용해 주셔서 감사합니다. 안녕히 가십시오.')
+  landed:(EN?'Ladies and gentlemen, we have arrived at our destination. Thank you for your hard work and focus today, and thank you for flying with Flightime. Goodbye.':'손님 여러분, 저희 비행기는 목적지에 도착했습니다. 오늘 집중하시느라 수고 많으셨습니다. 몰입 항공을 이용해 주셔서 감사합니다. 안녕히 가십시오.')
 };
 const paBuf={};let paSrc=null;
 async function announce(k){
@@ -2193,7 +2194,7 @@ $('menuGo').onclick=()=>{
 };
 const CUTLERY='<div class="cut" aria-hidden="true"><svg viewBox="0 0 60 80" fill="none" stroke="#8b939d" stroke-width="2.4" stroke-linecap="round"><path d="M13 12v12q0 5 4 5t4-5V12M17 12v16M17 30v40"/><path d="M33 12q-6 8-4 20h4zM33 32v38" fill="#cfd5db"/><path d="M46 30v40"/><ellipse cx="46" cy="20" rx="5.5" ry="9" fill="#cfd5db"/></svg></div>';
 function drawTray(){
-  $('tray').innerHTML=tray.map((t,i)=>(EN?`<button class="dish ${t.t}" data-i="${i}" aria-label="Eat ${t.n}"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>Molip Air meal</small></b></span>`:''}</button>`:`<button class="dish ${t.t}" data-i="${i}" aria-label="${t.n} 먹기"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>몰입 항공 기내식</small></b></span>`:''}</button>`)).join('')+CUTLERY;
+  $('tray').innerHTML=tray.map((t,i)=>(EN?`<button class="dish ${t.t}" data-i="${i}" aria-label="Eat ${t.n}"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>Flightime meal</small></b></span>`:''}</button>`:`<button class="dish ${t.t}" data-i="${i}" aria-label="${t.n} 먹기"><canvas aria-hidden="true"></canvas>${t.lid?`<span class="lid"><b>${t.n}<small>몰입 항공 기내식</small></b></span>`:''}</button>`)).join('')+CUTLERY;
   $('tray').querySelectorAll('.dish').forEach(b=>{const t=tray[+b.dataset.i],c=b.querySelector('canvas'),w=c.clientWidth,h=c.clientHeight;t.w=w;t.h=h;
     t.g=paint(c,w,h,g=>t.t==='main'?ART.dish(g,t.k,w,h):t.t==='drink'?ART.drink(g,t.k,w,h,1):ART.small(g,t.k,w,h));
     b.onclick=e=>eat(t,b,e)});
@@ -2861,10 +2862,10 @@ function updateLockScreen(){
   if(!('mediaSession' in navigator))return;
   try{
     if(!snd){navigator.mediaSession.metadata=null;return}
-    let title=(EN?'Molip Flight':'몰입 비행'),artist='';
+    let title=(EN?'Flightime':'몰입 비행'),artist='';
     if(F&&F.status==='flying'){const left=Math.ceil(Math.max(0,F.T-F.elapsed)/60000);title=(EN?`${F.from} → ${F.random?'???':F.to} · ${left>=60?Math.floor(left/60)+'h ':''}${left%60}m left`:`${F.from} → ${F.random?'???':F.to} · ${left>=60?Math.floor(left/60)+'시간 ':''}${left%60}분 남음`);artist=F.paused?(EN?'Paused':'일시정지'):SCEN.find(s=>s.id===F.scen).n+(EN?' · in flight':'에 집중하는 중')}
-    else if(F&&F.status==='landed'){title=(EN?`Arrived in ${AP[F.to].n}`:`${AP[F.to].n} 도착`);artist=(EN?'Molip Flight':'몰입 비행')}
-    navigator.mediaSession.metadata=new MediaMetadata({title,artist,album:(EN?'Molip Flight':'몰입 비행'),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+    else if(F&&F.status==='landed'){title=(EN?`Arrived in ${AP[F.to].n}`:`${AP[F.to].n} 도착`);artist=(EN?'Flightime':'몰입 비행')}
+    navigator.mediaSession.metadata=new MediaMetadata({title,artist,album:(EN?'Flightime':'몰입 비행'),artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
     navigator.mediaSession.setActionHandler('pause',()=>setSound('off'));
     navigator.mediaSession.setActionHandler('play',()=>setSound('engine'));
   }catch(e){}
@@ -2932,7 +2933,7 @@ async function makeWall(){
   {const [x,y]=P(AP[S.city].ll);g.strokeStyle=t.fg;g.lineWidth=4;g.beginPath();g.arc(x,y,16,0,7);g.stroke()}
   // text
   const ty=top+mh+150;g.textAlign='center';g.fillStyle=t.mute;g.font='600 34px "Pretendard Variable",Pretendard,sans-serif';
-  g.fillText((EN?'M O L I P   F L I G H T':'몰 입 비 행'),W/2,top-60);
+  g.fillText((EN?'F L I G H T I M E':'몰 입 비 행'),W/2,top-60);
   const km=landed.reduce((s,x)=>s+distKm(AP[x.from],AP[x.to]),0);
   g.fillStyle=t.fg;g.font='500 92px "JetBrains Mono",monospace';g.fillText(fmtHM(S.minutes),W/2,ty);
   g.fillStyle=t.mute;g.font='500 34px "Pretendard Variable",Pretendard,sans-serif';g.fillText((EN?'Focus time flown together':'함께 날아온 집중 시간'),W/2,ty+60);
@@ -2951,7 +2952,7 @@ document.querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{wallKind=b.data
 document.querySelectorAll('[data-wt]').forEach(b=>b.onclick=()=>{wallTheme=b.dataset.wt;document.querySelectorAll('[data-wt]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderWall()});
 $('wallSave').onclick=async()=>{
   if(!wallBlob)return;const file=new File([wallBlob],`molip-flight-${wallKind}.png`,{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:(EN?'Molip Flight wallpaper':'몰입 비행 배경화면')});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:(EN?'Flightime wallpaper':'몰입 비행 배경화면')});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(wallBlob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast((EN?'Image saved':'이미지를 저장했어요'));
 };
 
@@ -3108,7 +3109,7 @@ function drawGap(){
   $('gapWhy').textContent=o?(EN?'This icon was added with an older setting. The iPhone reads it only when the icon is added, so add it again with the steps below to remove the empty strip.':'아이콘이 예전 설정으로 추가돼 있어요. 아이폰은 이 설정을 추가할 때 한 번만 읽어서, 아래 순서로 다시 추가해야 빈 곳이 없어져요.'):(EN?'First tap Refit the screen. If it is still empty, take a screenshot of this page and add the icon again with the steps below.':'먼저 화면 다시 맞추기를 눌러 보세요. 그래도 비어 있으면 이 화면을 찍어 두고, 아래 순서로 아이콘을 다시 추가해 주세요.');
   $('gapNums').textContent=(EN?`Screen ${screen.width}×${screen.height} · app ${innerWidth}×${innerHeight} · short by ${screen.height-innerHeight}\nSafe area top ${t} bottom ${b} · shifted ${Math.round(scrollY)} · visible from ${v?Math.round(v.offsetTop)+', height '+Math.round(v.height):'-'}\n${isStandalone()?'Opened as app':'Opened in browser'}${isIOS&&isStandalone()?o?' · old icon':' · current icon':''}`:`화면 ${screen.width}×${screen.height} · 앱 ${innerWidth}×${innerHeight} · 모자란 높이 ${screen.height-innerHeight}\n안전 여백 위 ${t} 아래 ${b} · 밀림 ${Math.round(scrollY)} · 보이는 곳 ${v?Math.round(v.offsetTop)+'부터 '+Math.round(v.height):'-'}\n${isStandalone()?'앱으로 열림':'브라우저로 열림'}${isIOS&&isStandalone()?o?' · 예전 아이콘':' · 지금 아이콘':''}`);
 }
-$('verLine').textContent=(EN?'Molip Flight v':'몰입 비행 v')+APP_VERSION+' · '+CHANGES[0][1];
+$('verLine').textContent=(EN?'Flightime v':'몰입 비행 v')+APP_VERSION+' · '+CHANGES[0][1];
 $('langToggle').textContent=EN?'언어: English → 한국어':'Language: 한국어 → English';
 $('langToggle').onclick=()=>{try{localStorage.setItem('mf-lang',EN?'ko':'en')}catch(e){}save();location.reload()};
 $('logNews').onclick=()=>{$('newsList').innerHTML=CHANGES.map(([v,d,t])=>`<div><b class="mono" style="color:#fff">v${v}</b> <span class="mono" style="color:#8a8a91;font-size:12px">${d}</span><br>${t}</div>`).join('');$('newsSheet').hidden=false};
@@ -3156,7 +3157,7 @@ $('bakLoad').onclick=()=>{
 };
 $('bakFile').onchange=async()=>{
   const f=$('bakFile').files[0];if(!f)return;let d=null;try{if(f.size<3e6)d=bakRead(await f.text())}catch(e){}
-  if(!d){bakIdle();$('bakInfo').textContent=(EN?'This is not a Molip Flight record file.':'몰입 비행 기록 파일이 아니에요.');return}
+  if(!d){bakIdle();$('bakInfo').textContent=(EN?'This is not a Flightime record file.':'몰입 비행 기록 파일이 아니에요.');return}
   bakIdle();bakPick=d;const r=d['mf-real']||d['mf-v2'];
   $('bakInfo').textContent=(EN?`This file: ${+r.flights||0} flights, ${r.tickets.length} tickets, ${fmtMi(r.miles)} miles. Your current records will be replaced by it.`:`이 파일: 비행 ${+r.flights||0}번, 티켓 ${r.tickets.length}장, ${fmtMi(r.miles)}마일. 지금 기록은 이 파일의 기록으로 바뀌어요.`);
   $('bakLoad').textContent=(EN?'Tap again to replace':'한 번 더 누르면 바꿔요');bakT=setTimeout(bakIdle,10000);
@@ -3167,8 +3168,8 @@ $('goInstall').onclick=async()=>{
   $('installSteps').innerHTML=inApp?
     (EN?`<div>You are in a browser inside another app (like KakaoTalk or Naver). Use ⋮ or the share menu and choose <b>Open in another browser</b>.</div><div>Open this page in ${isIOS?'Safari':'Chrome'}, then tap <b>Install as app</b> again.</div>`:`<div>지금은 카카오톡·네이버 같은 앱 안의 브라우저예요. 오른쪽 아래 ⋮ 또는 공유 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.</div><div>${isIOS?'Safari':'Chrome'}에서 이 페이지를 연 뒤 다시 <b>앱으로 설치</b>를 눌러 주세요.</div>`)
     :isIOS?
-    (EN?`<div>Tap the Share button ${SHARE_SVG} at the bottom (or top) of Safari.</div><div>Scroll down and tap <b>Add to Home Screen</b>.</div><div>Tap <b>Add</b> at the top right and the Molip Flight icon appears on your home screen.</div>`:`<div>Safari 아래쪽(또는 위쪽)의 공유 버튼 ${SHARE_SVG} 을 눌러요.</div><div>목록을 내려서 <b>홈 화면에 추가</b>를 눌러요.</div><div>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 몰입 비행 아이콘이 생겨요.</div>`)
-    :(EN?`<div>Tap the <b>⋮</b> menu at the top right of Chrome.</div><div>Tap <b>Install app</b> or <b>Add to Home screen</b>.</div><div>Tap <b>Install</b> and Molip Flight appears in your apps and on your home screen.</div>`:`<div>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 눌러요.</div><div><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</div><div><b>설치</b>를 누르면 앱 목록과 홈 화면에 몰입 비행이 생겨요.</div>`);
+    (EN?`<div>Tap the Share button ${SHARE_SVG} at the bottom (or top) of Safari.</div><div>Scroll down and tap <b>Add to Home Screen</b>.</div><div>Tap <b>Add</b> at the top right and the Flightime icon appears on your home screen.</div>`:`<div>Safari 아래쪽(또는 위쪽)의 공유 버튼 ${SHARE_SVG} 을 눌러요.</div><div>목록을 내려서 <b>홈 화면에 추가</b>를 눌러요.</div><div>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 몰입 비행 아이콘이 생겨요.</div>`)
+    :(EN?`<div>Tap the <b>⋮</b> menu at the top right of Chrome.</div><div>Tap <b>Install app</b> or <b>Add to Home screen</b>.</div><div>Tap <b>Install</b> and Flightime appears in your apps and on your home screen.</div>`:`<div>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 눌러요.</div><div><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</div><div><b>설치</b>를 누르면 앱 목록과 홈 화면에 몰입 비행이 생겨요.</div>`);
   $('installSheet').hidden=false;
 };
 $('installClose').onclick=()=>$('installSheet').hidden=true;
