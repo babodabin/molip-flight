@@ -243,6 +243,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .service{display:flex;justify-content:space-between;gap:6px;margin:12px 0 14px}
 .service span{flex:1;display:grid;place-items:center;height:34px;border-radius:8px;background:rgba(255,255,255,.045);color:#85858c}
 .service svg{width:17px;height:17px}
+.carry{display:grid;gap:4px;opacity:.55}.carry b{font-size:15px}.carry small{font-size:12px;font-weight:500;color:var(--muted)}.carry span{font-size:12px;line-height:1.5;color:var(--muted)}
 .fcMiles{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 2px}.fcMiles:empty{display:none}
 .fcMiles span{padding:6px 11px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.07)}
 .fcMiles .fee{color:#ff9f8a}.fcMiles .bonus{color:var(--yellow);background:rgba(255,214,10,.12)}.fcMiles .net{color:#c9c9cf;font-weight:600}
@@ -531,8 +532,8 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 <div class="focuscard" id="focusCard" hidden>
   <span class="lbl mono" id="fcSeat">좌석: 01C</span>
   <div class="fcMiles" id="fcMiles"></div>
-  <b style="font-size:16px">무엇에 집중할까요?</b>
-  <div class="chips" id="chips"></div>
+  <div class="carry" aria-disabled="true"><b>무엇을 들고 갈까요? <small>(만드는 중)</small></b><span>카톡·게임은 두고, 비행하는 동안 쓸 앱만 골라 들고 타는 기능이에요. 앱스토어 앱으로 만들 때 열려요.</span></div>
+  <div class="chips" id="chips" hidden></div>
 </div>
 <div class="bottombar" id="seatBar" hidden><button class="pill" id="toPass" disabled>탑승권 받기</button></div>
 
@@ -1096,6 +1097,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.7.11','2026.11.29','좌석만 고르면 바로 탑승권 받기. 무엇을 들고 갈까요?(만드는 중)'],
   ['2.7.10','2026.11.29','좌석 카드: 좌석 값을 빼고 실제로 늘어나는 마일을 보여 주기'],
   ['2.7.9','2026.11.29','실제 비행기처럼 출입구 표시(대형기는 1등석 앞과 비즈니스 앞), 좌석 카드는 짧게, 좌석 값과 보너스는 크게'],
   ['2.7.8','2026.11.29','엄격 모드는 만드는 중으로 (화면을 잠가도 딴짓으로 쳐서). 앱스토어 앱으로 만들 때 다시 열어요'],
@@ -1468,7 +1470,7 @@ $('toSeat').onclick=()=>{
     const pick=near[Math.floor(Math.random()*near.length)];plan.to=pick.a.c;plan.min=pick.m;
   }
   if(!plan.to||plan.min>maxMin())return;
-  plan.no='MF '+(100+Math.floor(Math.random()*8900));plan.seat=null;plan.cls='eco';plan.scen=null;renderSeats();show('seat');
+  plan.no='MF '+(100+Math.floor(Math.random()*8900));plan.seat=null;plan.cls='eco';plan.scen='focus';renderSeats();show('seat');
 };
 
 /* seats */
@@ -1541,7 +1543,7 @@ function renderSeats(){
   $('fcMiles').innerHTML=plan.seat?(fee?`<span class="fee">좌석 값 -${fmtMi(fee)}마일</span>`:'')+`<span class="bonus">도착 보너스 +${fmtMi(bonus)}마일</span>`+(fee?`<span class="net">= 실제로 +${fmtMi(bonus-fee)}마일</span>`:''):'';
   $('chips').innerHTML=SCEN.map(s=>`<button class="chip" data-scen="${s.id}" style="--c:${s.c}" aria-pressed="${plan.scen===s.id}">${icon(s)}${s.n}</button>`).join('');
   $('chips').querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{plan.scen=b.dataset.scen;renderSeats();setTimeout(()=>$('focusCard').hidden=true,350)});
-  $('toPass').disabled=!(plan.seat&&plan.scen);
+  $('toPass').disabled=!plan.seat;
 }
 $('fuse').addEventListener('click',e=>{
   const b=e.target.closest('.seat');if(!b||b.disabled)return;
