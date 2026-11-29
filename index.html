@@ -736,6 +736,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
   <button class="pill dark sm" id="testToggle"></button>
   <span class="lbl" id="testInfo"></span>
   <button class="pill dark sm" id="dimToggle"></button>
+  <div class="grid2"><button class="pill dark sm" id="paToggle"></button><button class="pill dark sm" id="winToggle"></button></div>
   <button class="pill dark sm" id="logOpen">내 비행 기록과 비행기 도감</button>
   <button class="pill dark sm" id="foodOpen2">음식 도감</button>
   <button class="pill dark sm" id="privOpen">개인정보 안내</button>
@@ -1086,6 +1087,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.7.6','2026.11.29','이륙과 착륙 때 창문 덮개가 열리는 창문 화면, 화면을 가리던 방송 글자 없애고 소리 방송으로'],
   ['2.7.5','2026.11.26','1등석·비즈니스를 항공사처럼: 보너스 1등석 40%·비즈니스 27%, 좌석 값은 비행 시간에 비례해서 어떤 길이로 타도 손해 없이'],
   ['2.7.4','2026.11.26','출시 전 점검: 업데이트 기록 보기, 깨진 기록은 바로 전 기록으로 되찾기, 앱을 닫는 순간에도 비행 저장, 마일이 모자라면 일반석으로, 작은 버튼 키우기, 지도 출처 글자 흔들림 없애기, 가만히 둔 홈 화면은 쉬기'],
   ['2.7.3','2026.11.25','화면을 아래로 더 내림, 화면 아래 빈 공간 안내, 기록을 파일로 옮기기'],
@@ -1698,11 +1700,11 @@ $('go').onclick=()=>{
   if(F.random){map.setMinZoom(6.5)}
   show('flight');enterView(true);updateFlightLayers(true);keepAwake(true);
   const sc=SCEN.find(s=>s.id===F.scen),dest=F.random?'알 수 없는 목적지':AP[F.to].n;
-  caption([`기장입니다. 몰입 항공 ${F.no}편 ${dest}행에 오신 것을 환영합니다.`,`비행 시간은 ${fmtKo(F.min)}입니다.`,...(F.random?[]:[`도착지 날씨는 ${wxText(...AP[F.to].ll).n}, 기온은 ${wxText(...AP[F.to].ll).c}도입니다.`]),`알림은 잠시 내려 두시고 ${sc.n}에 집중해 주세요.`]);
+  announce('welcome');autoWindow(90000);
 };
 /* the flight in progress is kept in storage, so a killed app picks it up again */
 let snapAt=0;
-const LIVE=['no','from','to','min','random','scen','seat','elapsed','depUTC','lastWall','away','awayMs','breaks','excuse','graceUntil','paused','strict','warnOn','warned','stake','cls','fee','mealOn','svc','offer','foods','rest','restK'];
+const LIVE=['no','from','to','min','random','scen','seat','elapsed','depUTC','lastWall','away','awayMs','breaks','excuse','graceUntil','paused','strict','warnOn','warned','stake','cls','fee','mealOn','svc','offer','foods','rest','restK','prepped'];
 function snap(){if(F&&F.status==='flying'){S.live={};LIVE.forEach(k=>S.live[k]=F[k]);snapAt=Date.now();save()}}
 function resumeFlight(){
   const L=S.live;
@@ -1810,7 +1812,7 @@ function followPlane(s,now){
 }
 $('btnView').onclick=()=>{const list=F&&F.random&&F.status==='flying'?['chase','top']:VIEWS;view=list[(list.indexOf(view)+1)%list.length];enterView()};
 $('btnNorth').onclick=()=>{northUp=!northUp;$('btnNorth').setAttribute('aria-pressed',northUp);enterView()};
-$('btnWindow').onclick=()=>{if(v3)set3(null);winOn=!winOn;$('btnWindow').setAttribute('aria-pressed',winOn);$('winView').hidden=!winOn;if(winOn)startSky()};
+$('btnWindow').onclick=()=>{winAuto=false;clearTimeout(autoT);if(v3)set3(null);winOn=!winOn;$('btnWindow').setAttribute('aria-pressed',winOn);$('winView').hidden=!winOn;if(winOn)startSky()};
 $('winView').addEventListener('dblclick',()=>$('btnWindow').click());
 
 /* pause & divert */
@@ -1863,7 +1865,7 @@ function land(){
   $('doneNote').textContent=`${SCEN.find(s=>s.id===F.scen).n} ${fmtKo(focus)} 집중${rested?` · ${fmtKo(rested)} 휴식`:''} · 자리 비움 ${F.away}회 · 기내 활동 ${F.breaks}회`+(F.strict&&F.awayMs>30000?` · 딴짓으로 ${fmtKo(Math.round(F.awayMs/60000))} 늦게 도착`:'')+'';$('doneBadge').hidden=!isNew;
   endFlightExtras();
   setMarkers([[F.from,'dep'],[F.to,'arr']]);updateFlightLayers(true);$('layover').hidden=false;show('done');view='route';enterView();
-  keepAwake(false);chime();updateLockScreen();
+  keepAwake(false);announce('landed');updateLockScreen();
 }
 $('toHome').onclick=()=>{F=null;show('home')};
 
@@ -1899,15 +1901,55 @@ function advance(hid){
   const hidden=hid===undefined?document.hidden:hid;let awayMs=0;
   if(hidden&&F.strict){const ok=u=>u?Math.max(0,Math.min(now,u)-(now-dt)):0;const exc=Math.max(ok(F.excuse&&F.excuse.until),ok(F.graceUntil));awayMs=Math.max(0,dt-exc)}
   F.elapsed=Math.min(F.T,F.elapsed+(dt-awayMs)*speed);F.awayMs+=awayMs;
-  checkWarn();checkService();if(hidden||now-snapAt>5000)snap();
+  checkWarn();checkPrep();checkService();if(hidden||now-snapAt>5000)snap();
 }
 setInterval(()=>{if(document.hidden)advance()},10000);
+
+/* ---------- cabin announcements ----------
+   Recorded voice files in voice/<key>.mp3 (a person or a human-sounding voice, made outside the app).
+   Played through the sound engine that the take-off tap unlocked, so iOS plays them later without a tap.
+   Nothing is written over the screen. A missing file only plays the chime. */
+const PA={
+  welcome:'손님 여러분, 안녕하십니까. 몰입 항공에 탑승해 주셔서 감사합니다. 저희 비행기는 곧 이륙하겠습니다. 좌석 등받이와 테이블을 제자리로 해 주시고, 창문 덮개를 열어 주시기 바랍니다. 휴대전화 알림은 잠시 꺼 두시고, 지금부터 하실 일에 집중해 주십시오. 즐거운 비행 되십시오.',
+  meal:'손님 여러분, 잠시 후 식사와 음료를 준비해 드리겠습니다. 하시던 일을 이어 가셔도 괜찮습니다.',
+  snack:'손님 여러분, 잠시 후 간식과 음료를 준비해 드리겠습니다. 편하게 쉬어 가셔도 좋습니다.',
+  warn:'손님 여러분, 저희 비행기는 약 10분 후 목적지에 도착하겠습니다. 하시던 일을 마무리해 주시기 바랍니다.',
+  descent:'손님 여러분, 저희 비행기는 곧 착륙하겠습니다. 좌석 벨트를 매 주시고, 창문 덮개를 열어 주시기 바랍니다.',
+  landed:'손님 여러분, 저희 비행기는 목적지에 도착했습니다. 오늘 집중하시느라 수고 많으셨습니다. 몰입 항공을 이용해 주셔서 감사합니다. 안녕히 가십시오.'
+};
+const paBuf={};let paSrc=null;
+async function announce(k){
+  if(dim){setDim(false);touchAt=performance.now()-DIM_MS+30000}
+  chime();if(S.paOff||document.hidden)return;
+  try{
+    const a=ac();
+    if(paBuf[k]===undefined){paBuf[k]=null;const r=await fetch('voice/'+k+'.mp3');if(r.ok)paBuf[k]=await a.decodeAudioData(await r.arrayBuffer())}
+    const b=paBuf[k];if(!b)return;
+    if(paSrc)try{paSrc.stop()}catch(e){}
+    const src=a.createBufferSource(),g=a.createGain();src.buffer=b;g.gain.value=.95;src.connect(g).connect(a.destination);src.start(a.currentTime+1.4);paSrc=src;
+  }catch(e){}
+}
+/* like a real cabin: the window opens for take-off and landing, the shade slides up */
+let winAuto=false,autoT=0;
+function autoWindow(closeAfter){
+  if(S.autoWinOff||!F||mode!=='flight'||v3||dim||document.hidden)return;
+  if(!winOn){$('btnWindow').click();winAuto=true}
+  const sh=$('shade'),box=sh.parentElement;sh.style.transition='none';box.style.setProperty('--shade','78%');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.style.transition='height 2.2s cubic-bezier(.3,.7,.3,1)';box.style.setProperty('--shade','8%');setTimeout(()=>sh.style.transition='',2400)}));
+  clearTimeout(autoT);if(closeAfter&&winAuto)autoT=setTimeout(()=>{if(winAuto&&winOn&&mode==='flight')$('btnWindow').click()},closeAfter);
+}
+/* a few minutes before landing: announcement and the window */
+function checkPrep(){
+  if(!F||F.prepped||F.status!=='flying'||F.T<4*60000)return;
+  if(F.T-F.elapsed>Math.min(180000,F.T*.15))return;F.prepped=true;
+  if(!document.hidden){announce('descent');autoWindow(0)}
+}
 
 /* 10 minutes before landing */
 function checkWarn(){
   if(!F||!F.warnOn||F.warned||F.T<12*60000||F.T-F.elapsed>10*60000)return;F.warned=true;
   const dest=F.random?'목적지':AP[F.to].n;
-  caption(['기장입니다. 약 10분 후 착륙합니다.',`${dest} 도착 전에 하던 일을 마무리해 주세요.`]);chime();buzz([220,120,220,120,220]);
+  announce('warn');buzz([220,120,220,120,220]);
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)
     navigator.serviceWorker.ready.then(r=>r.showNotification('착륙 10분 전',{body:`${dest} 도착까지 10분 남았어요. 하던 일을 마무리해 주세요.`,icon:'icon-192.png',badge:'icon-192.png',vibrate:[220,120,220],tag:'mf-warn'})).catch(()=>{});
 }
@@ -1926,7 +1968,7 @@ $('cabinGrid').querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>{
   if(!F||F.status!=='flying')return;const c=CABIN.find(x=>x.k===b.dataset.cab);
   if(F.excuse&&F.excuse.k==='meal'){toast('지금은 쉬는 시간이에요. 편하게 다녀오세요');$('cabinSheet').hidden=true;return}
   F.excuse={...c,until:Date.now()+c.m*60000};F.breaks++;$('cabinSheet').hidden=true;$('excuse').hidden=false;
-  caption([`승무원입니다. ${c.n} 다녀오세요. ${c.m}분 안에 돌아와 주세요.`]);
+  toast(`${c.n} 다녀오세요. ${c.m}분 안에 돌아와 주세요`);
 });
 $('btnCabin').onclick=()=>{if(F&&F.status==='flying')$('cabinSheet').hidden=false};
 $('cabinClose').onclick=()=>$('cabinSheet').hidden=true;
@@ -1936,7 +1978,7 @@ function dropExcuse(){if(F&&F.excuse&&F.excuse.start)F.rest=(F.rest||0)+Math.max
 function tickExcuse(){
   if(!F||!F.excuse){$('excuse').hidden=true;return}
   const left=F.excuse.until-Date.now();
-  if(left<=0){const meal=F.excuse.k==='meal';dropExcuse();$('excuse').hidden=true;$('mealView').hidden=true;caption([meal?'쉬는 시간이 끝났어요. 다시 집중해 볼까요?':'기내 활동 시간이 끝났어요. 다시 자리로 돌아와 집중해 주세요.']);snap();buzz([120,80,120]);return}
+  if(left<=0){const meal=F.excuse.k==='meal';dropExcuse();$('excuse').hidden=true;$('mealView').hidden=true;toast(meal?'쉬는 시간이 끝났어요. 다시 집중해 볼까요?':'기내 활동 시간이 끝났어요. 다시 집중해 주세요');snap();buzz([120,80,120]);return}
   if(F.excuse.start)$('mealBar').style.width=Math.max(0,left/(F.excuse.until-F.excuse.start)*100)+'%';
   $('mealTime').textContent=`${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
   $('excuse').hidden=false;$('exText').textContent=`${F.excuse.n} · ${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')}`;
@@ -2075,7 +2117,7 @@ function checkService(){
   if(F.offer&&F.elapsed>F.offer.end){F.offer=null;$('menuSheet').hidden=true}
 }
 function announceMeal(kind,dur){
-  const n=SERVE[kind].n;caption([`승무원입니다. ${n} 카트가 왔어요.`,`집중을 이어 가셔도 괜찮아요. 잠시 기다릴게요.`]);chime();buzz([80,60,80]);
+  const n=SERVE[kind].n;announce(kind);buzz([80,60,80]);
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)
     navigator.serviceWorker.ready.then(r=>r.showNotification(n+' 시간',{body:`${n} 카트가 왔어요. ${dur}분 쉬어 갈까요?`,icon:'icon-192.png',badge:'icon-192.png',tag:'mf-meal'})).catch(()=>{});
 }
@@ -2143,7 +2185,7 @@ function eat(t,b,e){
   $('mealHint').textContent=done?'잘 먹었습니다! 남은 시간은 편하게 쉬세요':last?`${t.n}, 다 먹었어요`:t.t==='drink'?`${t.n} 한 모금`:`${t.n} 한 입`;
   if(done)$('mealEnd').textContent='다 먹었어요 · 자리로 돌아가기';
 }
-$('mealEnd').onclick=()=>{dropExcuse();tray=null;$('mealView').hidden=$('excuse').hidden=true;if(F)snap();caption(['맛있게 드셨나요? 다시 집중해 볼까요?'])};
+$('mealEnd').onclick=()=>{dropExcuse();tray=null;$('mealView').hidden=$('excuse').hidden=true;if(F)snap();toast('맛있게 드셨나요? 다시 집중해 볼까요?')};
 $('mealHide').onclick=()=>{$('mealView').hidden=true;if(!winOn)$('btnWindow').click()};
 function openFoods(){const keys=Object.keys(FOOD),got=keys.filter(k=>S.foods&&S.foods[k]);$('foodCount').textContent=got.length+'/'+keys.length;
   $('foodGrid').innerHTML=keys.map(k=>{const n=S.foods&&S.foods[k];return `<div class="fopt${n?'':' no'}" style="cursor:default"><canvas aria-hidden="true"></canvas>${n?FOOD[k][0]:'???'}<small>${n?n+'번':''}</small></div>`}).join('');
@@ -2311,6 +2353,9 @@ function tickDim(now){
 }
 for(const n of ['pointerdown','keydown','wheel','pointermove'])addEventListener(n,e=>{touchAt=performance.now()},{passive:true,capture:true});
 $('dimView').addEventListener('click',e=>{e.stopPropagation();setDim(false)});$('dimView').onkeydown=()=>setDim(false);
+function drawCabinBtns(){$('paToggle').textContent='기내 방송 '+(S.paOff?'꺼짐':'켜짐');$('winToggle').textContent='이착륙 창문 '+(S.autoWinOff?'꺼짐':'켜짐')}
+$('paToggle').onclick=()=>{S.paOff=!S.paOff;save();drawCabinBtns();if(!S.paOff){ac();announce('welcome')}else if(paSrc)try{paSrc.stop()}catch(e){}};
+$('winToggle').onclick=()=>{S.autoWinOff=!S.autoWinOff;save();drawCabinBtns();toast(S.autoWinOff?'창문은 직접 열어요':'이륙과 착륙 때 창문이 저절로 열려요')};
 function drawDimBtn(){$('dimToggle').textContent='절전 화면 '+(S.dimOff?'꺼짐':'켜짐')}
 $('dimToggle').onclick=()=>{S.dimOff=!S.dimOff;save();drawDimBtn();toast(S.dimOff?'화면이 저절로 어두워지지 않아요':'비행 중 3분 동안 안 누르면 어두워져요')};
 const COVERS=['shopView','logView','apSheet','settingsSheet','milesSheet','foodSheet','privSheet','wallView','bakSheet','gapSheet','newsSheet'];
@@ -3102,7 +3147,7 @@ $('testToggle').onclick=()=>{
   if(Date.now()-testArm>4000){testArm=Date.now();$('testToggle').textContent='한 번 더 누르면 끝나요';setTimeout(()=>{if(testArm&&Date.now()-testArm>=3900)drawTest()},4000);return}
   stopTest();
 };
-$('goSettings').onclick=()=>{drawTest();drawDimBtn();$('settingsSheet').hidden=false};
+$('goSettings').onclick=()=>{drawTest();drawDimBtn();drawCabinBtns();$('settingsSheet').hidden=false};
 $('settingsClose').onclick=()=>{$('settingsSheet').hidden=true};
 $('scHow').onclick=e=>{e.preventDefault();e.stopPropagation();$('scSheet').hidden=false};
 $('scClose').onclick=()=>$('scSheet').hidden=true;
