@@ -1096,6 +1096,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.7.10','2026.11.29','좌석 카드: 좌석 값을 빼고 실제로 늘어나는 마일을 보여 주기'],
   ['2.7.9','2026.11.29','실제 비행기처럼 출입구 표시(대형기는 1등석 앞과 비즈니스 앞), 좌석 카드는 짧게, 좌석 값과 보너스는 크게'],
   ['2.7.8','2026.11.29','엄격 모드는 만드는 중으로 (화면을 잠가도 딴짓으로 쳐서). 앱스토어 앱으로 만들 때 다시 열어요'],
   ['2.7.7','2026.11.29','좌석 화면은 출입구와 가장 좋은 좌석부터, 비상구 줄은 다리 공간을 넓게, 출입구와 비상구 표시'],
@@ -1537,7 +1538,7 @@ function renderSeats(){
   const tags=planSeatInfo(),short=[tags[0],...tags.filter(t=>t==='비상구 옆 넓은 자리').map(()=>'넓은 자리')];
   $('fcSeat').textContent=plan.seat?[plan.seat+' '+pc.n,...short].join(' · '):'';
   const fee=feeFor(plan.min,plan.cls),bonus=bonusFor(plan.min,plan.cls);
-  $('fcMiles').innerHTML=plan.seat?(fee?`<span class="fee">좌석 값 -${fmtMi(fee)}마일</span>`:'')+`<span class="bonus">도착하면 +${fmtMi(bonus)}마일</span>`+(fee?`<span class="net">남는 마일 +${fmtMi(bonus-fee)}</span>`:''):'';
+  $('fcMiles').innerHTML=plan.seat?(fee?`<span class="fee">좌석 값 -${fmtMi(fee)}마일</span>`:'')+`<span class="bonus">도착 보너스 +${fmtMi(bonus)}마일</span>`+(fee?`<span class="net">= 실제로 +${fmtMi(bonus-fee)}마일</span>`:''):'';
   $('chips').innerHTML=SCEN.map(s=>`<button class="chip" data-scen="${s.id}" style="--c:${s.c}" aria-pressed="${plan.scen===s.id}">${icon(s)}${s.n}</button>`).join('');
   $('chips').querySelectorAll('[data-scen]').forEach(b=>b.onclick=()=>{plan.scen=b.dataset.scen;renderSeats();setTimeout(()=>$('focusCard').hidden=true,350)});
   $('toPass').disabled=!(plan.seat&&plan.scen);
