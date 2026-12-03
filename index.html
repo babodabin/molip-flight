@@ -192,8 +192,9 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .arow i{font-style:normal;font-family:var(--mono);font-size:14px;color:var(--muted)}
 
 /* airport markers */
-.apm{display:flex;align-items:center;gap:5px;padding:4px 7px 4px 6px;border-radius:7px;background:#000;border:2px solid var(--yellow);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.5)}
-.apm svg{width:14px;height:14px;fill:var(--yellow)}
+/* like a terminal wayfinding sign: black pictogram and code on airport yellow, a thin dark keyline */
+.apm{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 6px;border-radius:3px;background:#ffcc00;border:1px solid rgba(0,0,0,.55);color:#111;font-family:var(--f);font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.45)}
+.apm svg{width:15px;height:15px;fill:#111;padding-right:6px;border-right:1.5px solid rgba(0,0,0,.6)}
 
 /* full-screen layers */
 .full{position:fixed;inset:0;z-index:8}
@@ -369,8 +370,12 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
 
 /* ready */
 #readyView{align-content:normal;overflow:auto;background:radial-gradient(ellipse at 50% 40%,rgba(235,244,255,.84),rgba(250,250,252,.95) 70%);color:#111;display:grid;text-align:center}
-#readyView .rv{margin:auto;display:grid;gap:26px;justify-items:center;padding:20px}
-#readyView #go{position:sticky;bottom:calc(10px + var(--sb));z-index:1} /* small screens: the take-off button stays in sight */
+#readyView .rv{margin:auto;display:grid;gap:22px;justify-items:center;padding:20px}
+#readyView #go{box-sizing:border-box;width:min(300px,100%);padding:18px 24px;font-size:19px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.deal{display:grid;gap:4px;justify-items:center}.deal small{font-size:13px;color:#555}.deal b{font-size:22px;font-weight:700;letter-spacing:-.01em}.deal b i{font-style:normal;color:#888;font-weight:500;margin:0 6px}
+.prepT{all:unset;cursor:pointer;display:grid;gap:3px;justify-items:center;text-align:center;padding:10px 14px;min-height:44px;box-sizing:border-box;border-radius:14px;color:#555;font-size:13px}
+.prepT b{color:#1a5fd0;font-weight:600;font-size:14px}.prepT[aria-expanded="true"] b::after{content:" ▴"}.prepT b::after{content:" ▾"}
+#readyView #dndNote{width:min(360px,88vw);text-align:left}
 #readyView svg{width:38px;height:38px}
 #readyView h1{font-size:24px;line-height:1.35;font-weight:600}
 #readyView .pill{background:#000;color:#fff;padding:13px 34px}
@@ -555,16 +560,18 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
   <div class="rv">
     <svg viewBox="0 0 24 24" fill="#111"><path d="M2.5 19h19v2h-19zM22.07 9.64c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.42 5.31-1.43 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg>
     <h1 data-en="Cabin doors are closed.<br>Ready for takeoff.">객실 문이 닫혔습니다.<br>이륙 준비 완료.</h1>
-    <div class="prep">
-      <label class="opt" style="opacity:.45"><input type="checkbox" id="optStrict" disabled><span data-en="<b>Strict mode (coming soon)</b><small>Right now even locking the screen counts as slacking, so it is paused. It returns in the App Store app, blocking only other apps.</small>"><b>엄격 모드 (만드는 중)</b><small>지금은 화면을 잠그는 것도 딴짓으로 쳐서 쉬어요. 앱스토어 앱으로 만들 때 다른 앱만 막는 방식으로 열려요.</small></span></label>
+    <div class="deal" id="readyDeal"></div>
+    <button class="pill" id="go" data-en="Depart">출발</button>
+    <div class="opt" id="dndNote" hidden data-en="<span><b>Tip: turn on Do Not Disturb</b><small>A web app can't turn it on for you. Use Control Center before you go. Airplane mode may hide the map.</small></span>"><span><b>방해 금지를 켜 두면 좋아요</b><small>웹앱은 대신 켤 수 없어요. 출발 전에 제어 센터에서 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
+    <button class="prepT" id="prepToggle" aria-expanded="false"><span id="prepSum"></span><b data-en="Change flight settings">비행 설정 바꾸기</b></button>
+    <div class="prep" id="prep" hidden>
+      <label class="opt" hidden style="opacity:.45"><input type="checkbox" id="optStrict" disabled><span data-en="<b>Strict mode (coming soon)</b><small>Right now even locking the screen counts as slacking, so it is paused. It returns in the App Store app, blocking only other apps.</small>"><b>엄격 모드 (만드는 중)</b><small>지금은 화면을 잠그는 것도 딴짓으로 쳐서 쉬어요. 앱스토어 앱으로 만들 때 다른 앱만 막는 방식으로 열려요.</small></span></label>
       <label class="opt"><input type="checkbox" id="optWarn" checked><span data-en="<b>10-minute landing alert</b><small>An announcement and a vibration let you know.</small>"><b>착륙 10분 전 알림</b><small>안내 방송과 진동으로 알려 드려요.</small></span></label>
       <label class="opt" id="optMealRow"><input type="checkbox" id="optMeal" checked><span data-en="<b>Meal and drink breaks</b><small id=&quot;optMealInfo&quot;></small>"><b>기내식과 음료 쉬는 시간</b><small id="optMealInfo"></small></span></label>
       <div class="restRow" id="restRow" role="group" aria-label="쉬는 시간 비율" data-en-aria-label="Break length"></div>
       <label class="opt" id="optScRow"><input type="checkbox" id="optSc"><span data-en="<b>Do Not Disturb + alarm via Shortcuts</b><small>On departure the app runs the iPhone shortcut 'Flightime'. It turns on Do Not Disturb until arrival and sets a Clock timer for 10 minutes before landing, which rings even on the lock screen. <a href=&quot;#&quot; id=&quot;scHow&quot; style=&quot;color:#1a5fd0;font-weight:600;text-decoration:underline&quot;>How to make the shortcut</a></small>"><b>단축어로 방해 금지 + 알람</b><small>출발하면 아이폰 단축어 '몰입 비행'을 실행해요. 방해 금지를 도착 시간까지 켜고, 착륙 10분 전에 시계 타이머가 울려요. 잠금 화면에서도 울려요. <a href="#" id="scHow" style="color:#1a5fd0;font-weight:600;text-decoration:underline">단축어 만드는 법</a></small></span></label>
-      <div class="opt" id="dndNote" data-en="<span><b>Turn on Do Not Disturb yourself</b><small>A web app can't turn on Do Not Disturb for you. On iPhone a shortcut can turn it on when you depart. Use Control Center to turn it on. Airplane mode may hide the map.</small></span>"><span><b>방해 금지는 직접 켜 주세요</b><small>웹앱은 방해 금지를 대신 켤 수 없어요. 아이폰에서는 단축어로 출발할 때 저절로 켜져요. 빠른 설정에서 방해 금지를 켜 주세요. 비행기 모드는 지도가 안 보일 수 있어요.</small></span></div>
     </div>
-    <p id="readyMiles" style="margin:0;font-size:14px;line-height:1.5;color:#333;text-align:center"></p>
-    <button class="pill" id="go" data-en="Depart">출발</button>
+    <p id="readyMiles" style="margin:0;font-size:13px;line-height:1.5;color:#555;text-align:center"></p>
   </div>
 </div>
 
@@ -746,6 +753,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important}
   <button class="pill dark sm" id="testToggle"></button>
   <span class="lbl" id="testInfo"></span>
   <button class="pill dark sm" id="dimToggle"></button>
+  <span class="lbl" data-en="Strict mode (coming soon): in the app version it will block other apps while letting you lock the screen.">엄격 모드(만드는 중): 앱 버전에서 화면 잠금은 봐주고 다른 앱만 막는 방식으로 열려요.</span>
   <div class="grid2"><button class="pill dark sm" id="paToggle"></button><button class="pill dark sm" id="winToggle"></button></div>
   <button class="pill dark sm" id="logOpen" data-en="My flight log and plane collection">내 비행 기록과 비행기 도감</button>
   <button class="pill dark sm" id="foodOpen2" data-en="Food collection">음식 도감</button>
@@ -1107,6 +1115,7 @@ function typeFor(om){const km=om*R,r=Math.random();if(r<.014)return 'gold';if(r<
 
 /* ---------- version and update log: the newest row is the app version ---------- */
 const CHANGES=[
+  ['2.8.2','2026.12.04',EN?'Simpler take-off screen with one big button, a city and terminal around the airport in the window, softer window frost, airport tags like terminal signs':'출발 준비 화면은 큰 출발 버튼 하나로, 창문에 공항 주변 도시와 터미널, 부드러운 창문 성에, 공항 표시는 터미널 안내판처럼'],
   ['2.8.1','2026.11.29',EN?'The English name is now Flightime':'영어 이름을 Flightime으로'],
   ['2.8.0','2026.11.29',EN?'English! The app follows your phone language, and you can switch in Settings':'영어 추가: 휴대폰 언어를 따라가고, 설정에서 바꿀 수 있어요'],
   ['2.7.11','2026.11.29',(EN?'Get your boarding pass right after picking a seat. What will you take on board? (coming soon)':'좌석만 고르면 바로 탑승권 받기. 무엇을 들고 갈까요?(만드는 중)')],
@@ -1700,6 +1709,7 @@ function drawRest(){
   $('optMealInfo').textContent=on?serviceText(sv):(EN?'Fly straight through without breaks.':'쉬지 않고 날아요.');
   $('restRow').innerHTML=Object.entries(REST).map(([k,[n]])=>(EN?`<button data-rest="${k}" aria-pressed="${F.restK===k}">${n} · ${services(F.min,k).reduce((a,x)=>a+x.dur,0)}m</button>`:`<button data-rest="${k}" aria-pressed="${F.restK===k}">${n} · ${services(F.min,k).reduce((a,x)=>a+x.dur,0)}분</button>`)).join('');
   $('restRow').querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>{F.restK=b.dataset.rest;drawRest()});
+  if(typeof drawPrepSum==='function')drawPrepSum();
 }
 $('optMeal').onchange=()=>{if(F)drawRest()};
 function board(){
@@ -1707,19 +1717,30 @@ function board(){
   S.tickets.unshift({...r,date:Date.now(),status:'flying'});S.tickets=S.tickets.slice(0,200);save();
   const A=AP[r.from].v,B=AP[r.to].v,om=angle(A,B);
   F={...r,A,B,om,T:r.min*60000,elapsed:0,dist:om*R,depUTC:Date.now(),status:'taxi',away:0,awayMs:0,breaks:0,excuse:null,paused:false};
-  const pr=S.prefs||{};$('optStrict').checked=false;$('optWarn').checked=pr.warn!==false;$('optSc').checked=isIOS&&!!pr.sc;$('optMeal').checked=pr.meal!==false;F.restK=REST[pr.restK]?pr.restK:'mid';drawRest();$('optScRow').hidden=!isIOS;$('dndNote').hidden=isIOS;
+  const pr=S.prefs||{};$('optStrict').checked=false;$('optWarn').checked=pr.warn!==false;$('optSc').checked=isIOS&&!!pr.sc;$('optMeal').checked=pr.meal!==false;F.restK=REST[pr.restK]?pr.restK:'mid';drawRest();$('optScRow').hidden=!isIOS;$('dndNote').hidden=isIOS||!!S.dndTip;$('prep').hidden=true;$('prepToggle').setAttribute('aria-expanded','false');drawPrepSum();
   const st=stakeFor(r.min);
   const rc=clsOf(r.cls);
   $('readyMiles').innerHTML=st?(EN?`You put down a <b>${fmtMi(st)}-mile</b> deposit. On arrival you get <b>${fmtMi(st+bonusFor(r.min,r.cls))} miles</b>.<br>${rc.fee?`The ${rc.n} seat fee is <b>${feeFor(r.min,r.cls)} miles</b> and is not refunded.<br>`:''}Divert and you lose half the deposit. Cancel within 1 minute for free.`:`보증금 <b>${fmtMi(st)}마일</b>을 걸어요. 도착하면 <b>${fmtMi(st+bonusFor(r.min,r.cls))}마일</b>을 받아요.<br>${rc.fee?`${rc.n} 좌석 값은 <b>${feeFor(r.min,r.cls)}마일</b>이고 돌려받지 않아요.<br>`:''}회항하면 보증금 절반을 잃어요. 1분 안 취소는 무료예요.`):(EN?`A <b>free flight</b> with no deposit. On arrival you get <b>${fmtMi(price(r.min)*.2)} miles</b>.`:`보증금 없는 <b>무료 비행</b>이에요. 도착하면 <b>${fmtMi(price(r.min)*.2)}마일</b>을 받아요.`);
+  $('readyDeal').innerHTML=st?(EN?`<small>Deposit ${fmtMi(st)}${rc.fee?' + seat '+fmtMi(feeFor(r.min,r.cls)):''} miles</small><b>${fmtMi(st)}<i>→</i>${fmtMi(st+bonusFor(r.min,r.cls))} mi</b><small>on arrival</small>`:`<small>보증금 ${fmtMi(st)}${rc.fee?' + 좌석 '+fmtMi(feeFor(r.min,r.cls)):''}마일</small><b>${fmtMi(st)}<i>→</i>${fmtMi(st+bonusFor(r.min,r.cls))}마일</b><small>도착하면</small>`):(EN?`<small>Free flight</small><b>+${fmtMi(price(r.min)*.2)} mi</b><small>on arrival</small>`:`<small>무료 비행</small><b>+${fmtMi(price(r.min)*.2)}마일</b><small>도착하면</small>`);
   show('ready');
 }
+/* the folded choices: a one-line summary, tap to open */
+function drawPrepSum(){
+  if(!F)return;const sv=services(F.min,F.restK),parts=[];
+  if($('optWarn').checked)parts.push(EN?'10-min alert':'10분 전 알림');
+  if(sv.length)parts.push($('optMeal').checked?(EN?'breaks ':'쉬는 시간 ')+REST[F.restK][0]:(EN?'no breaks':'쉬는 시간 없음'));
+  if(isIOS&&$('optSc').checked)parts.push(EN?'Shortcut':'단축어');
+  $('prepSum').textContent=parts.join(' · ')||(EN?'No alerts':'알림 없음');
+}
+$('prepToggle').onclick=()=>{const open=$('prep').hidden;$('prep').hidden=!open;$('prepToggle').setAttribute('aria-expanded',open);if(open)setTimeout(()=>$('prep').scrollIntoView({block:'nearest',behavior:'smooth'}),30)};
+['optWarn','optSc'].forEach(id=>$(id).addEventListener('change',drawPrepSum));
 $('go').onclick=()=>{
   if(!F||F.status!=='taxi')return;
   if(seatBlock(F.min,F.cls)){F.cls='eco';const t=S.tickets.find(x=>x.no===F.no&&x.status==='flying');if(t)t.cls='eco'}
   F.stake=stakeFor(F.min);F.fee=feeFor(F.min,F.cls);S.miles-=F.stake+F.fee;
   hudT1=hudD1='left';ac();F.status='flying';touchAt=performance.now();F.depUTC=Date.now();F.lastWall=Date.now();view='chase';northUp=false;
   const useSc=isIOS&&$('optSc').checked;
-  F.strict=$('optStrict').checked;F.warnOn=$('optWarn').checked;F.mealOn=$('optMeal').checked;F.svc=0;F.offer=null;F.foods=[];F.rest=0;S.prefs={strict:F.strict,warn:F.warnOn,sc:useSc,meal:F.mealOn,restK:F.restK};snap();
+  F.strict=$('optStrict').checked;F.warnOn=$('optWarn').checked;F.mealOn=$('optMeal').checked;F.svc=0;F.offer=null;F.foods=[];F.rest=0;S.prefs={strict:F.strict,warn:F.warnOn,sc:useSc,meal:F.mealOn,restK:F.restK};if(!isIOS)S.dndTip=true;snap();
   if(useSc){
     // Hand the flight length (minutes) to the user's own iOS Shortcut; the minute it takes doesn't count as away time.
     F.graceUntil=Date.now()+60000;
@@ -1730,10 +1751,32 @@ $('go').onclick=()=>{
   if(F.strict&&document.documentElement.requestFullscreen&&!/iPhone|iPad/.test(navigator.userAgent))document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
   setMarkers(F.random?[[F.from,'dep']]:[[F.from,'dep'],[F.to,'arr']]);map.getSource('preview')&&map.getSource('preview').setData(EMPTY);
   if(F.random){map.setMinZoom(6.5)}
-  show('flight');enterView(true);updateFlightLayers(true);keepAwake(true);
+  show('flight');enterView(true);updateFlightLayers(true);keepAwake(true);NATIVE.start();
   const sc=SCEN.find(s=>s.id===F.scen),dest=F.random?(EN?'Unknown destination':'알 수 없는 목적지'):AP[F.to].n;
   announce('welcome');autoWindow(90000);
 };
+/* ---------- bridge to the store app (Android now, iPhone later) ----------
+   In the browser every call does nothing. Inside the Capacitor app a native plugin named "Flight" answers:
+   start  → keep running with the screen off, show the time left on the lock screen, schedule the 10-minute alert,
+            and (later) block the apps not taken on board
+   update → paused or resumed, new arrival time
+   end    → remove all of it (landed, diverted or canceled)
+   The same names are filled in Kotlin for Android and in Swift for iPhone, so this page never changes per phone. */
+const NATIVE=(()=>{
+  const C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Flight;
+  const call=(m,a)=>{try{return P&&typeof P[m]==='function'?Promise.resolve(P[m](a||{})).catch(()=>{}):Promise.resolve()}catch(e){return Promise.resolve()}};
+  const info=()=>F?{no:F.no,from:F.from,to:F.random?'':F.to,fromName:AP[F.from].n,toName:F.random?'':AP[F.to].n,cls:F.cls,
+    arrivalAt:Date.now()+Math.max(0,F.T-F.elapsed),warnAt:F.warnOn&&F.T>=12*60000?Date.now()+Math.max(0,F.T-F.elapsed-10*60000):0,
+    paused:!!F.paused,strict:!!F.strict,lang:EN?'en':'ko'}:{};
+  return{
+    on:!!P,
+    start:()=>call('start',info()),
+    update:()=>call('update',info()),
+    end:landed=>call('end',{landed:!!landed}),
+    blockApps:apps=>call('blockApps',{apps:apps||[]}),
+    setDnd:on=>call('setDnd',{on:!!on})
+  };
+})();
 /* the flight in progress is kept in storage, so a killed app picks it up again */
 let snapAt=0;
 const LIVE=['no','from','to','min','random','scen','seat','elapsed','depUTC','lastWall','away','awayMs','breaks','excuse','graceUntil','paused','strict','warnOn','warned','stake','cls','fee','mealOn','svc','offer','foods','rest','restK','prepped'];
@@ -1745,7 +1788,7 @@ function resumeFlight(){
   F={...L,A,B,om,T:L.min*60000,dist:om*R,status:'flying'};
   view='chase';northUp=false;setMarkers(F.random?[[F.from,'dep']]:[[F.from,'dep'],[F.to,'arr']]);
   if(F.random)map.setMinZoom(6.5);
-  show('flight');advance(true);$('strictTag').hidden=!F.strict;
+  show('flight');advance(true);$('strictTag').hidden=!F.strict;NATIVE.start();
   if(gap>=5000&&!covered&&!F.paused)F.away++;
   enterView(true);updateFlightLayers(true);keepAwake(true);snap();
   if(F.paused)showPause();else toast((EN?'Picking up your flight':'비행을 이어서 해요'));
@@ -1850,9 +1893,9 @@ $('winView').addEventListener('dblclick',()=>$('btnWindow').click());
 /* pause & divert */
 const canCancel=()=>F&&Date.now()-F.depUTC<CANCEL_MS;
 function divertLabel(){if(!F)return;$('divert').textContent=canCancel()?(EN?'Cancel flight · get all miles back':'비행 취소하기 · 마일 전부 돌려받기'):F.stake?(EN?`Divert · lose ${fmtMi(F.stake/2)} miles`:`회항하기 · ${fmtMi(F.stake/2)}마일 잃음`):(EN?'Divert':'회항하기')}
-$('btnPause').onclick=()=>{if(!F||F.status!=='flying')return;F.paused=true;snap();showPause()};
+$('btnPause').onclick=()=>{if(!F||F.status!=='flying')return;F.paused=true;snap();showPause();NATIVE.update()};
 function showPause(){divertLabel();clearTimeout(showPause.t);if(canCancel())showPause.t=setTimeout(divertLabel,CANCEL_MS-(Date.now()-F.depUTC)+50);$('pauseInfo').textContent=(EN?`${fmtKo(Math.ceil((F.T-F.elapsed)/60000))} left · the flight stops while paused`:`남은 시간 ${fmtKo(Math.ceil((F.T-F.elapsed)/60000))} · 일시정지 중에는 비행이 멈춰요`);$('pauseSheet').hidden=false}
-$('resume').onclick=()=>{advance();F.paused=false;snap();$('pauseSheet').hidden=true};
+$('resume').onclick=()=>{advance();F.paused=false;snap();$('pauseSheet').hidden=true;NATIVE.update()};
 const REASONS=[
   {k:'urgent',n:(EN?'Urgent call':'급한 연락'),p:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'},
   {k:'plan',n:(EN?'Another plan':'다른 일정'),p:'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4'},
@@ -1880,13 +1923,13 @@ $('reasonGo').onclick=()=>{
   if(!F||F.status!=='flying'||!stop||!stop.reason)return;
   const cancel=stop.cancel,why=stop.reason;stop=null;$('reasonSheet').hidden=true;clearTimeout(capT);$('caption').hidden=true;
   const fee=F.fee||0,lost=cancel?0:Math.round(F.stake/2);
-  F.paused=false;F.status='diverted';S.miles+=F.stake-lost+(cancel?fee:0);S.live=null;setTicket(cancel?'canceled':'diverted',cancel?0:-lost-fee,why);$('pauseSheet').hidden=true;winOn=false;$('winView').hidden=true;keepAwake(false);$('layover').hidden=true;endFlightExtras();
+  NATIVE.end(false);F.paused=false;F.status='diverted';S.miles+=F.stake-lost+(cancel?fee:0);S.live=null;setTicket(cancel?'canceled':'diverted',cancel?0:-lost-fee,why);$('pauseSheet').hidden=true;winOn=false;$('winView').hidden=true;keepAwake(false);$('layover').hidden=true;endFlightExtras();
   $('doneMiles').textContent=cancel?(EN?`Canceled within 1 minute, all miles back · you have ${fmtMi(S.miles)} miles`:`1분 안에 취소해서 마일을 모두 돌려받았어요 · 보유 ${fmtMi(S.miles)}마일`):lost?(EN?`-${fmtMi(lost)} miles${fee?` · seat fee -${fee}`:''} · you have ${fmtMi(S.miles)} miles`:`-${fmtMi(lost)}마일${fee?` · 좌석 값 -${fee}`:''} · 보유 ${fmtMi(S.miles)}마일`):(EN?`No miles lost · you have ${fmtMi(S.miles)} miles`:`잃은 마일 없음 · 보유 ${fmtMi(S.miles)}마일`);
   $('doneGold').hidden=true;$('doneSub').textContent=cancel?(EN?'Canceled':'취소'):(EN?'Diverted':'회항');$('doneTitle').textContent=cancel?(EN?'Flight canceled':'비행을 취소했어요'):AP[F.from].n+(EN?'':'(으)로 돌아왔어요');$('doneTime').textContent=fmtHM(F.elapsed/60000);
   $('doneNote').textContent=(EN?`Reason: ${reasonName(why)} · not added to your focus time. Try again on your next flight.`:`이유: ${reasonName(why)} · 집중 시간에는 더해지지 않아요. 다음 비행에서 다시 도전해 보세요.`);$('doneBadge').hidden=true;map.setMinZoom(0);show('done');
 };
 function setTicket(st,mi,why){const t=S.tickets.find(x=>x.no===F.no&&x.status==='flying');if(t){t.status=st;t.miles=mi;const rs=Math.min(F.min,Math.round((F.rest||0)/60000));if(rs)t.rest=rs;if(F.foods&&F.foods.length)t.food=F.foods;if(why){t.reason=why;t.flown=Math.floor(F.elapsed/60000)}}save()}
-function land(){
+function land(){NATIVE.end(true);
   dropExcuse();F.status='landed';const isNew=!S.visited.includes(F.to);clearTimeout(capT);$('caption').hidden=true;
   S.city=F.to;if(isNew)S.visited.push(F.to);S.flights++;const rested=Math.min(F.min,Math.round((F.rest||0)/60000)),focus=F.min-rested;S.minutes+=focus;
   const bonus=bonusFor(F.min,F.cls),fee=F.fee||0;S.miles+=(F.stake||0)+bonus;const gold=goldFor(F.min,isNew);S.gold+=gold;S.live=null;setTicket('landed',bonus-fee);
@@ -2435,7 +2478,7 @@ function hud(s){
 let gl=null,prog=null,uni={},skyRun=false;
 const SK={sun:[0,.3,1],moon:[0,.3,1],day:1,alt:1,t:0,last:0,off:[0,0],coff:[0,0],yaw:0,az:0,hdg:0,side:1,cover:.6,tilt:0,frost:0,aur:0,rw:0,pink:0,met:0,rain:0,snow:0,flash:0,storm:0,cp:0,fv:1.15,hz:.14,lat:0,lon:0,vel:.2,q:1.5,slow:0,n:0,key:''};
 const SKY_FS=`precision highp float;
-uniform vec2 res,off,coff,fwd,co;uniform float t,day,alt,cover,lat,lon,az,tilt,frost,aur,rw,pink,met,rain,snow,flash,cp,fv,hz;uniform vec3 sun,moon;uniform sampler2D mask;
+uniform vec2 res,off,coff,fwd,co;uniform float t,day,alt,cover,lat,lon,az,tilt,frost,aur,rw,pink,met,rain,snow,flash,cp,fv,hz,urb;uniform vec3 sun,moon;uniform sampler2D mask;
 const float DECK=2.2;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -2486,6 +2529,23 @@ void main(){
     float fa=floor(n(q*.2)*6.)*.55;vec2 fq=mat2(cos(fa),sin(fa),-sin(fa),cos(fa))*q*vec2(1.5,2.9);fq.x+=h(vec2(floor(fq.y),fa))*.7;float cell=h(floor(fq));vec2 fr=abs(fract(fq)-.5);
     lc+=near*(1.-arid)*((cell-.5)*vec3(.12,.11,.05)-.05*smoothstep(.46,.5,max(fr.x,fr.y)));lc*=.85+.3*b;
     lc=mix(lc,vec3(.62,.58,.44),smoothstep(.6,.53,m)*land*.6*(1.-smoothstep(58.,68.,al)));
+    float city=0.;
+    if(urb>.01){
+      float side=abs(dot(g,vec2(fwd.y,-fwd.x)));
+      city=urb*land*smoothstep(1.3,2.2,side)*smoothstep(.48,.66,fbm3(q*.09+5.))*(1.-arid*.5);
+      vec2 bq=q*7.;vec2 bi=floor(bq),bf=fract(bq);float bh=h(bi+31.),street=max(smoothstep(.42,.5,abs(bf.x-.5)),smoothstep(.42,.5,abs(bf.y-.5)));
+      vec2 sb=fract(bq*2.)-.5;float sub=max(smoothstep(.4,.48,abs(sb.x)),smoothstep(.4,.48,abs(sb.y)))*.6;
+      vec3 roof=mix(mix(vec3(.55,.54,.52),vec3(.7,.66,.58),h(bi+2.)),vec3(.62,.36,.28),step(.82,h(bi+5.)));roof=mix(roof,vec3(.86,.86,.84),step(.9,bh));
+      vec3 park=vec3(.13,.21,.1)*(.85+.3*n(q*30.));
+      vec3 ct=mix(roof*(.8+.25*h(floor(bq*2.)+7.)),vec3(.2,.2,.22),max(street,sub));ct=mix(ct,park,step(.86,h(bi+11.))*(1.-street));
+      float far=smoothstep(2.5,10.,d);ct=mix(ct,vec3(.46,.45,.42)*(.9+.2*fbm3(q*.4)),far*.85); // far blocks blend to one tone, no shimmering grid
+      lc=mix(lc,ct,city);
+      // terminal and apron on one side of the runway
+      float tside=dot(g,vec2(fwd.y,-fwd.x)),al3=dot(q,fwd);
+      float apron=rw*smoothstep(.11,.13,tside)*smoothstep(.5,.46,tside);
+      vec2 tb=vec2(al3*3.,tside*9.);float term=step(.62,fract(tb.x))*step(fract(tb.y),.45)*step(.3,tside);
+      lc=mix(lc,mix(vec3(.5,.51,.52),vec3(.8,.82,.84),term),apron*land);
+    }
     vec3 rn=normalize(vec3((n(q*9.+t*.5)-.5)*.22,1.,(n(q*8.+9.-t*.4)-.5)*.22)),rf=reflect(rd,rn);
     float fres=pow(1.-max(-rd.y,0.),5.);
     vec3 sea=mix(vec3(.015,.075,.14),vec3(.03,.15,.23),fbm3(q*.05));sea=mix(sea,vec3(.06,.3,.34),smoothstep(.36,.47,m));
@@ -2493,12 +2553,13 @@ void main(){
     gc+=(1.-land)*(hor*fres*.35+lightc*(pow(max(dot(rf,sn),0.),90.)*1.6+pow(max(dot(rf,sn),0.),14.)*.16)*max(day,sunset));
     gc+=(1.-land)*vec3(.5,.55,.7)*pow(max(dot(rf,normalize(moon)),0.),60.)*.4*nt*step(0.,moon.y);
     if(nt>.2){
-      float den=smoothstep(.5,.78,fbm3(q*.045+11.))*land*(1.-smoothstep(60.,72.,al)*.8);den=max(den,land*.62*smoothstep(3.6,1.2,alt)*smoothstep(.25,.5,fbm3(q*.16)));
+      float den=max(smoothstep(.5,.78,fbm3(q*.045+11.))*land*(1.-smoothstep(60.,72.,al)*.8),city*.9);den=max(den,land*.62*smoothstep(3.6,1.2,alt)*smoothstep(.25,.5,fbm3(q*.16)));
       float lv=log2(max(d,.25)/3.),l0=floor(lv);float k0=9./exp2(l0);
       vec2 p0=q*k0,p1=q*k0*.5;float r0=h(floor(p0)),r1=h(floor(p1)+3.);
       float a0=step(1.-den*.6,r0)*smoothstep(.24,.04,length(fract(p0)-.5)),a1=step(1.-den*.6,r1)*smoothstep(.24,.04,length(fract(p1)-.5));
       float pt=mix(a0,a1,lv-l0),fine=1.-smoothstep(25.,90.,d);
       gc+=mix(vec3(1.,.72,.36),vec3(.95,.95,1.),step(.82,fract(r1*57.)))*(mix(0.,pt*1.7,fine)+den*(.05+.16*(1.-fine))*(.5+.9*n(q*.9)))*smoothstep(.2,.8,nt);
+      if(urb>.01){vec2 lq=q*16.;float sp=step(.86,h(floor(lq)+3.))*smoothstep(.32,.05,length(fract(lq)-.5))*(1.-smoothstep(3.,22.,d));gc+=vec3(1.,.78,.45)*(sp*1.5+.09*smoothstep(.3,.7,fbm3(q*.25)))*urb*land*smoothstep(.2,.8,nt);} // town lights around the airport at night
     }
     if(rw>.01){
       float lat2=abs(dot(g,vec2(fwd.y,-fwd.x))),al2=dot(q,fwd);
@@ -2540,8 +2601,8 @@ void main(){
   if(fog>.01){float sk=n(vec2(w.x*3.+t*2.5,w.y*5.))*.5+n(vec2(w.x*9.+t*5.,w.y*11.))*.3;col=mix(col,mix(vec3(.05,.055,.075),mix(vec3(.86,.89,.93),vec3(.95,.7,.55),sunset*.7),day)*(.86+.2*sk),fog);}
   if(frost>.01){
     vec2 e=abs(w-.5)*2.;float rim=smoothstep(.78,1.16,length(e*vec2(.92,.86)))+smoothstep(.22,0.,w.y)*.35;
-    float ic=smoothstep(.5,.78,n(w*vec2(46.,64.))*.55+n(w*vec2(120.,170.))*.45);
-    col=mix(col,col*.6+vec3(.42,.46,.52)*(.12+.88*day),clamp(rim*ic*frost,0.,.75));
+    float ic=smoothstep(.38,.8,fbm3(w*vec2(7.,9.)+3.)*.75+n(w*vec2(22.,28.))*.25);
+    col=mix(col,col*.7+vec3(.5,.54,.6)*(.12+.88*day),clamp(rim*ic*frost,0.,.55));
   }
   col=col/(1.+max(col-.9,0.)*.6);gl_FragColor=vec4(pow(max(col,0.),vec3(.95)),1.);
 }`;
@@ -2555,7 +2616,7 @@ function startSky(){
     gl=g;gl.useProgram(prog);
     const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ['res','off','coff','fwd','t','day','alt','cover','lat','lon','az','tilt','frost','aur','rw','pink','met','rain','snow','flash','cp','fv','hz','sun','moon','mask'].forEach(k=>uni[k]=gl.getUniformLocation(prog,k));
+    ['res','off','coff','fwd','t','day','alt','cover','lat','lon','az','tilt','frost','aur','rw','pink','met','rain','snow','flash','cp','fv','hz','urb','sun','moon','mask'].forEach(k=>uni[k]=gl.getUniformLocation(prog,k));
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     const MW=1024,MH=512;let px=new Uint8Array(MW*MH);
     if(worldTopo){const d=landMask(MW,MH);for(let i=0;i<px.length;i++)px[i]=d[i*4+3];delete maskCache[MW+'x'+MH]}
@@ -2598,7 +2659,7 @@ function skyState(s,azAt){
   const wx=wxText(s.pos[0],s.pos[1],when),ez=(a,b)=>a+(b-a)*(SK.wxInit?.04:1);SK.cover=ez(SK.cover,.16+.74*wx.w.cover+.06*Math.sin(tm/3.7+SK.seed*20));SK.rain=ez(SK.rain,wx.w.rain);SK.snow=wx.cold?1:0;SK.storm=wx.cold?0:wx.w.storm;SK.wxInit=true;
   const ramp=Math.min(1,Math.min(tm,left)/6);SK.kmh=Math.round(Math.min(tm*60<25?20+tm*60*9.6:1e4,left*60<12?60+left*60*17:1e4,260+500*ramp));SK.vel=SK.kmh/3600;
   SK.tilt=SK.side*D2(pr.phase==='climb'?6*sm(22,34,tm*60):pr.phase==='descent'?-2.5:0)+D2(.35)*Math.sin(tm*.5+SK.seed*9);
-  SK.frost=Math.max(0,Math.min(1,(km-6)/4))*.8;SK.aur=Math.max(0,Math.min(1,(Math.abs(SK.lat)-56)/9));SK.rw=Math.max(0,1-km/.35);const sk=skyPick();if(sk==='aurora')SK.aur=2;SK.met=sk==='meteor'?1:0;SK.pink=sk==='rose'?1:0;
+  SK.frost=Math.max(0,Math.min(1,(km-6)/4))*.8;SK.aur=Math.max(0,Math.min(1,(Math.abs(SK.lat)-56)/9));SK.rw=Math.max(0,1-km/.35);SK.urb=Math.max(0,1-km/2.6);const sk=skyPick();if(sk==='aurora')SK.aur=2;SK.met=sk==='meteor'?1:0;SK.pink=sk==='rose'?1:0;
   const now=performance.now();
   $('wing').style.transform=`translateX(${(SK.wing-SK.yaw/rad)/35*100/1.8}%)`;
   if(now-infoAt>900){infoAt=now;
@@ -2626,7 +2687,7 @@ function drawSky(now){
   const c=$('sky'),dpr=Math.min(SK.q,devicePixelRatio||1),w=c.clientWidth*dpr|0,h=c.clientHeight*dpr|0;if(!w||!h)return;
   if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
   gl.uniform2f(uni.res,w,h);gl.uniform2fv(uni.off,SK.off);gl.uniform2fv(uni.coff,SK.coff);gl.uniform2f(uni.fwd,Math.sin(SK.hdg),Math.cos(SK.hdg));
-  for(const k of ['t','day','alt','cover','lat','lon','az','tilt','frost','aur','rw','pink','met','rain','snow','flash','cp','fv','hz'])gl.uniform1f(uni[k],SK[k]);
+  for(const k of ['t','day','alt','cover','lat','lon','az','tilt','frost','aur','rw','pink','met','rain','snow','flash','cp','fv','hz','urb'])gl.uniform1f(uni[k],SK[k]||0);
   gl.uniform3fv(uni.sun,SK.sun);gl.uniform3fv(uni.moon,SK.moon);
   gl.drawArrays(gl.TRIANGLES,0,3);
 }
